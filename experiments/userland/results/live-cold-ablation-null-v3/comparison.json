@@ -1,0 +1,236 @@
+{
+  "batch_id": "batch-820562ea1ac71695",
+  "experiment": "userland-live-cold-orchestration-ablation",
+  "integrity": {
+    "baseline_root_causes": {
+      "null-dereference:interface/vchiq_arm/vchiq_test.c:do_ping_test": {
+        "dispositions": [
+          "defer",
+          "report"
+        ],
+        "finding_ids": [
+          "SAST-17BF19E31F1F",
+          "SAST-2571AC645029",
+          "SAST-73EA5C6011E0",
+          "SAST-90C3BE5C4A36",
+          "SAST-AF34588BCA42"
+        ],
+        "statuses": [
+          "confirmed",
+          "needs-review"
+        ]
+      },
+      "null-dereference:interface/vchiq_arm/vchiq_test.c:do_vchi_ping_test": {
+        "dispositions": [
+          "report"
+        ],
+        "finding_ids": [
+          "SAST-504D83EC2783",
+          "SAST-C34E48DF9CA6",
+          "SAST-C96B00AC92F3",
+          "SAST-F123A4361998"
+        ],
+        "statuses": [
+          "confirmed"
+        ]
+      }
+    },
+    "baseline_within_family_status_inconsistency": [
+      "null-dereference:interface/vchiq_arm/vchiq_test.c:do_ping_test"
+    ],
+    "optimized_root_causes": {
+      "null-dereference:interface/vchiq_arm/vchiq_test.c:do_ping_test": {
+        "dispositions": [
+          "defer"
+        ],
+        "finding_ids": [
+          "SAST-90C3BE5C4A36"
+        ],
+        "statuses": [
+          "needs-review"
+        ]
+      },
+      "null-dereference:interface/vchiq_arm/vchiq_test.c:do_vchi_ping_test": {
+        "dispositions": [
+          "defer"
+        ],
+        "finding_ids": [
+          "SAST-C34E48DF9CA6"
+        ],
+        "statuses": [
+          "needs-review"
+        ]
+      }
+    },
+    "quality_tradeoff_detected": true,
+    "root_cause_retention": {
+      "baseline": 2,
+      "optimized": 2,
+      "retained": 2,
+      "retention_percent": 100.0
+    },
+    "same_root_cause_keys": true,
+    "same_statuses_for_common_root_causes": false
+  },
+  "interpretation_limits": [
+    "This is one live cold run per profile on one selected semantic batch.",
+    "The baseline disables root-cause family coalescing and primary-summary reuse and discloses the primary function body; it is intentionally naive.",
+    "The optimized profile uses family coalescing, progressive summaries, shared summaries, and conditional Judge routing.",
+    "The mutable model alias and model nondeterminism prevent bit-identical reruns.",
+    "This experiment measures orchestration efficiency, not repository-wide precision or recall."
+  ],
+  "model": "gpt-5.6-luna",
+  "profiles": {
+    "optimized": {
+      "agent_cache": {
+        "entries": 6,
+        "hit_rate": 0.0,
+        "hits": 0,
+        "misses": 6,
+        "saved_input_tokens": 0,
+        "saved_output_tokens": 0,
+        "saved_tokens": 0,
+        "writes": 6
+      },
+      "agent_calls": 6,
+      "agent_requests": 6,
+      "artifact": "/Users/mgprincess/Documents/SAST agent/experiments/userland/results/live-cold-ablation-null-v3/optimized.json",
+      "candidates_after_family_coalescing": 2,
+      "candidates_after_scope": 9,
+      "candidates_coalesced": 7,
+      "disposition_counts": {
+        "defer": 2
+      },
+      "elapsed_seconds": 106.9497,
+      "exact_agent_session_tokens": 118367,
+      "function_cache": {
+        "entries": 2,
+        "hit_rate": 0.0,
+        "hits": 0,
+        "misses": 2,
+        "writes": 2
+      },
+      "functions_disclosed": 2,
+      "input_tokens": 116432,
+      "judge_ai_calls": 1,
+      "judge_ai_candidates": 2,
+      "output_tokens": 6176,
+      "policy": {
+        "agent_contract": "role prompt + strict JSON Schema",
+        "cache_key": "repository+path+function+body_hash+tracked_value+property",
+        "coalesce_candidate_families": true,
+        "judge_routing": "needs_review_or_conflict_or_critical_or_uncertain_high",
+        "progressive_disclosure": "progressive-summary",
+        "reuse_function_summaries": true,
+        "skill": "token-efficient-sast",
+        "validator_routing": "sink_reached_or_conflict_or_high_uncertainty"
+      },
+      "processed_candidates": 2,
+      "reasoning_output_tokens": 2389,
+      "recorded_pipeline_tokens": 122608,
+      "reported_findings": 0,
+      "role_agent_calls": {
+        "candidate_explorer": 2,
+        "judge_reporter": 1,
+        "path_validator": 2,
+        "repository_specification": 1
+      },
+      "sha256": "41510673ef5c531b9453f9aab45a684734175a3f5ff875237300765262599ece",
+      "status_counts": {
+        "needs-review": 2
+      },
+      "stop_reason": "bounded_traversal_exhausted_with_unresolved_edges",
+      "validator_calls": 2
+    },
+    "site_baseline": {
+      "agent_cache": {
+        "entries": 20,
+        "hit_rate": 0.0,
+        "hits": 0,
+        "misses": 20,
+        "saved_input_tokens": 0,
+        "saved_output_tokens": 0,
+        "saved_tokens": 0,
+        "writes": 20
+      },
+      "agent_calls": 20,
+      "agent_requests": 20,
+      "artifact": "/Users/mgprincess/Documents/SAST agent/experiments/userland/results/live-cold-ablation-null-v3/site-baseline.json",
+      "candidates_after_family_coalescing": 9,
+      "candidates_after_scope": 9,
+      "candidates_coalesced": 0,
+      "disposition_counts": {
+        "defer": 2,
+        "report": 7
+      },
+      "elapsed_seconds": 315.2796,
+      "exact_agent_session_tokens": 417739,
+      "function_cache": {
+        "entries": 0,
+        "hit_rate": 0.0,
+        "hits": 0,
+        "misses": 0,
+        "writes": 0
+      },
+      "functions_disclosed": 9,
+      "input_tokens": 415183,
+      "judge_ai_calls": 1,
+      "judge_ai_candidates": 9,
+      "output_tokens": 21475,
+      "policy": {
+        "agent_contract": "role prompt + strict JSON Schema",
+        "cache_key": "repository+path+function+body_hash+tracked_value+property",
+        "coalesce_candidate_families": false,
+        "judge_routing": "needs_review_or_conflict_or_critical_or_uncertain_high",
+        "progressive_disclosure": "full-function",
+        "reuse_function_summaries": false,
+        "skill": "token-efficient-sast",
+        "validator_routing": "sink_reached_or_conflict_or_high_uncertainty"
+      },
+      "processed_candidates": 9,
+      "reasoning_output_tokens": 5834,
+      "recorded_pipeline_tokens": 436658,
+      "reported_findings": 7,
+      "role_agent_calls": {
+        "candidate_explorer": 9,
+        "judge_reporter": 1,
+        "path_validator": 9,
+        "repository_specification": 1
+      },
+      "sha256": "ff782866da61f27526376b2ebcba00f55024abbd72c23eb3c64f44d6be29e0a6",
+      "status_counts": {
+        "confirmed": 7,
+        "needs-review": 2
+      },
+      "stop_reason": "bounded_traversal_exhausted_with_unresolved_edges",
+      "validator_calls": 9
+    }
+  },
+  "reductions": {
+    "agent_calls": {
+      "avoided": 14,
+      "baseline": 20,
+      "optimized": 6,
+      "reduction_percent": 70.0
+    },
+    "exact_agent_session_tokens": {
+      "avoided": 299372,
+      "baseline": 417739,
+      "optimized": 118367,
+      "reduction_percent": 71.66
+    },
+    "input_tokens": {
+      "avoided": 298751,
+      "baseline": 415183,
+      "optimized": 116432,
+      "reduction_percent": 71.96
+    },
+    "processed_candidates": {
+      "avoided": 7,
+      "baseline": 9,
+      "optimized": 2,
+      "reduction_percent": 77.78
+    }
+  },
+  "schema_version": "1.0.0"
+}

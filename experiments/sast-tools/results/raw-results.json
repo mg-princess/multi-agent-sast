@@ -1,0 +1,68 @@
+{
+  "fixture_files": [
+    "fixtures/injection.c",
+    "fixtures/memory_safety.c",
+    "fixtures/safe_lookalikes.c"
+  ],
+  "results": [
+    {
+      "tool": "cppcheck",
+      "status": "completed",
+      "executable": "/opt/homebrew/bin/cppcheck",
+      "command": [
+        "cppcheck",
+        "--enable=warning,style,performance,portability",
+        "--inconclusive",
+        "--xml",
+        "--xml-version=2",
+        "fixtures/injection.c",
+        "fixtures/memory_safety.c",
+        "fixtures/safe_lookalikes.c"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.0327,
+      "stdout": "Checking fixtures/injection.c ...\n1/3 files checked 25% done\nChecking fixtures/memory_safety.c ...\n2/3 files checked 74% done\nChecking fixtures/safe_lookalikes.c ...\n3/3 files checked 100% done\n",
+      "stderr": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<results version=\"2\">\n    <cppcheck version=\"2.21.0\"/>\n    <errors>\n        <error id=\"arrayIndexOutOfBounds\" severity=\"error\" msg=\"Array &apos;buffer[8]&apos; accessed at index 8, which is out of bounds.\" verbose=\"Array &apos;buffer[8]&apos; accessed at index 8, which is out of bounds.\" cwe=\"788\" file0=\"fixtures/memory_safety.c\">\n            <location file=\"fixtures/memory_safety.c\" line=\"7\" column=\"11\" info=\"Array index out of bounds\"/>\n        </error>\n        <error id=\"doubleFree\" severity=\"error\" msg=\"Memory pointed to by &apos;value&apos; is freed twice.\" verbose=\"Memory pointed to by &apos;value&apos; is freed twice.\" cwe=\"415\" file0=\"fixtures/memory_safety.c\">\n            <location file=\"fixtures/memory_safety.c\" line=\"27\" column=\"5\"/>\n            <location file=\"fixtures/memory_safety.c\" line=\"26\" column=\"5\"/>\n            <symbol>value</symbol>\n        </error>\n        <error id=\"nullPointer\" severity=\"warning\" msg=\"Possible null pointer dereference: value\" verbose=\"Possible null pointer dereference: value\" cwe=\"476\" file0=\"fixtures/memory_safety.c\">\n            <location file=\"fixtures/memory_safety.c\" line=\"16\" column=\"6\" info=\"Null pointer dereference\"/>\n            <location file=\"fixtures/memory_safety.c\" line=\"13\" column=\"9\" info=\"Assuming condition is false\"/>\n            <location file=\"fixtures/memory_safety.c\" line=\"12\" column=\"18\" info=\"Assignment &apos;value=NULL&apos;, assigned value is 0\"/>\n            <symbol>value</symbol>\n        </error>\n        <error id=\"unreadVariable\" severity=\"style\" msg=\"Variable &apos;buffer[8]&apos; is assigned a value that is never used.\" verbose=\"Variable &apos;buffer[8]&apos; is assigned a value that is never used.\" cwe=\"563\" file0=\"fixtures/memory_safety.c\">\n            <location file=\"fixtures/memory_safety.c\" line=\"7\" column=\"15\"/>\n            <symbol>buffer[8]</symbol>\n        </error>\n        <error id=\"constParameterPointer\" severity=\"style\" msg=\"Parameter &apos;value&apos; can be declared as pointer to const\" verbose=\"Parameter &apos;value&apos; can be declared as pointer to const\" cwe=\"398\" file0=\"fixtures/safe_lookalikes.c\">\n            <location file=\"fixtures/safe_lookalikes.c\" line=\"10\" column=\"26\" info=\"Parameter &apos;value&apos; can be declared as pointer to const\"/>\n            <symbol>value</symbol>\n        </error>\n    </errors>\n</results>\n"
+    },
+    {
+      "tool": "clang-static-analyzer",
+      "status": "completed",
+      "executable": "/usr/bin/clang",
+      "command": [
+        "clang",
+        "--analyze",
+        "-std=c11",
+        "-Xanalyzer",
+        "-analyzer-output=text",
+        "fixtures/injection.c",
+        "fixtures/memory_safety.c",
+        "fixtures/safe_lookalikes.c"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.2681,
+      "stdout": "",
+      "stderr": "fixtures/memory_safety.c:16:12: warning: Dereference of null pointer (loaded from variable 'value') [core.NullDereference]\n   16 |     *value = 7;\n      |      ~~~~~ ^\nfixtures/memory_safety.c:12:5: note: 'value' initialized to a null pointer value\n   12 |     int *value = NULL;\n      |     ^~~~~~~~~~\nfixtures/memory_safety.c:13:9: note: Assuming 'allocate' is 0\n   13 |     if (allocate) {\n      |         ^~~~~~~~\nfixtures/memory_safety.c:13:5: note: Taking false branch\n   13 |     if (allocate) {\n      |     ^\nfixtures/memory_safety.c:16:12: note: Dereference of null pointer (loaded from variable 'value')\n   16 |     *value = 7;\n      |      ~~~~~ ^\nfixtures/memory_safety.c:27:5: warning: Attempt to free released memory [unix.Malloc]\n   27 |     free(value);\n      |     ^~~~~~~~~~~\nfixtures/memory_safety.c:22:18: note: Memory is allocated\n   22 |     int *value = malloc(sizeof(*value));\n      |                  ^~~~~~~~~~~~~~~~~~~~~~\nfixtures/memory_safety.c:23:9: note: Assuming 'value' is not equal to NULL\n   23 |     if (value == NULL) {\n      |         ^~~~~~~~~~~~~\nfixtures/memory_safety.c:23:5: note: Taking false branch\n   23 |     if (value == NULL) {\n      |     ^\nfixtures/memory_safety.c:26:5: note: Memory is released\n   26 |     free(value);\n      |     ^~~~~~~~~~~\nfixtures/memory_safety.c:27:5: note: Attempt to free released memory\n   27 |     free(value);\n      |     ^~~~~~~~~~~\n2 warnings generated.\n"
+    },
+    {
+      "tool": "semgrep-ce-custom-rules",
+      "status": "completed",
+      "version": "1.172.0",
+      "finding_count": 4,
+      "result_file": "results/semgrep-results.json"
+    },
+    {
+      "tool": "codeql",
+      "status": "completed",
+      "executable": "/opt/homebrew/bin/codeql",
+      "command": [
+        "codeql",
+        "version",
+        "--format=json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.4683,
+      "stdout": "{\n  \"productName\" : \"CodeQL\",\n  \"vendor\" : \"GitHub\",\n  \"version\" : \"2.26.2\",\n  \"sha\" : \"a668db4064994abb88e66b7e2fa14af8f6eb42aa\",\n  \"branches\" : [\n    \"codeql-cli-2.26.2\"\n  ],\n  \"copyright\" : \"Copyright (C) 2019-2026 GitHub, Inc.\",\n  \"unpackedLocation\" : \"/opt/homebrew/Caskroom/codeql/2.26.2/codeql\",\n  \"configFileLocation\" : \"/Users/mgprincess/.config/codeql/config\",\n  \"configFileFound\" : false,\n  \"overlayVersion\" : 4,\n  \"features\" : {\n    \"analysisSummaryV2Default\" : true,\n    \"buildModeOption\" : true,\n    \"bundleSupportsIncludeDiagnostics\" : true,\n    \"bundleSupportsIncludeLogs\" : true,\n    \"bundleSupportsOverlay\" : true,\n    \"databaseInterpretResultsSupportsSarifRunProperty\" : true,\n    \"featuresInVersionResult\" : true,\n    \"indirectTracingSupportsStaticBinaries\" : false,\n    \"informsAboutUnsupportedPathFilters\" : true,\n    \"supportsPython312\" : true,\n    \"mrvaPackCreate\" : true,\n    \"threatModelOption\" : true,\n    \"traceCommandUseBuildMode\" : true,\n    \"v2ramSizing\" : true,\n    \"mrvaPackCreateMultipleQueries\" : true,\n    \"setsCodeqlRunnerEnvVar\" : true,\n    \"sarifMergeRunsFromEqualCategory\" : true,\n    \"forceOverwrite\" : true,\n    \"generateSummarySymbolMap\" : true,\n    \"pythonDefaultIsToNotExtractStdlib\" : true,\n    \"queryServerRunQueries\" : true,\n    \"queryServerTrimCacheWithMode\" : true,\n    \"builtinExtractorsSpecifyDefaultQueries\" : true,\n    \"bqrsDiffResultSets\" : true,\n    \"bundleSupportsIncludeOption\" : true,\n    \"suppressesMissingFileBaselineWarning\" : true\n  }\n}\n",
+      "stderr": ""
+    }
+  ]
+}

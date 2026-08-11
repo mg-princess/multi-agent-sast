@@ -1,0 +1,34 @@
+rules:
+  - id: sast-lab.unbounded-strcpy
+    languages: [c]
+    severity: ERROR
+    message: Unbounded strcpy call requires destination-size validation.
+    patterns:
+      - pattern: strcpy($DST, $SRC)
+
+  - id: sast-lab.uncontrolled-format-string
+    languages: [c]
+    severity: ERROR
+    message: A non-literal value is used as the printf format string.
+    patterns:
+      - pattern: printf($FORMAT)
+      - metavariable-regex:
+          metavariable: $FORMAT
+          regex: '^(?!\s*(?:u8|u|U|L)?").+'
+
+  - id: sast-lab.shell-command
+    languages: [c]
+    severity: WARNING
+    message: system() is a command-execution sink and requires input-flow validation.
+    patterns:
+      - pattern: system($COMMAND)
+
+  - id: sast-lab.repeated-free
+    languages: [c]
+    severity: ERROR
+    message: The same pointer is freed twice on this syntactic path.
+    patterns:
+      - pattern: |
+          free($PTR);
+          ...
+          free($PTR);

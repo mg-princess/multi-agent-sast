@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "producer": "synthetic-ai-hypotheses",
+  "findings": [
+    {
+      "kind": "uncontrolled-format-string",
+      "title": "External format parameter reaches printf",
+      "severity": "high",
+      "confidence": 0.82,
+      "uncertainty": 0.18,
+      "location": {
+        "path": "fixtures/injection.c",
+        "line": 6,
+        "column": 5,
+        "function": "uncontrolled_format_string"
+      },
+      "source": {
+        "symbol": "user_input",
+        "kind": "function-parameter",
+        "external": true,
+        "attacker_controlled": true,
+        "location": {"path": "fixtures/injection.c", "line": 4}
+      },
+      "sink": {
+        "symbol": "printf",
+        "reached": true,
+        "location": {"path": "fixtures/injection.c", "line": 6, "column": 5}
+      },
+      "path": [
+        {"step": "source", "symbol": "user_input", "line": 4},
+        {"step": "sink", "symbol": "printf", "line": 6}
+      ],
+      "barriers": [],
+      "required_conditions": ["the caller supplies an attacker-controlled format string"],
+      "metadata": {
+        "fixture_assumptions": [
+          {
+            "text": "user_input is attacker-controlled in this synthetic benchmark",
+            "producer": "synthetic-ai-hypotheses"
+          }
+        ]
+      },
+      "origins": ["ai-candidate"]
+    },
+    {
+      "kind": "shell-command-injection",
+      "title": "External parameter is interpolated into a system command",
+      "severity": "high",
+      "confidence": 0.78,
+      "uncertainty": 0.22,
+      "location": {
+        "path": "fixtures/injection.c",
+        "line": 13,
+        "column": 5,
+        "function": "shell_command_injection"
+      },
+      "source": {
+        "symbol": "user_input",
+        "kind": "function-parameter",
+        "external": true,
+        "attacker_controlled": true,
+        "location": {"path": "fixtures/injection.c", "line": 9}
+      },
+      "sink": {
+        "symbol": "system",
+        "reached": true,
+        "location": {"path": "fixtures/injection.c", "line": 13, "column": 5}
+      },
+      "path": [
+        {"step": "source", "symbol": "user_input", "line": 9},
+        {"step": "propagation", "symbol": "snprintf", "line": 12},
+        {"step": "sink", "symbol": "system", "line": 13}
+      ],
+      "barriers": [
+        {
+          "symbol": "snprintf",
+          "kind": "length-bound-only",
+          "validated": false,
+          "note": "Bounds output length but does not quote shell metacharacters."
+        }
+      ],
+      "required_conditions": ["the caller controls shell metacharacters in user_input"],
+      "metadata": {
+        "fixture_assumptions": [
+          {
+            "text": "user_input contains attacker-controlled shell metacharacters",
+            "producer": "synthetic-ai-hypotheses"
+          }
+        ]
+      },
+      "origins": ["ai-candidate"]
+    },
+    {
+      "kind": "unbounded-copy",
+      "title": "External copy source reaches strcpy without a size check",
+      "severity": "high",
+      "confidence": 0.8,
+      "uncertainty": 0.2,
+      "location": {
+        "path": "fixtures/memory_safety.c",
+        "line": 33,
+        "column": 5,
+        "function": "unchecked_copy"
+      },
+      "source": {
+        "symbol": "input",
+        "kind": "function-parameter",
+        "external": true,
+        "attacker_controlled": true,
+        "location": {"path": "fixtures/memory_safety.c", "line": 30}
+      },
+      "sink": {
+        "symbol": "strcpy",
+        "reached": true,
+        "location": {"path": "fixtures/memory_safety.c", "line": 33, "column": 5}
+      },
+      "path": [
+        {"step": "source", "symbol": "input", "line": 30},
+        {"step": "sink", "symbol": "strcpy", "line": 33}
+      ],
+      "barriers": [],
+      "required_conditions": ["input is at least 16 bytes including the terminator"],
+      "metadata": {
+        "fixture_assumptions": [
+          {
+            "text": "input exceeds the 16-byte destination capacity",
+            "producer": "synthetic-ai-hypotheses"
+          }
+        ]
+      },
+      "origins": ["ai-candidate"]
+    }
+  ]
+}

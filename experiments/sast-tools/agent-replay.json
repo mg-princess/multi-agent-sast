@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "responses": {
+    "repository_specification": {
+      "output": {
+        "model_version": "synthetic-fixture-spec-v1",
+        "focus_kinds": [
+          "out-of-bounds-write",
+          "null-dereference",
+          "double-free",
+          "unbounded-copy",
+          "uncontrolled-format-string",
+          "shell-command-injection"
+        ],
+        "sources": [
+          {
+            "symbol_pattern": "function parameter named input or user_input",
+            "kind": "caller-controlled parameter",
+            "rationale": "The injection fixtures expose their tracked values as parameters."
+          }
+        ],
+        "sinks": [
+          {"symbol_pattern": "strcpy", "property": "unbounded-copy", "rationale": "No destination size is supplied."},
+          {"symbol_pattern": "printf", "property": "uncontrolled-format-string", "rationale": "A non-literal format can interpret directives."},
+          {"symbol_pattern": "system", "property": "shell-command-injection", "rationale": "The command is interpreted by a shell."},
+          {"symbol_pattern": "free", "property": "double-free", "rationale": "Repeated release changes allocation state."}
+        ],
+        "barriers": [
+          {"symbol_pattern": "snprintf", "property": "destination-bounds", "rationale": "It limits output size but does not quote shell syntax."},
+          {"symbol_pattern": "explicit null guard", "property": "null-dereference", "rationale": "A dominating guard can prevent dereference."}
+        ],
+        "notes": ["External parameters are not attacker-controlled unless the benchmark assumption says so."]
+      },
+      "usage": {"input_tokens": 320, "output_tokens": 260, "total_tokens": 580}
+    },
+    "candidate_explorer:out-of-bounds-write": {
+      "output": {
+        "hypothesis": "The constant index equals the array bound and the write is out of range.",
+        "tracked_value": null,
+        "source_control": "not-external",
+        "sink_reached": true,
+        "path_complete": true,
+        "barrier_effective": false,
+        "confidence": 0.96,
+        "security_facts": ["buffer has size 8", "index 8 is written"],
+        "unresolved_edges": [],
+        "evidence": ["The bounded summary contains the declaration and indexed write."]
+      },
+      "usage": {"input_tokens": 410, "output_tokens": 125, "total_tokens": 535}
+    },
+    "candidate_explorer:null-dereference": {
+      "output": {
+        "hypothesis": "The false allocation branch leaves value null before dereference.",
+        "tracked_value": "value",
+        "source_control": "not-external",
+        "sink_reached": true,
+        "path_complete": true,
+        "barrier_effective": false,
+        "confidence": 0.91,
+        "security_facts": ["value starts null", "allocate can be false", "value is dereferenced after the branch"],
+        "unresolved_edges": [],
+        "evidence": ["Cppcheck and Clang traces describe the false branch."]
+      },
+      "usage": {"input_tokens": 470, "output_tokens": 145, "total_tokens": 615}
+    },
+    "candidate_explorer:double-free": {
+      "output": {
+        "hypothesis": "The same allocation is passed to free twice without reassignment.",
+        "tracked_value": "value",
+        "source_control": "not-external",
+        "sink_reached": true,
+        "path_complete": true,
+        "barrier_effective": false,
+        "confidence": 0.95,
+        "security_facts": ["value is non-null on the continuing path", "free(value) appears twice"],
+        "unresolved_edges": [],
+        "evidence": ["Three independent producers identify the second release."]
+      },
+      "usage": {"input_tokens": 455, "output_tokens": 135, "total_tokens": 590}
+    },
+    "candidate_explorer:unbounded-copy": {
+      "output": {
+        "hypothesis": "An attacker-controlled parameter reaches strcpy with a 16-byte destination.",
+        "tracked_value": "input",
+        "source_control": "attacker-controlled",
+        "sink_reached": true,
+        "path_complete": true,
+        "barrier_effective": false,
+        "confidence": 0.88,
+        "security_facts": ["destination capacity is 16 bytes", "strcpy receives input"],
+        "unresolved_edges": [],
+        "evidence": ["The AI hypothesis and Semgrep location converge on strcpy."]
+      },
+      "usage": {"input_tokens": 440, "output_tokens": 140, "total_tokens": 580}
+    },
+    "candidate_explorer:uncontrolled-format-string": {
+      "output": {
+        "hypothesis": "The attacker-controlled parameter is used directly as the printf format.",
+        "tracked_value": "user_input",
+        "source_control": "attacker-controlled",
+        "sink_reached": true,
+        "path_complete": true,
+        "barrier_effective": false,
+        "confidence": 0.9,
+        "security_facts": ["printf has one non-literal argument", "user_input is the format value"],
+        "unresolved_edges": [],
+        "evidence": ["The parameter and printf call are in the same function."]
+      },
+      "usage": {"input_tokens": 425, "output_tokens": 138, "total_tokens": 563}
+    },
+    "candidate_explorer:shell-command-injection": {
+      "output": {
+        "hypothesis": "The attacker-controlled parameter is interpolated into a command passed to system.",
+        "tracked_value": "user_input",
+        "source_control": "attacker-controlled",
+        "sink_reached": true,
+        "path_complete": true,
+        "barrier_effective": false,
+        "confidence": 0.86,
+        "security_facts": ["snprintf propagates user_input into command", "system receives command", "length bounding does not quote shell syntax"],
+        "unresolved_edges": [],
+        "evidence": ["Lines 9, 12, and 13 form the bounded source-to-sink path."]
+      },
+      "usage": {"input_tokens": 490, "output_tokens": 160, "total_tokens": 650}
+    },
+    "path_validator:out-of-bounds-write": {
+      "output": {
+        "verdict": "confirmed",
+        "confidence": 0.97,
+        "rationale": "The constant write index is equal to the fixed array size.",
+        "source_control": "not-external",
+        "sink_reachable": true,
+        "barrier_effective": false,
+        "path_complete": true,
+        "required_conditions": [{"condition": "the indexed write is executed", "state": "satisfied", "evidence": "The write is unconditional."}],
+        "assumptions": []
+      },
+      "usage": {"input_tokens": 620, "output_tokens": 115, "total_tokens": 735}
+    },
+    "path_validator:null-dereference": {
+      "output": {
+        "verdict": "confirmed",
+        "confidence": 0.93,
+        "rationale": "A feasible false branch leaves value null before the unconditional dereference.",
+        "source_control": "not-external",
+        "sink_reachable": true,
+        "barrier_effective": false,
+        "path_complete": true,
+        "required_conditions": [{"condition": "the pointer remains null on the dereference path", "state": "satisfied", "evidence": "allocate can be false."}],
+        "assumptions": []
+      },
+      "usage": {"input_tokens": 680, "output_tokens": 125, "total_tokens": 805}
+    },
+    "path_validator:double-free": {
+      "output": {
+        "verdict": "confirmed",
+        "confidence": 0.96,
+        "rationale": "The same non-null allocation is released twice without reassignment.",
+        "source_control": "not-external",
+        "sink_reachable": true,
+        "barrier_effective": false,
+        "path_complete": true,
+        "required_conditions": [{"condition": "the same allocation is released twice without reassignment", "state": "satisfied", "evidence": "The two free calls are consecutive on the continuing path."}],
+        "assumptions": []
+      },
+      "usage": {"input_tokens": 670, "output_tokens": 120, "total_tokens": 790}
+    },
+    "path_validator:unbounded-copy": {
+      "output": {
+        "verdict": "confirmed",
+        "confidence": 0.88,
+        "rationale": "Under the explicit fixture assumption, oversized attacker input reaches strcpy without a size barrier.",
+        "source_control": "attacker-controlled",
+        "sink_reachable": true,
+        "barrier_effective": false,
+        "path_complete": true,
+        "required_conditions": [{"condition": "the source exceeds the destination capacity", "state": "satisfied", "evidence": "The synthetic assumption states that input exceeds 16 bytes."}],
+        "assumptions": ["input exceeds the 16-byte destination capacity"]
+      },
+      "usage": {"input_tokens": 650, "output_tokens": 135, "total_tokens": 785}
+    },
+    "path_validator:uncontrolled-format-string": {
+      "output": {
+        "verdict": "confirmed",
+        "confidence": 0.9,
+        "rationale": "Under the fixture assumption, attacker-controlled format directives reach printf directly.",
+        "source_control": "attacker-controlled",
+        "sink_reachable": true,
+        "barrier_effective": false,
+        "path_complete": true,
+        "required_conditions": [{"condition": "the format value is controlled by an external caller", "state": "satisfied", "evidence": "The benchmark marks user_input attacker-controlled."}],
+        "assumptions": ["user_input is attacker-controlled in this synthetic benchmark"]
+      },
+      "usage": {"input_tokens": 640, "output_tokens": 130, "total_tokens": 770}
+    },
+    "path_validator:shell-command-injection": {
+      "output": {
+        "verdict": "confirmed",
+        "confidence": 0.87,
+        "rationale": "Under the fixture assumption, shell metacharacters propagate through snprintf to system without a quoting barrier.",
+        "source_control": "attacker-controlled",
+        "sink_reachable": true,
+        "barrier_effective": false,
+        "path_complete": true,
+        "required_conditions": [{"condition": "external input reaches the shell without quoting or validation", "state": "satisfied", "evidence": "snprintf bounds length but does not quote shell syntax."}],
+        "assumptions": ["user_input contains attacker-controlled shell metacharacters"]
+      },
+      "usage": {"input_tokens": 710, "output_tokens": 145, "total_tokens": 855}
+    },
+    "judge_reporter": {
+      "output": {
+        "decisions": [],
+        "run_summary": "Six synthetic findings have complete evidence under the recorded benchmark assumptions.",
+        "unresolved_risks": ["Three input-dependent findings remain conditional on synthetic caller-control assumptions."]
+      },
+      "usage": {"input_tokens": 980, "output_tokens": 310, "total_tokens": 1290}
+    }
+  }
+}

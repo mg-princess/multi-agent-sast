@@ -1,0 +1,41 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {"type": "string", "enum": ["confirmed", "rejected", "needs-review"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "rationale": {"type": "string"},
+    "source_control": {
+      "type": "string",
+      "enum": ["attacker-controlled", "external-unproven", "not-external", "unknown"]
+    },
+    "sink_reachable": {"type": "boolean"},
+    "barrier_effective": {"type": "boolean"},
+    "path_complete": {"type": "boolean"},
+    "required_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "condition": {"type": "string"},
+          "state": {"type": "string", "enum": ["satisfied", "unsatisfied", "unknown"]},
+          "evidence": {"type": "string"}
+        },
+        "required": ["condition", "state", "evidence"]
+      }
+    },
+    "assumptions": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": [
+    "verdict",
+    "confidence",
+    "rationale",
+    "source_control",
+    "sink_reachable",
+    "barrier_effective",
+    "path_complete",
+    "required_conditions",
+    "assumptions"
+  ]
+}

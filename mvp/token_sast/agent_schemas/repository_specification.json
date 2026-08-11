@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "model_version": {"type": "string"},
+    "focus_kinds": {"type": "array", "items": {"type": "string"}},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol_pattern": {"type": "string"},
+          "kind": {"type": "string"},
+          "rationale": {"type": "string"}
+        },
+        "required": ["symbol_pattern", "kind", "rationale"]
+      }
+    },
+    "sinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol_pattern": {"type": "string"},
+          "property": {"type": "string"},
+          "rationale": {"type": "string"}
+        },
+        "required": ["symbol_pattern", "property", "rationale"]
+      }
+    },
+    "barriers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "symbol_pattern": {"type": "string"},
+          "property": {"type": "string"},
+          "rationale": {"type": "string"}
+        },
+        "required": ["symbol_pattern", "property", "rationale"]
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["model_version", "focus_kinds", "sources", "sinks", "barriers", "notes"]
+}

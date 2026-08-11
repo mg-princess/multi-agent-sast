@@ -1,0 +1,44 @@
+{
+  "true_positives": [
+    {
+      "id": "MS-001",
+      "file": "memory_safety.c",
+      "line": 7,
+      "kind": "out-of-bounds write"
+    },
+    {
+      "id": "MS-002",
+      "file": "memory_safety.c",
+      "line": 16,
+      "kind": "possible null dereference"
+    },
+    {
+      "id": "MS-003",
+      "file": "memory_safety.c",
+      "line": 27,
+      "kind": "double free"
+    },
+    {
+      "id": "MS-004",
+      "file": "memory_safety.c",
+      "line": 33,
+      "kind": "unbounded copy"
+    },
+    {
+      "id": "INJ-001",
+      "file": "injection.c",
+      "line": 6,
+      "kind": "uncontrolled format string"
+    },
+    {
+      "id": "INJ-002",
+      "file": "injection.c",
+      "line": 13,
+      "kind": "shell command injection candidate"
+    }
+  ],
+  "negative_control": {
+    "file": "safe_lookalikes.c",
+    "expected_findings": 0
+  }
+}

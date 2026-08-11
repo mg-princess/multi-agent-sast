@@ -1,0 +1,245 @@
+{
+  "batches": [
+    {
+      "batch_id": "batch-ddd3637cda8ec0c7",
+      "cold": {
+        "agent_cache_hits": 4,
+        "agent_calls": 4,
+        "artifact": "experiments/userland/results/batch-ddd3637cda8ec0c7-codex-luna-v1/final-v2-cold.json",
+        "function_cache_hits": 3,
+        "function_cache_misses": 0,
+        "input_tokens": 74619,
+        "output_tokens": 2198,
+        "reasoning_output_tokens": 1241,
+        "sha256": "73df7ddd0d96682839d04f0ed4833bdfea5c58652f424a782674bd64fc14c087"
+      },
+      "decisions": [
+        {
+          "confidence": 0.96,
+          "id": "SAST-7F76C9FAEB48",
+          "judge_disposition": "defer",
+          "location": {
+            "column": 7,
+            "function": "dtoverlay_apply_overlay_paths",
+            "line": 1113,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "rationale": "The strcpy sink is syntactically reached and target_path has fixed capacity. A preceding check rejects new_path_len at or above sizeof(target_path), indicating a relevant size barrier. However, the summary is partial and does not establish attacker control, exact NUL-termination and length correspondence between p, sym_path, and sym_len, or complete path feasibility. Therefore the candidate cannot be confirmed or rejected.",
+          "severity": "high",
+          "status": "needs-review"
+        },
+        {
+          "confidence": 0.95,
+          "id": "SAST-A15F70E1362E",
+          "judge_disposition": "defer",
+          "location": {
+            "column": 7,
+            "function": "dtoverlay_filter_symbols",
+            "line": 1402,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "rationale": "The strcpy sink is reached, but the destination allocation is calculated as sizeof(*new_str) + strlen(name), which normally provides capacity for the copied string and terminator. However, the length and termination guarantees of fdt_getprop_by_offset, integer-overflow behavior, and attacker control of DTB content are unresolved, so the required overflow condition cannot be established or refuted conclusively.",
+          "severity": "high",
+          "status": "needs-review"
+        },
+        {
+          "confidence": 0.97,
+          "id": "SAST-2B3FA4140454",
+          "judge_disposition": "defer",
+          "location": {
+            "column": 7,
+            "function": "dtoverlay_foreach_override_target",
+            "line": 1859,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "rationale": "The strcpy sink is reached with override_value into a fixed 256-byte destination, and no length barrier is shown. However, attacker control and whether the value exceeds destination capacity are unverified, so the finding requires review.",
+          "severity": "high",
+          "status": "needs-review"
+        }
+      ],
+      "entry_point": {
+        "confidence": 1.0,
+        "evidence": "language entry point",
+        "function_id": "fn-97df43b5dc6c8e63",
+        "id": "ep-64dd46d22b0d595a",
+        "kind": "main",
+        "line": 110,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+        "symbol": "main"
+      },
+      "function_count": 11,
+      "processed_candidates": 3,
+      "property": "unbounded-copy",
+      "selection_rank": 1,
+      "status_counts": {
+        "confirmed": 0,
+        "needs-review": 3,
+        "rejected": 0
+      },
+      "tool_candidate_count": 3,
+      "warm": {
+        "agent_cache_hits": 8,
+        "agent_calls": 0,
+        "artifact": "experiments/userland/results/batch-ddd3637cda8ec0c7-codex-luna-v1/final-v2-warm.json",
+        "function_cache_hits": 3,
+        "saved_tokens": 152106,
+        "sha256": "5ff372b62a90e953e926ffe95ded863d5fecaf06aec5cc27e8f8ab854a0d1478"
+      }
+    },
+    {
+      "batch_id": "batch-820562ea1ac71695",
+      "cold": {
+        "agent_cache_hits": 3,
+        "agent_calls": 2,
+        "artifact": "experiments/userland/results/batch-820562ea1ac71695-codex-luna-v3/final-v2-cold.json",
+        "function_cache_hits": 2,
+        "function_cache_misses": 0,
+        "input_tokens": 39364,
+        "output_tokens": 619,
+        "reasoning_output_tokens": 230,
+        "sha256": "aa2789b3abad8ecdab3edc680e1909a0e278ea7ad04b5aed45dea233096f8075"
+      },
+      "decisions": [
+        {
+          "confidence": 0.98,
+          "id": "SAST-90C3BE5C4A36",
+          "judge_disposition": "report",
+          "location": {
+            "column": 5,
+            "function": "do_ping_test",
+            "line": 953,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "rationale": "The allocation at line 945 may return NULL; params is assigned that value at line 946 and is dereferenced at line 953 via *params, with subsequent field dereferences also present. No null check, assertion, or termination barrier is shown. The source is an allocation-failure null state rather than attacker-controlled input, but the null-dereference path is reachable and complete.",
+          "severity": "medium",
+          "status": "confirmed"
+        },
+        {
+          "confidence": 0.92,
+          "id": "SAST-C34E48DF9CA6",
+          "judge_disposition": "report",
+          "location": {
+            "column": 5,
+            "function": "do_vchi_ping_test",
+            "line": 1068,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "rationale": "The supplied trace shows malloc failure at line 1061, assignment of the null result to params at line 1063, and direct dereference at line 1068. No effective null check, assertion, or terminating barrier is disclosed. The source is allocation failure and is not attacker-controlled.",
+          "severity": "medium",
+          "status": "confirmed"
+        }
+      ],
+      "entry_point": {
+        "confidence": 1.0,
+        "evidence": "language entry point",
+        "function_id": "fn-bb923f267a2dd111",
+        "id": "ep-fbef9f630ccbc2e3",
+        "kind": "main",
+        "line": 1755,
+        "path": "interface/vchiq_arm/vchiq_test.c",
+        "symbol": "main"
+      },
+      "function_count": 5,
+      "processed_candidates": 2,
+      "property": "null-dereference",
+      "selection_rank": 2,
+      "status_counts": {
+        "confirmed": 2,
+        "needs-review": 0,
+        "rejected": 0
+      },
+      "tool_candidate_count": 9,
+      "warm": {
+        "agent_cache_hits": 5,
+        "agent_calls": 0,
+        "artifact": "experiments/userland/results/batch-820562ea1ac71695-codex-luna-v3/final-v2-warm.json",
+        "function_cache_hits": 2,
+        "saved_tokens": 97743,
+        "sha256": "27fcf03e83900498f4b29c7a784e2b9c69772ea349c2dc66287258551bbb0343"
+      }
+    },
+    {
+      "batch_id": "batch-27ab9421ac1029c8",
+      "cold": {
+        "agent_cache_hits": 2,
+        "agent_calls": 1,
+        "artifact": "experiments/userland/results/batch-27ab9421ac1029c8-codex-luna-v1/final-v2-cold.json",
+        "function_cache_hits": 1,
+        "function_cache_misses": 0,
+        "input_tokens": 19017,
+        "output_tokens": 246,
+        "reasoning_output_tokens": 88,
+        "sha256": "193c15287c411d99a249c2249431f635d26413204f805fe0508fbdd016176f3d"
+      },
+      "decisions": [
+        {
+          "confidence": 0.99,
+          "id": "SAST-5979548BB63E",
+          "judge_disposition": "drop",
+          "location": {
+            "column": 9,
+            "function": "main",
+            "line": 63,
+            "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
+          },
+          "rationale": "printf is reached with Usage, but Usage is initialized exclusively from fixed string literals. The supplied evidence does not establish attacker or external control of the format value, so the required security condition is unsatisfied.",
+          "severity": "high",
+          "status": "rejected"
+        }
+      ],
+      "entry_point": {
+        "confidence": 1.0,
+        "evidence": "language entry point",
+        "function_id": "fn-0ff268210bd38556",
+        "id": "ep-88bfa9ec9840274e",
+        "kind": "main",
+        "line": 50,
+        "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
+        "symbol": "main"
+      },
+      "function_count": 4,
+      "processed_candidates": 1,
+      "property": "uncontrolled-format-string",
+      "selection_rank": 3,
+      "status_counts": {
+        "confirmed": 0,
+        "needs-review": 0,
+        "rejected": 1
+      },
+      "tool_candidate_count": 1,
+      "warm": {
+        "agent_cache_hits": 3,
+        "agent_calls": 0,
+        "artifact": "experiments/userland/results/batch-27ab9421ac1029c8-codex-luna-v1/final-v2-warm.json",
+        "function_cache_hits": 1,
+        "saved_tokens": 53697,
+        "sha256": "663223f1c2b47088621e97e780ccc020b92db63c0df1333354f8409fedeb1004"
+      }
+    }
+  ],
+  "notes": [
+    "Finalization artifacts reuse unchanged role responses after policy/prompt refinements; cold_agent_cache_hits records that reuse explicitly, so they are not fresh-cache cost measurements.",
+    "Warm saved_tokens are exact cached Codex CLI session usage, not a prompt character estimate.",
+    "needs-review candidates are preserved in deferred_findings rather than reported as confirmed vulnerabilities."
+  ],
+  "schema_version": "1.0.0",
+  "selection_artifact": {
+    "path": "experiments/userland/results/batch-selection.json",
+    "sha256": "24468bb98a87822f650c12c5a02b9f6781f1327f3642c3419d51121c3358c539"
+  },
+  "selection_policy_version": "ep-co-tool-evidence-v2",
+  "totals": {
+    "cold_agent_cache_hits": 9,
+    "cold_agent_calls": 7,
+    "cold_input_tokens": 133000,
+    "cold_output_tokens": 3063,
+    "confirmed": 2,
+    "needs_review": 3,
+    "processed_candidates": 6,
+    "rejected": 1,
+    "warm_agent_cache_hits": 16,
+    "warm_agent_calls": 0,
+    "warm_function_cache_hits": 6,
+    "warm_saved_tokens": 303546
+  }
+}

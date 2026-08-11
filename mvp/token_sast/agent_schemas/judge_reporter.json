@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {"type": "string"},
+          "disposition": {"type": "string", "enum": ["report", "defer", "drop"]},
+          "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"]},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "summary": {"type": "string"},
+          "rationale": {"type": "string"}
+        },
+        "required": ["finding_id", "disposition", "severity", "confidence", "summary", "rationale"]
+      }
+    },
+    "run_summary": {"type": "string"},
+    "unresolved_risks": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["decisions", "run_summary", "unresolved_risks"]
+}

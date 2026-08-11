@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "hypothesis": {"type": "string"},
+    "tracked_value": {"type": ["string", "null"]},
+    "source_control": {
+      "type": "string",
+      "enum": ["attacker-controlled", "external-unproven", "not-external", "unknown"]
+    },
+    "sink_reached": {"type": "boolean"},
+    "path_complete": {"type": "boolean"},
+    "barrier_effective": {"type": "boolean"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "security_facts": {"type": "array", "items": {"type": "string"}},
+    "unresolved_edges": {"type": "array", "items": {"type": "string"}},
+    "evidence": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": [
+    "hypothesis",
+    "tracked_value",
+    "source_control",
+    "sink_reached",
+    "path_complete",
+    "barrier_effective",
+    "confidence",
+    "security_facts",
+    "unresolved_edges",
+    "evidence"
+  ]
+}

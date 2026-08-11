@@ -1,0 +1,4 @@
+interface:
+  display_name: "Token-Efficient SAST"
+  short_description: "On-demand cached C/C++ security analysis"
+  default_prompt: "Use $token-efficient-sast to analyze C/C++ findings with progressive disclosure, shared caching, and conditional validation."
