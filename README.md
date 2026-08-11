@@ -6,7 +6,7 @@
 | 과정 | BoB 15기 보안컨설팅 |
 | 분석 대상 | [raspberrypi/userland](https://github.com/raspberrypi/userland) |
 | 대상 커밋 | `a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976` |
-| 프로젝트 저장소 | [mg-princess/token-efficient-multi-agent-sast](https://github.com/mg-princess/token-efficient-multi-agent-sast) |
+| 프로젝트 저장소 | [mg-princess/multi-agent-sast](https://github.com/mg-princess/multi-agent-sast) |
 
 이 프로젝트는 대규모 C/C++ 저장소를 의미 단위로 나눈 뒤, 정적 분석과 역할별 AI 검증을 연결하는 실행형 SAST MVP다. Cppcheck·Semgrep CE·`rg`가 후보를 수집하고, Orchestrator가 필요한 함수와 경로만 Explorer, Validator, Judge에 전달한다. 실제 구현과 실험에 관한 설명은 [REPORT.md](REPORT.md)에 정리했다.
 
@@ -48,8 +48,8 @@ flowchart LR
 ### 1. 저장소와 분석 대상 준비
 
 ```bash
-git clone https://github.com/mg-princess/token-efficient-multi-agent-sast.git
-cd token-efficient-multi-agent-sast
+git clone https://github.com/mg-princess/multi-agent-sast.git
+cd multi-agent-sast
 git clone https://github.com/raspberrypi/userland.git userland-master
 git -C userland-master checkout a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976
 ```

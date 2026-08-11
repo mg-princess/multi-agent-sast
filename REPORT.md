@@ -6,7 +6,7 @@
 | 과정 | BoB 15기 보안컨설팅 |
 | 분석 대상 | `raspberrypi/userland` |
 | 고정 커밋 | `a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976` |
-| GitHub | [mg-princess/token-efficient-multi-agent-sast](https://github.com/mg-princess/token-efficient-multi-agent-sast) |
+| GitHub | [mg-princess/multi-agent-sast](https://github.com/mg-princess/multi-agent-sast) |
 
 ## 1. 과제 개요
 
