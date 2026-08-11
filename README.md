@@ -1,4 +1,4 @@
-# Raspberry Pi Userland용 토큰 효율적 Multi-Agent SAST
+# Raspberry Pi Userland용 Multi-Agent SAST
 
 | 항목 | 내용 |
 |---|---|
