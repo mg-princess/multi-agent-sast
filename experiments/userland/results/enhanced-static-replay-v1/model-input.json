@@ -1,0 +1,2471 @@
+{
+  "limits": {
+    "max_propagators": 24,
+    "max_sanitizers": 12,
+    "max_sources": 24,
+    "max_wrappers": 24,
+    "supported_properties": [
+      "shell-command-injection",
+      "unbounded-copy",
+      "uncontrolled-format-string"
+    ]
+  },
+  "model_contract": "entrypoint source -> project propagator -> sanitizer -> project wrapper -> standard security sink",
+  "propagator_opportunities": [
+    {
+      "from_argument_indices": [
+        0,
+        1,
+        2
+      ],
+      "function_symbol": "dtoverlay_find_node",
+      "line": 216,
+      "path": "helpers/dtoverlay/dtoverlay.c",
+      "property": "unbounded-copy",
+      "to_return": true,
+      "variadic_start_index": null
+    },
+    {
+      "from_argument_indices": [
+        0,
+        1,
+        2
+      ],
+      "function_symbol": "dtoverlay_get_target_offset",
+      "line": 978,
+      "path": "helpers/dtoverlay/dtoverlay.c",
+      "property": "unbounded-copy",
+      "to_return": true,
+      "variadic_start_index": null
+    },
+    {
+      "from_argument_indices": [
+        0,
+        1
+      ],
+      "function_symbol": "fdt_get_name",
+      "line": 287,
+      "path": "opensrc/helpers/libfdt/fdt_ro.c",
+      "property": "unbounded-copy",
+      "to_return": true,
+      "variadic_start_index": null
+    },
+    {
+      "from_argument_indices": [
+        0,
+        1
+      ],
+      "function_symbol": "fdt_next_subnode",
+      "line": 253,
+      "path": "opensrc/helpers/libfdt/fdt.c",
+      "property": "unbounded-copy",
+      "to_return": true,
+      "variadic_start_index": null
+    },
+    {
+      "from_argument_indices": [
+        0,
+        1,
+        2
+      ],
+      "function_symbol": "fdt_subnode_offset",
+      "line": 231,
+      "path": "opensrc/helpers/libfdt/fdt_ro.c",
+      "property": "unbounded-copy",
+      "to_return": true,
+      "variadic_start_index": null
+    },
+    {
+      "from_argument_indices": [
+        0
+      ],
+      "function_symbol": "glCreateShader",
+      "line": 898,
+      "path": "interface/khronos/glxx/glxx_client.c",
+      "property": "uncontrolled-format-string",
+      "to_return": true,
+      "variadic_start_index": null
+    },
+    {
+      "from_argument_indices": [
+        0
+      ],
+      "function_symbol": "sprintf_dup",
+      "line": 313,
+      "path": "host_applications/linux/apps/dtoverlay/utils.c",
+      "property": "shell-command-injection",
+      "to_return": true,
+      "variadic_start_index": 1
+    },
+    {
+      "from_argument_indices": [
+        0
+      ],
+      "function_symbol": "sprintf_dup",
+      "line": 313,
+      "path": "host_applications/linux/apps/dtoverlay/utils.c",
+      "property": "uncontrolled-format-string",
+      "to_return": true,
+      "variadic_start_index": 1
+    }
+  ],
+  "repository": {
+    "file_count": 654,
+    "function_count": 4403,
+    "repository_id": "e28b74bda4a6531f"
+  },
+  "sanitizer_opportunities": [],
+  "source_opportunities": [
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 53,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/android/apps/vidtex/main.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 47,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/dtmerge/dtmerge.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 110,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+      "property": "shell-command-injection"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 110,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 160,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/gencmd/gencmd.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 402,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/hello_pi/hello_audio/audio.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 306,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/hello_pi/hello_encode/encode.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 50,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 49,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft_2d.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 665,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/hello_pi/hello_jpeg/jpeg.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 233,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/hello_pi/hello_mmal_encode/mmal_encode.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 212,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/hello_pi/hello_video/video.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 1636,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/raspicam/RaspiStill.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 1056,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/raspicam/RaspiStillYUV.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 2395,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/raspicam/RaspiVid.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 1230,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/raspicam/RaspiVidYUV.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 80,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/vcmailbox/vcmailbox.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 69,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/vmcs/test_apps/mmalcam/mmalcam.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 68,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/vmcs/test_apps/mmalplay/mmalplay.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 84,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "interface/mmal/test/examples/example_basic_1.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 125,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "interface/mmal/test/examples/example_basic_2.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 71,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "interface/mmal/test/examples/example_connections.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 37,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "interface/mmal/test/examples/example_graph.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 104,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "interface/mmal/vc/mmal_vc_diag.c",
+      "property": "uncontrolled-format-string"
+    },
+    {
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 1755,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "interface/vchiq_arm/vchiq_test.c",
+      "property": "uncontrolled-format-string"
+    }
+  ],
+  "wrapper_opportunities": [
+    {
+      "caller_count": 2,
+      "caller_symbols": [
+        "dtoverlay_add",
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "fprintf",
+            "free_string",
+            "system",
+            "va_end",
+            "va_start",
+            "vsprintf_dup"
+          ],
+          "line": 256,
+          "path": "host_applications/linux/apps/dtoverlay/utils.c",
+          "signature": "int run_cmd(const char *fmt, ...)"
+        }
+      ],
+      "property": "shell-command-injection",
+      "wrapped_sink_symbol": "system",
+      "wrapper_symbol": "run_cmd"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "play_api_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "ILC_GET_HANDLE",
+            "OMX_SetConfig",
+            "assert",
+            "memset",
+            "strcpy",
+            "strlen"
+          ],
+          "line": 299,
+          "path": "host_applications/linux/apps/hello_pi/hello_audio/audio.c",
+          "signature": "int32_t audioplay_set_dest(AUDIOPLAY_STATE_T *st, const char *name)"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcpy",
+      "wrapper_symbol": "audioplay_set_dest"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "dtoverlay_merge_overlay"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "NON_FATAL",
+            "dtoverlay_debug",
+            "dtoverlay_error",
+            "dtoverlay_find_node",
+            "dtoverlay_get_target_offset",
+            "fdt_for_each_property_offset",
+            "fdt_get_path",
+            "fdt_getprop_by_offset",
+            "fdt_setprop",
+            "strchr",
+            "strcmp",
+            "strcpy",
+            "strlen",
+            "strncmp"
+          ],
+          "line": 1039,
+          "path": "helpers/dtoverlay/dtoverlay.c",
+          "signature": "static int dtoverlay_apply_overlay_paths(DTBLOB_T *base_dtb, int strings_off, DTBLOB_T *overlay_dtb, int frag_off, const char *type)"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcpy",
+      "wrapper_symbol": "dtoverlay_apply_overlay_paths"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "dtoverlay_merge_overlay"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "dtoverlay_error",
+            "dtoverlay_find_node",
+            "fdt_del_node",
+            "fdt_delprop",
+            "fdt_first_property_offset",
+            "fdt_for_each_property_offset",
+            "fdt_getprop_by_offset",
+            "fdt_next_property_offset",
+            "free",
+            "malloc",
+            "strcmp",
+            "strcpy",
+            "strlen"
+          ],
+          "line": 1354,
+          "path": "helpers/dtoverlay/dtoverlay.c",
+          "signature": "int dtoverlay_filter_symbols(DTBLOB_T *dtb)"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcpy",
+      "wrapper_symbol": "dtoverlay_filter_symbols"
+    },
+    {
+      "caller_count": 2,
+      "caller_symbols": [
+        "dtoverlay_apply_override",
+        "dtparam_apply"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "NON_FATAL",
+            "callback",
+            "dtoverlay_error",
+            "dtoverlay_extract_override",
+            "fdt_node_offset_by_phandle",
+            "free",
+            "malloc",
+            "memcpy",
+            "strcpy"
+          ],
+          "line": 1821,
+          "path": "helpers/dtoverlay/dtoverlay.c",
+          "signature": "int dtoverlay_foreach_override_target(DTBLOB_T *dtb, const char *override_name, const char *override_data, int data_len, const char *override_value, override_callback_t callback, void *callback_state)"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcpy",
+      "wrapper_symbol": "dtoverlay_foreach_override_target"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "rawvideo_reader_open"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "LOG_ERROR",
+            "READ_BYTES",
+            "_READ_U8",
+            "from_yuv4mpeg2",
+            "memcmp",
+            "memcpy",
+            "read_yuv4mpeg2_option",
+            "sscanf",
+            "strcpy"
+          ],
+          "line": 114,
+          "path": "containers/raw/raw_video_reader.c",
+          "signature": "static VC_CONTAINER_STATUS_T read_yuv4mpeg2_file_header( VC_CONTAINER_T *ctx )"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcpy",
+      "wrapper_symbol": "read_yuv4mpeg2_file_header"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "OMX_GetHandle"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "ilcs_execute_function",
+            "memcpy",
+            "memset",
+            "strcpy",
+            "strlen",
+            "vcos_malloc",
+            "vcos_semaphore_post",
+            "vcos_semaphore_wait"
+          ],
+          "line": 756,
+          "path": "interface/vmcs_host/vcilcs_out.c",
+          "signature": "OMX_ERRORTYPE vcil_out_create_component(ILCS_COMMON_T *st, OMX_HANDLETYPE hComponent, OMX_STRING component_name)"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcpy",
+      "wrapper_symbol": "vcil_out_create_component"
+    },
+    {
+      "caller_count": 2,
+      "caller_symbols": [
+        "main",
+        "runApp"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "exit",
+            "printf",
+            "single_get_func_table",
+            "vc_gencmd",
+            "vc_vchi_bufman_init",
+            "vc_vchi_cec_init",
+            "vc_vchi_dispmanx_init",
+            "vc_vchi_gencmd_init",
+            "vc_vchi_tv_init",
+            "vchi_connect",
+            "vchi_create_connection",
+            "vchi_initialise",
+            "vchi_mphi_message_driver_func_table",
+            "vchiq_initialise",
+            "vcos_assert",
+            "vcos_init",
+            "vcos_log"
+          ],
+          "line": 84,
+          "path": "host_applications/linux/libs/bcm_host/bcm_host.c",
+          "signature": "void bcm_host_init(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "bcm_host_init"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "printf",
+            "vcos_getmicrosecs",
+            "vcos_sleep"
+          ],
+          "line": 1640,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static void check_timer(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "check_timer"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_functional_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "EXPECT",
+            "INIT_PARAMS",
+            "VCHIQ_MAKE_FOURCC",
+            "func_data_test",
+            "memset",
+            "printf",
+            "setup_auto_kill",
+            "vchiq_add_service",
+            "vchiq_connect",
+            "vchiq_get_config",
+            "vchiq_initialise",
+            "vchiq_open_service",
+            "vchiq_queue_bulk_receive",
+            "vchiq_queue_bulk_transmit",
+            "vchiq_queue_message",
+            "vchiq_remove_service",
+            "vchiq_set_service_option",
+            "vchiq_shutdown",
+            "vcos_countof",
+            "vcos_event_create",
+            "vcos_event_delete",
+            "vcos_event_wait"
+          ],
+          "line": 755,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static VCHIQ_STATUS_T do_functional_test(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "do_functional_test"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_ping_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "bulk",
+            "free",
+            "malloc",
+            "ping",
+            "printf",
+            "vchiq_bulk_transmit",
+            "vchiq_queue_bulk_transmit",
+            "vchiq_queue_message",
+            "vchiq_set_service_option",
+            "vcos_event_wait",
+            "vcos_getmicrosecs",
+            "vcos_max",
+            "vcos_sleep"
+          ],
+          "line": 941,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static void do_ping_test(VCHIQ_SERVICE_HANDLE_T service, int size, int async, int oneway, int iters)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "do_ping_test"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "printf",
+            "strrchr"
+          ],
+          "line": 240,
+          "path": "interface/mmal/vc/mmal_vc_diag.c",
+          "signature": "static int do_usage(int argc, const char **argv)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "do_usage"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_ping_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "bulk",
+            "free",
+            "malloc",
+            "ping",
+            "printf",
+            "vchi_bulk_queue_transmit",
+            "vchi_msg_dequeue",
+            "vchi_msg_queue",
+            "vchiq_set_service_option",
+            "vcos_event_wait",
+            "vcos_getmicrosecs",
+            "vcos_max",
+            "vcos_sleep"
+          ],
+          "line": 1056,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static void do_vchi_ping_test(VCHI_SERVICE_HANDLE_T service, int size, int async, int oneway, int iters)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "do_vchi_ping_test"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "Overlays",
+            "dtoverlay_dtb_trailer",
+            "dtoverlay_dtb_trailer_len",
+            "dtoverlay_free_dtb",
+            "dtoverlay_load_dtb",
+            "error",
+            "printf",
+            "sprintf_dup",
+            "strchr"
+          ],
+          "line": 790,
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "static int dtoverlay_list(STATE_T *state)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "dtoverlay_list"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "closedir",
+            "error",
+            "memcmp",
+            "opendir",
+            "overlays",
+            "printf",
+            "readdir",
+            "strchr",
+            "strcmp",
+            "string_vec_add",
+            "string_vec_find",
+            "string_vec_init",
+            "string_vec_sort",
+            "string_vec_uninit",
+            "strlen"
+          ],
+          "line": 831,
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "static int dtoverlay_list_all(STATE_T *state)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "dtoverlay_list_all"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "gencmd",
+            "mbox_close",
+            "mbox_open",
+            "printf",
+            "strlen",
+            "strncat"
+          ],
+          "line": 116,
+          "path": "host_applications/linux/apps/gencmd/gencmd.c",
+          "signature": "int main_mbox(int argc, char *argv[])"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "main_mbox"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "gpu_fft_alloc"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "close",
+            "exit",
+            "mmap",
+            "open",
+            "printf"
+          ],
+          "line": 42,
+          "path": "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c",
+          "signature": "void *mapmem(unsigned base, unsigned size)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "mapmem"
+    },
+    {
+      "caller_count": 3,
+      "caller_symbols": [
+        "clnt_callback",
+        "func_clnt_callback",
+        "vchi_clnt_callback"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "memcmp",
+            "printf"
+          ],
+          "line": 1597,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static int mem_check(const void *expected, const void *actual, int size)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "mem_check"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "fatal_error",
+            "free_string",
+            "memcmp",
+            "overlay_help_close",
+            "overlay_help_field_data",
+            "overlay_help_find",
+            "overlay_help_find_field",
+            "overlay_help_open",
+            "overlay_help_print_field",
+            "printf",
+            "sprintf_dup",
+            "strcmp",
+            "strcspn",
+            "strlen"
+          ],
+          "line": 963,
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "static void overlay_help(const char *overlay, const char **params)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "overlay_help"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "overlay_help"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "overlay_help_field_data",
+            "overlay_help_find_field",
+            "printf",
+            "strlen"
+          ],
+          "line": 172,
+          "path": "host_applications/linux/apps/dtoverlay/utils.c",
+          "signature": "void overlay_help_print_field(OVERLAY_HELP_STATE_T *state, const char *field, const char *label, int indent, int strip_blanks)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "overlay_help_print_field"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "decodeImage"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "OMX_AllocateBuffer",
+            "OMX_GetParameter",
+            "OMX_SendCommand",
+            "OMX_SetParameter",
+            "OMX_SetupTunnel",
+            "OMX_UseBuffer",
+            "fflush",
+            "fprintf",
+            "ilclient_change_component_state",
+            "ilclient_disable_port",
+            "ilclient_wait_for_event",
+            "perror",
+            "posix_memalign",
+            "printf",
+            "requirement",
+            "state"
+          ],
+          "line": 54,
+          "path": "host_applications/linux/apps/hello_pi/hello_jpeg/jpeg.c",
+          "signature": "int portSettingsChanged(OPENMAX_JPEG_DECODER * decoder)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "portSettingsChanged"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "do_components"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "corrupt",
+            "destroyed",
+            "fprintf",
+            "printf"
+          ],
+          "line": 407,
+          "path": "interface/mmal/vc/mmal_vc_diag.c",
+          "signature": "static int print_component_stats(const MMAL_VC_STATS_T *stats)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "print_component_stats"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "video_encode_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "printf"
+          ],
+          "line": 71,
+          "path": "host_applications/linux/apps/hello_pi/hello_encode/encode.c",
+          "signature": "static void print_def(OMX_PARAM_PORTDEFINITIONTYPE def)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "print_def"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "do_eventlog"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "handler",
+            "printf",
+            "vcos_min"
+          ],
+          "line": 311,
+          "path": "interface/mmal/vc/mmal_vc_diag.c",
+          "signature": "static void print_mmal_event_log(VC_MEM_ACCESS_HANDLE_T vc, MMAL_DBG_LOG_T *log)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "print_mmal_event_log"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "close",
+            "ioctl",
+            "open",
+            "printf",
+            "sleep"
+          ],
+          "line": 136,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static void reserve_test(int reserve, int delay)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "reserve_test"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "init_shaders"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "glGetShaderInfoLog",
+            "printf"
+          ],
+          "line": 75,
+          "path": "host_applications/linux/apps/hello_pi/hello_triangle2/triangle2.c",
+          "signature": "static void showlog(GLint shader)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "showlog"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "init_shaders"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "glGetProgramInfoLog",
+            "printf"
+          ],
+          "line": 83,
+          "path": "host_applications/linux/apps/hello_pi/hello_triangle2/triangle2.c",
+          "signature": "static void showprogramlog(GLint shader)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "showprogramlog"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "test_mmal_camcorder"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "Error",
+            "INIT_PARAMETER",
+            "LOG_ERROR",
+            "VCOS_TICKS_TO_MS",
+            "connect_ports",
+            "disable_port",
+            "fclose",
+            "fill_port_from_pool",
+            "fopen",
+            "fprintf",
+            "fwrite",
+            "mmal_buffer_header_mem_lock",
+            "mmal_buffer_header_mem_unlock",
+            "mmal_buffer_header_release",
+            "mmal_component_destroy",
+            "mmal_component_disable",
+            "mmal_port_parameter_get",
+            "mmal_port_parameter_set",
+            "mmal_port_pool_destroy",
+            "mmal_queue_destroy",
+            "mmal_queue_get",
+            "mmalcam_next_colour_param",
+            "mmalcam_next_drc",
+            "mmalcam_next_effect",
+            "mmalcam_next_focus",
+            "mmalcam_next_hdr",
+            "mmalcam_next_rotation",
+            "mmalcam_next_zoom",
+            "mmalcam_reset_focus",
+            "printf",
+            "send_buffer_from_queue",
+            "setup_output_port",
+            "test_camera_create",
+            "test_container_open",
+            "test_container_write",
+            "test_video_encoder_create",
+            "test_video_render_create",
+            "vc_container_close",
+            "vcos_event_flags_create",
+            "vcos_event_flags_delete",
+            "vcos_event_flags_get",
+            "vcos_get_ms",
+            "vcos_semaphore_post"
+          ],
+          "line": 390,
+          "path": "host_applications/vmcs/test_apps/mmalcam/viewfinder.c",
+          "signature": "int test_mmal_start_camcorder(volatile int *stop, MMALCAM_BEHAVIOUR_T *behaviour)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "test_mmal_start_camcorder"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "printf"
+          ],
+          "line": 161,
+          "path": "host_applications/vmcs/test_apps/mmalcam/mmalcam.c",
+          "signature": "static void test_mmalcam_dump_stats(const char *title, MMAL_PARAMETER_STATISTICS_T* stats)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "test_mmalcam_dump_stats"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "gpu_fft_base_release"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "exit",
+            "munmap",
+            "printf"
+          ],
+          "line": 71,
+          "path": "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c",
+          "signature": "void unmapmem(void *addr, unsigned size)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "unmapmem"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vc_container_log"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "LOG_PRI_VA",
+            "fflush",
+            "level",
+            "printf",
+            "vcos_vlog",
+            "vprintf"
+          ],
+          "line": 79,
+          "path": "containers/core/containers_logging.c",
+          "signature": "void vc_container_log_vargs(VC_CONTAINER_T *ctx, VC_CONTAINER_LOG_TYPE_T type, const char *format, va_list args)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "vc_container_log_vargs"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "VCHIQ_MAKE_FOURCC",
+            "buf_align",
+            "free",
+            "malloc",
+            "memset",
+            "printf",
+            "setup_auto_kill",
+            "vchiq_connect",
+            "vchiq_initialise",
+            "vchiq_open_service",
+            "vchiq_queue_bulk_receive",
+            "vchiq_queue_bulk_transmit",
+            "vchiq_queue_message",
+            "vchiq_remove_service",
+            "vchiq_shutdown",
+            "vcos_event_wait",
+            "vcos_getmicrosecs",
+            "vcos_log_trace",
+            "vcos_mutex_lock",
+            "vcos_mutex_unlock"
+          ],
+          "line": 336,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static VCHIQ_STATUS_T vchiq_bulk_test(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "vchiq_bulk_test"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "VCHIQ_MAKE_FOURCC",
+            "malloc",
+            "memset",
+            "printf",
+            "setup_auto_kill",
+            "vchiq_connect",
+            "vchiq_initialise",
+            "vchiq_open_service",
+            "vchiq_queue_message",
+            "vchiq_remove_service",
+            "vchiq_shutdown",
+            "vcos_event_wait",
+            "vcos_getmicrosecs",
+            "vcos_log_trace"
+          ],
+          "line": 472,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static VCHIQ_STATUS_T vchiq_ctrl_test(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "vchiq_ctrl_test"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "do_functional_test",
+            "printf"
+          ],
+          "line": 585,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static VCHIQ_STATUS_T vchiq_functional_test(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "vchiq_functional_test"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "INIT_PARAMS",
+            "VCHIQ_MAKE_FOURCC",
+            "do_ping_test",
+            "do_vchi_ping_test",
+            "memset",
+            "printf",
+            "setup_auto_kill",
+            "vchi_service_close",
+            "vchi_service_open",
+            "vchiq_close_service",
+            "vchiq_connect",
+            "vchiq_initialise",
+            "vchiq_open_service"
+          ],
+          "line": 600,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static VCHIQ_STATUS_T vchiq_ping_test(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "vchiq_ping_test"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "vchiq_test"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "INIT_PARAMS",
+            "VCHIQ_MAKE_FOURCC",
+            "printf",
+            "setup_auto_kill",
+            "vchiq_bulk_transmit",
+            "vchiq_close_service",
+            "vchiq_connect",
+            "vchiq_initialise",
+            "vchiq_open_service"
+          ],
+          "line": 711,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static VCHIQ_STATUS_T vchiq_signal_test(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "vchiq_signal_test"
+    },
+    {
+      "caller_count": 2,
+      "caller_symbols": [
+        "main",
+        "main_task"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "arguments",
+            "atoi",
+            "check_timer",
+            "exit",
+            "malloc",
+            "printf",
+            "reserve_test",
+            "strcasecmp",
+            "strcmp",
+            "strlen",
+            "usage",
+            "vchiq_bulk_test",
+            "vchiq_ctrl_test",
+            "vchiq_functional_test",
+            "vchiq_ping_test",
+            "vchiq_signal_test",
+            "vcos_demand",
+            "vcos_event_create",
+            "vcos_log_register",
+            "vcos_log_set_level",
+            "vcos_mutex_create",
+            "vcos_thread_create_classic"
+          ],
+          "line": 158,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static int vchiq_test(int argc, char **argv)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "vchiq_test"
+    },
+    {
+      "caller_count": 2,
+      "caller_symbols": [
+        "vcos_abort",
+        "vcos_pthreads_logging_assert"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "backtrace",
+            "backtrace_symbols",
+            "free",
+            "printf"
+          ],
+          "line": 39,
+          "path": "interface/vcos/glibc/vcos_backtrace.c",
+          "signature": "void vcos_backtrace_self(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "vcos_backtrace_self"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "ALIGN_UP",
+            "ILC_GET_HANDLE",
+            "OMX_Deinit",
+            "OMX_EmptyThisBuffer",
+            "OMX_FillThisBuffer",
+            "OMX_GetParameter",
+            "OMX_Init",
+            "OMX_SetParameter",
+            "exit",
+            "fclose",
+            "fopen",
+            "fwrite",
+            "generate_test_card",
+            "ilclient_change_component_state",
+            "ilclient_cleanup_components",
+            "ilclient_create_component",
+            "ilclient_destroy",
+            "ilclient_disable_port_buffers",
+            "ilclient_enable_port_buffers",
+            "ilclient_get_input_buffer",
+            "ilclient_get_output_buffer",
+            "ilclient_init",
+            "ilclient_state_transition",
+            "memset",
+            "print_def",
+            "printf"
+          ],
+          "line": 91,
+          "path": "host_applications/linux/apps/hello_pi/hello_encode/encode.c",
+          "signature": "static int video_encode_test(char *outputfilename)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "video_encode_test"
+    },
+    {
+      "caller_count": 2,
+      "caller_symbols": [
+        "main",
+        "teapot_gl_init"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "allocbuffer",
+            "create_vbo",
+            "deindex",
+            "fclose",
+            "freebuffer",
+            "fwrite",
+            "host_file_open",
+            "load_texture",
+            "load_wavefront_dat",
+            "load_wavefront_obj",
+            "malloc",
+            "memset",
+            "strcat",
+            "strcpy",
+            "strlen",
+            "strncmp",
+            "vc_assert"
+          ],
+          "line": 354,
+          "path": "host_applications/linux/apps/hello_pi/hello_teapot/models.c",
+          "signature": "MODEL_T load_wavefront(const char *modelname, const char *texturename)"
+        },
+        {
+          "calls": [
+            "allocbuffer",
+            "create_vbo",
+            "deindex",
+            "fclose",
+            "freebuffer",
+            "fwrite",
+            "host_file_open",
+            "load_texture",
+            "load_wavefront_dat",
+            "load_wavefront_obj",
+            "malloc",
+            "memset",
+            "strcat",
+            "strcpy",
+            "strlen",
+            "strncmp",
+            "vc_assert"
+          ],
+          "line": 360,
+          "path": "host_applications/linux/apps/raspicam/gl_scenes/models.c",
+          "signature": "MODEL_T load_wavefront(const char *modelname, const char *texturename)"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcat",
+      "wrapper_symbol": "load_wavefront"
+    },
+    {
+      "caller_count": 2,
+      "caller_symbols": [
+        "main",
+        "teapot_gl_init"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "allocbuffer",
+            "create_vbo",
+            "deindex",
+            "fclose",
+            "freebuffer",
+            "fwrite",
+            "host_file_open",
+            "load_texture",
+            "load_wavefront_dat",
+            "load_wavefront_obj",
+            "malloc",
+            "memset",
+            "strcat",
+            "strcpy",
+            "strlen",
+            "strncmp",
+            "vc_assert"
+          ],
+          "line": 354,
+          "path": "host_applications/linux/apps/hello_pi/hello_teapot/models.c",
+          "signature": "MODEL_T load_wavefront(const char *modelname, const char *texturename)"
+        },
+        {
+          "calls": [
+            "allocbuffer",
+            "create_vbo",
+            "deindex",
+            "fclose",
+            "freebuffer",
+            "fwrite",
+            "host_file_open",
+            "load_texture",
+            "load_wavefront_dat",
+            "load_wavefront_obj",
+            "malloc",
+            "memset",
+            "strcat",
+            "strcpy",
+            "strlen",
+            "strncmp",
+            "vc_assert"
+          ],
+          "line": 360,
+          "path": "host_applications/linux/apps/raspicam/gl_scenes/models.c",
+          "signature": "MODEL_T load_wavefront(const char *modelname, const char *texturename)"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcpy",
+      "wrapper_symbol": "load_wavefront"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "load_wavefront"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "centre_and_rescale",
+            "centre_and_rescale2",
+            "countof",
+            "fclose",
+            "fopen",
+            "fread",
+            "memcpy",
+            "memmove",
+            "printf",
+            "renormalise",
+            "sscanf",
+            "strcmp",
+            "strcpy",
+            "strlen",
+            "strncmp",
+            "vc_assert"
+          ],
+          "line": 204,
+          "path": "host_applications/linux/apps/hello_pi/hello_teapot/models.c",
+          "signature": "static int load_wavefront_obj(const char *modelname, WAVEFRONT_MODEL_T *model, struct wavefront_model_loading_s *m)"
+        },
+        {
+          "calls": [
+            "centre_and_rescale",
+            "centre_and_rescale2",
+            "countof",
+            "fclose",
+            "fopen",
+            "fread",
+            "memcpy",
+            "memmove",
+            "printf",
+            "renormalise",
+            "sscanf",
+            "strcmp",
+            "strcpy",
+            "strlen",
+            "strncmp",
+            "vc_assert"
+          ],
+          "line": 210,
+          "path": "host_applications/linux/apps/raspicam/gl_scenes/models.c",
+          "signature": "static int load_wavefront_obj(const char *modelname, WAVEFRONT_MODEL_T *model, struct wavefront_model_loading_s *m)"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcpy",
+      "wrapper_symbol": "load_wavefront_obj"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "init_shaders"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "isalpha",
+            "printf",
+            "putchar",
+            "sscanf",
+            "strcpy",
+            "vc_container_net_accept",
+            "vc_container_net_close",
+            "vc_container_net_get_client_name",
+            "vc_container_net_get_client_port",
+            "vc_container_net_listen",
+            "vc_container_net_open",
+            "vc_container_net_read",
+            "vc_container_net_status",
+            "vc_container_net_write"
+          ],
+          "line": 40,
+          "path": "containers/test/stream_server.c",
+          "signature": "int main(int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "dtoverlay_apply_override",
+            "dtoverlay_debug",
+            "dtoverlay_enable_debug",
+            "dtoverlay_find_node",
+            "dtoverlay_find_override",
+            "dtoverlay_fixup_overlay",
+            "dtoverlay_free_dtb",
+            "dtoverlay_get_property",
+            "dtoverlay_init_map",
+            "dtoverlay_load_dtb",
+            "dtoverlay_merge_overlay",
+            "dtoverlay_pack_dtb",
+            "dtoverlay_remap_overlay",
+            "dtoverlay_save_dtb",
+            "dtoverlay_set_synonym",
+            "memmove",
+            "printf",
+            "strcmp",
+            "strcpy",
+            "strcspn",
+            "strdup",
+            "strlen",
+            "strnlen",
+            "strrchr",
+            "usage"
+          ],
+          "line": 47,
+          "path": "host_applications/linux/apps/dtmerge/dtmerge.c",
+          "signature": "int main(int argc, char **argv)"
+        }
+      ],
+      "property": "unbounded-copy",
+      "wrapped_sink_symbol": "strcpy",
+      "wrapper_symbol": "main"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "eglCreateImageKHR",
+            "exit",
+            "glBindTexture",
+            "glEnable",
+            "glEnableClientState",
+            "glGenTextures",
+            "glTexCoordPointer",
+            "glTexImage2D",
+            "glTexParameteri",
+            "printf",
+            "pthread_create"
+          ],
+          "line": 379,
+          "path": "host_applications/linux/apps/hello_pi/hello_teapot/triangle.c",
+          "signature": "static void init_textures(CUBE_STATE_T *state)"
+        },
+        {
+          "calls": [
+            "eglCreateImageKHR",
+            "exit",
+            "glBindTexture",
+            "glEnable",
+            "glEnableClientState",
+            "glGenTextures",
+            "glTexCoordPointer",
+            "glTexImage2D",
+            "glTexParameteri",
+            "printf",
+            "pthread_create"
+          ],
+          "line": 393,
+          "path": "host_applications/linux/apps/hello_pi/hello_videocube/triangle.c",
+          "signature": "static void init_textures(CUBE_STATE_T *state)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "init_textures"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "load_wavefront"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "centre_and_rescale",
+            "centre_and_rescale2",
+            "countof",
+            "fclose",
+            "fopen",
+            "fread",
+            "memcpy",
+            "memmove",
+            "printf",
+            "renormalise",
+            "sscanf",
+            "strcmp",
+            "strcpy",
+            "strlen",
+            "strncmp",
+            "vc_assert"
+          ],
+          "line": 204,
+          "path": "host_applications/linux/apps/hello_pi/hello_teapot/models.c",
+          "signature": "static int load_wavefront_obj(const char *modelname, WAVEFRONT_MODEL_T *model, struct wavefront_model_loading_s *m)"
+        },
+        {
+          "calls": [
+            "centre_and_rescale",
+            "centre_and_rescale2",
+            "countof",
+            "fclose",
+            "fopen",
+            "fread",
+            "memcpy",
+            "memmove",
+            "printf",
+            "renormalise",
+            "sscanf",
+            "strcmp",
+            "strcpy",
+            "strlen",
+            "strncmp",
+            "vc_assert"
+          ],
+          "line": 210,
+          "path": "host_applications/linux/apps/raspicam/gl_scenes/models.c",
+          "signature": "static int load_wavefront_obj(const char *modelname, WAVEFRONT_MODEL_T *model, struct wavefront_model_loading_s *m)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "load_wavefront_obj"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "bitrate",
+            "buffers",
+            "countof",
+            "format",
+            "option",
+            "printf",
+            "sscanf",
+            "strcmp",
+            "strrchr",
+            "test_mmalcam_parse_rect"
+          ],
+          "line": 183,
+          "path": "host_applications/vmcs/test_apps/mmalcam/mmalcam.c",
+          "signature": "static int test_parse_cmdline(int argc, const char **argv)"
+        },
+        {
+          "calls": [
+            "URI",
+            "connections",
+            "exit",
+            "fprintf",
+            "get_format",
+            "mode",
+            "option",
+            "pipeline",
+            "printf",
+            "sscanf",
+            "stepping",
+            "strcmp",
+            "strrchr",
+            "v"
+          ],
+          "line": 260,
+          "path": "host_applications/vmcs/test_apps/mmalplay/mmalplay.c",
+          "signature": "static int test_parse_cmdline(int argc, const char **argv)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "test_parse_cmdline"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "main"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "ILC_GET_HANDLE",
+            "OMX_Deinit",
+            "OMX_EmptyThisBuffer",
+            "OMX_FillThisBuffer",
+            "OMX_FreeBuffer",
+            "OMX_Init",
+            "OMX_SendCommand",
+            "OMX_SetParameter",
+            "OMX_UseEGLImage",
+            "exit",
+            "fclose",
+            "feof",
+            "fopen",
+            "fread",
+            "ilclient_change_component_state",
+            "ilclient_cleanup_components",
+            "ilclient_create_component",
+            "ilclient_destroy",
+            "ilclient_disable_port_buffers",
+            "ilclient_disable_tunnel",
+            "ilclient_enable_port",
+            "ilclient_enable_port_buffers",
+            "ilclient_flush_tunnels",
+            "ilclient_get_input_buffer",
+            "ilclient_init",
+            "ilclient_remove_event",
+            "ilclient_set_fill_buffer_done_callback",
+            "ilclient_setup_tunnel",
+            "ilclient_state_transition",
+            "ilclient_teardown_tunnels",
+            "ilclient_wait_for_event",
+            "memset",
+            "printf",
+            "rewind",
+            "set_tunnel"
+          ],
+          "line": 64,
+          "path": "host_applications/linux/apps/hello_pi/hello_teapot/video.c",
+          "signature": "void *video_decode_test(void* arg)"
+        },
+        {
+          "calls": [
+            "ILC_GET_HANDLE",
+            "OMX_Deinit",
+            "OMX_EmptyThisBuffer",
+            "OMX_FillThisBuffer",
+            "OMX_FreeBuffer",
+            "OMX_Init",
+            "OMX_SendCommand",
+            "OMX_SetParameter",
+            "OMX_UseEGLImage",
+            "exit",
+            "fclose",
+            "feof",
+            "fopen",
+            "fread",
+            "ilclient_change_component_state",
+            "ilclient_cleanup_components",
+            "ilclient_create_component",
+            "ilclient_destroy",
+            "ilclient_disable_port_buffers",
+            "ilclient_disable_tunnel",
+            "ilclient_enable_port",
+            "ilclient_enable_port_buffers",
+            "ilclient_flush_tunnels",
+            "ilclient_get_input_buffer",
+            "ilclient_init",
+            "ilclient_remove_event",
+            "ilclient_set_fill_buffer_done_callback",
+            "ilclient_setup_tunnel",
+            "ilclient_state_transition",
+            "ilclient_teardown_tunnels",
+            "ilclient_wait_for_event",
+            "memset",
+            "printf",
+            "rewind",
+            "set_tunnel"
+          ],
+          "line": 64,
+          "path": "host_applications/linux/apps/hello_pi/hello_videocube/video.c",
+          "signature": "void *video_decode_test(void* arg)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "video_decode_test"
+    },
+    {
+      "caller_count": 2,
+      "caller_symbols": [
+        "main",
+        "main_mbox"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "exit",
+            "open",
+            "printf"
+          ],
+          "line": 63,
+          "path": "host_applications/linux/apps/gencmd/gencmd.c",
+          "signature": "static int mbox_open()"
+        },
+        {
+          "calls": [
+            "exit",
+            "open",
+            "printf"
+          ],
+          "line": 247,
+          "path": "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c",
+          "signature": "int mbox_open()"
+        },
+        {
+          "calls": [
+            "exit",
+            "open",
+            "printf"
+          ],
+          "line": 59,
+          "path": "host_applications/linux/apps/vcmailbox/vcmailbox.c",
+          "signature": "static int mbox_open()"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "mbox_open"
+    },
+    {
+      "caller_count": 9,
+      "caller_symbols": [
+        "execute_code",
+        "execute_qpu",
+        "gencmd",
+        "main",
+        "mem_alloc",
+        "mem_free",
+        "mem_lock",
+        "mem_unlock"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "ioctl",
+            "printf"
+          ],
+          "line": 52,
+          "path": "host_applications/linux/apps/gencmd/gencmd.c",
+          "signature": "static int mbox_property(int file_desc, void *buf)"
+        },
+        {
+          "calls": [
+            "ioctl",
+            "printf"
+          ],
+          "line": 87,
+          "path": "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c",
+          "signature": "static int mbox_property(int file_desc, void *buf)"
+        },
+        {
+          "calls": [
+            "ioctl",
+            "printf"
+          ],
+          "line": 48,
+          "path": "host_applications/linux/apps/vcmailbox/vcmailbox.c",
+          "signature": "static int mbox_property(int file_desc, void *buf)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "mbox_property"
+    },
+    {
+      "caller_count": 4,
+      "caller_symbols": [
+        "help_cmd",
+        "main",
+        "vchiq_test",
+        "vcos_cmd_usage"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "dtb",
+            "exit",
+            "parameters",
+            "printf"
+          ],
+          "line": 34,
+          "path": "host_applications/linux/apps/dtmerge/dtmerge.c",
+          "signature": "static void usage(void)"
+        },
+        {
+          "calls": [
+            "dtparams",
+            "exit",
+            "overlay",
+            "overlays",
+            "printf",
+            "run",
+            "strcmp",
+            "strlen"
+          ],
+          "line": 910,
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "static void usage(void)"
+        },
+        {
+          "calls": [
+            "alignment",
+            "exit",
+            "printf",
+            "service",
+            "test"
+          ],
+          "line": 1615,
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static void usage(void)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "usage"
+    },
+    {
+      "caller_count": 1,
+      "caller_symbols": [
+        "init_shaders"
+      ],
+      "definitions": [
+        {
+          "calls": [
+            "malloc",
+            "printf",
+            "putchar",
+            "vc_container_net_close",
+            "vc_container_net_maximum_datagram_size",
+            "vc_container_net_open",
+            "vc_container_net_read",
+            "vc_container_net_status"
+          ],
+          "line": 34,
+          "path": "containers/test/datagram_receiver.c",
+          "signature": "int main(int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "fgets",
+            "malloc",
+            "printf",
+            "strlen",
+            "vc_container_net_close",
+            "vc_container_net_maximum_datagram_size",
+            "vc_container_net_open",
+            "vc_container_net_status",
+            "vc_container_net_write"
+          ],
+          "line": 34,
+          "path": "containers/test/datagram_sender.c",
+          "signature": "int main(int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "buffer",
+            "fclose",
+            "fopen",
+            "fread",
+            "free",
+            "fwrite",
+            "getchar",
+            "malloc",
+            "printf",
+            "reverse_byte_order",
+            "size"
+          ],
+          "line": 56,
+          "path": "containers/test/dump_pktfile.c",
+          "signature": "int main(int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "local_net_control",
+            "nb_char_available",
+            "nb_get_char",
+            "nb_put_char",
+            "nb_set_nonblocking_input",
+            "printf",
+            "vc_container_net_close",
+            "vc_container_net_open",
+            "vc_container_net_read",
+            "vc_container_net_status",
+            "vc_container_net_write"
+          ],
+          "line": 55,
+          "path": "containers/test/stream_client.c",
+          "signature": "int main(int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "isalpha",
+            "printf",
+            "putchar",
+            "sscanf",
+            "strcpy",
+            "vc_container_net_accept",
+            "vc_container_net_close",
+            "vc_container_net_get_client_name",
+            "vc_container_net_get_client_port",
+            "vc_container_net_listen",
+            "vc_container_net_open",
+            "vc_container_net_read",
+            "vc_container_net_status",
+            "vc_container_net_write"
+          ],
+          "line": 40,
+          "path": "containers/test/stream_server.c",
+          "signature": "int main(int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "dtoverlay_apply_override",
+            "dtoverlay_debug",
+            "dtoverlay_enable_debug",
+            "dtoverlay_find_node",
+            "dtoverlay_find_override",
+            "dtoverlay_fixup_overlay",
+            "dtoverlay_free_dtb",
+            "dtoverlay_get_property",
+            "dtoverlay_init_map",
+            "dtoverlay_load_dtb",
+            "dtoverlay_merge_overlay",
+            "dtoverlay_pack_dtb",
+            "dtoverlay_remap_overlay",
+            "dtoverlay_save_dtb",
+            "dtoverlay_set_synonym",
+            "memmove",
+            "printf",
+            "strcmp",
+            "strcpy",
+            "strcspn",
+            "strdup",
+            "strlen",
+            "strnlen",
+            "strrchr",
+            "usage"
+          ],
+          "line": 47,
+          "path": "host_applications/linux/apps/dtmerge/dtmerge.c",
+          "signature": "int main(int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "clock",
+            "fprintf",
+            "fputs",
+            "main_mbox",
+            "printf",
+            "puts",
+            "seconds",
+            "show_usage",
+            "strcmp",
+            "strlen",
+            "strncmp",
+            "vc_gencmd_read_response",
+            "vc_gencmd_send",
+            "vc_gencmd_stop",
+            "vc_vchi_gencmd_init",
+            "vchi_connect",
+            "vchi_disconnect",
+            "vchi_initialise",
+            "vcos_init",
+            "vcos_safe_strcpy"
+          ],
+          "line": 160,
+          "path": "host_applications/linux/apps/gencmd/gencmd.c",
+          "signature": "int main( int argc, char **argv )"
+        },
+        {
+          "calls": [
+            "atoi",
+            "bcm_host_init",
+            "play_api_test",
+            "printf"
+          ],
+          "line": 402,
+          "path": "host_applications/linux/apps/hello_pi/hello_audio/audio.c",
+          "signature": "int main (int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "ALIGN_UP",
+            "FillRect",
+            "assert",
+            "bcm_host_init",
+            "calloc",
+            "printf",
+            "sleep",
+            "vc_dispmanx_display_close",
+            "vc_dispmanx_display_get_info",
+            "vc_dispmanx_display_open",
+            "vc_dispmanx_element_add",
+            "vc_dispmanx_element_remove",
+            "vc_dispmanx_rect_set",
+            "vc_dispmanx_resource_create",
+            "vc_dispmanx_resource_delete",
+            "vc_dispmanx_resource_write_data",
+            "vc_dispmanx_update_start",
+            "vc_dispmanx_update_submit_sync"
+          ],
+          "line": 77,
+          "path": "host_applications/linux/apps/hello_pi/hello_dispmanx/dispmanx.c",
+          "signature": "int main(void)"
+        },
+        {
+          "calls": [
+            "bcm_host_init",
+            "exit",
+            "printf",
+            "video_encode_test"
+          ],
+          "line": 306,
+          "path": "host_applications/linux/apps/hello_pi/hello_encode/encode.c",
+          "signature": "int main(int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "Microseconds",
+            "atoi",
+            "cos",
+            "gpu_fft_execute",
+            "gpu_fft_prepare",
+            "gpu_fft_release",
+            "mbox_open",
+            "pow",
+            "printf",
+            "sqrt",
+            "usleep"
+          ],
+          "line": 50,
+          "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
+          "signature": "int main(int argc, char *argv[])"
+        },
+        {
+          "calls": [
+            "FFT",
+            "GPU_FFT_ROW",
+            "Microseconds",
+            "T",
+            "fopen",
+            "fputc",
+            "fwrite",
+            "gpu_fft_execute",
+            "gpu_fft_prepare",
+            "gpu_fft_release",
+            "gpu_fft_trans_execute",
+            "gpu_fft_trans_prepare",
+            "gpu_fft_trans_release",
+            "mbox_open",
+            "memset",
+            "printf",
+            "usleep"
+          ],
+          "line": 49,
+          "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft_2d.c",
+          "signature": "int main(int argc, char *argv[])"
+        },
+        {
+          "calls": [
+            "assert",
+            "bcm_host_init",
+            "cleanup",
+            "decodeImage",
+            "fclose",
+            "fopen",
+            "fread",
+            "free",
+            "fseek",
+            "ftell",
+            "malloc",
+            "printf",
+            "setupOpenMaxJpegDecoder"
+          ],
+          "line": 665,
+          "path": "host_applications/linux/apps/hello_pi/hello_jpeg/jpeg.c",
+          "signature": "int main(int argc, char *argv[])"
+        },
+        {
+          "calls": [
+            "bcm_host_init",
+            "cube_wavefront",
+            "exit",
+            "exit_func",
+            "get_processor_id",
+            "init_model_proj",
+            "init_ogl",
+            "init_textures",
+            "load_wavefront",
+            "memset",
+            "printf",
+            "puts",
+            "redraw_scene",
+            "signal",
+            "texture",
+            "update_model"
+          ],
+          "line": 455,
+          "path": "host_applications/linux/apps/hello_pi/hello_teapot/triangle.c",
+          "signature": "int main ()"
+        },
+        {
+          "calls": [
+            "bcm_host_init",
+            "exit",
+            "printf",
+            "video_decode_test"
+          ],
+          "line": 212,
+          "path": "host_applications/linux/apps/hello_pi/hello_video/video.c",
+          "signature": "int main (int argc, char **argv)"
+        },
+        {
+          "calls": [
+            "bcm_host_init",
+            "exit",
+            "exit_func",
+            "get_processor_id",
+            "init_model_proj",
+            "init_ogl",
+            "init_textures",
+            "memset",
+            "printf",
+            "puts",
+            "redraw_scene",
+            "signal",
+            "texture",
+            "update_model"
+          ],
+          "line": 470,
+          "path": "host_applications/linux/apps/hello_pi/hello_videocube/triangle.c",
+          "signature": "int main ()"
+        },
+        {
+          "calls": [
+            "printf"
+          ],
+          "line": 32,
+          "path": "host_applications/linux/apps/hello_pi/hello_world/world.c",
+          "signature": "int main(void)"
+        },
+        {
+          "calls": [
+            "atoi",
+            "fclose",
+            "floor",
+            "fopen",
+            "fprintf",
+            "fputc",
+            "fread",
+            "fseek",
+            "ftell",
+            "malloc",
+            "memcpy",
+            "printf",
+            "sqrt"
+          ],
+          "line": 39,
+          "path": "host_applications/linux/apps/raspicam/imv_examples/imv2pgm.c",
+          "signature": "int main(int argc, const char **argv)"
+        },
+        {
+          "calls": [
+            "atoi",
+            "fclose",
+            "fopen",
+            "fprintf",
+            "fread",
+            "fseek",
+            "ftell",
+            "malloc",
+            "memcpy",
+            "printf"
+          ],
+          "line": 38,
+          "path": "host_applications/linux/apps/raspicam/imv_examples/imv2txt.c",
+          "signature": "int main(int argc, const char **argv)"
+        },
+        {
+          "calls": [
+            "mbox_close",
+            "mbox_open",
+            "mbox_property",
+            "printf",
+            "strtoul"
+          ],
+          "line": 80,
+          "path": "host_applications/linux/apps/vcmailbox/vcmailbox.c",
+          "signature": "int main(int argc, char *argv[])"
+        },
+        {
+          "calls": [
+            "LOG_ERROR",
+            "LOG_TRACE",
+            "printf",
+            "signal",
+            "sleep",
+            "test_mmalcam_dump_stats",
+            "test_parse_cmdline",
+            "vcos_assert",
+            "vcos_log_register",
+            "vcos_semaphore_create",
+            "vcos_semaphore_delete",
+            "vcos_semaphore_wait",
+            "vcos_thread_attr_init",
+            "vcos_thread_create",
+            "vcos_thread_join"
+          ],
+          "line": 69,
+          "path": "host_applications/vmcs/test_apps/mmalcam/mmalcam.c",
+          "signature": "int main(int argc, const char **argv)"
+        }
+      ],
+      "property": "uncontrolled-format-string",
+      "wrapped_sink_symbol": "printf",
+      "wrapper_symbol": "main"
+    }
+  ]
+}

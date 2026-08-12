@@ -1,0 +1,102 @@
+{
+  "claim_boundary": "\uc99d\uac15 \uc2e0\uaddc \ud6c4\ubcf4\ub294 \uc0dd\uc131\ub41c \uc815\uc801 \uaddc\uce59\uc758 \ucd9c\ub825\uc774\ub2e4. \uc81c\ud55c Validation\uc740 \uadf8 \uc2e0\uaddc instance\ub9cc \ud310\uc815\ud558\uba70, \uc774\ubc88 \uc7ac\uc0dd\uc5d0\uc11c \uc0b4\uc544\ub0a8\uc740 \ucd94\uac00 \ucde8\uc57d\uc810\uc740 \uc5c6\ub2e4. \ud6c4\ubcf4 \uc218 \uc99d\uac00\ub294 precision, recall \ub610\ub294 \uc2e4\uc81c false negative \uac1c\uc120\uc744 \ub73b\ud558\uc9c0 \uc54a\ub294\ub2e4.",
+  "delta": {
+    "added_finding_ids": [
+      "SAST-4A8DF7E976D1",
+      "SAST-5B260DE0CFF4",
+      "SAST-B7E765FE37DF",
+      "SAST-FFA36BB76986"
+    ],
+    "added_locations": [
+      {
+        "column": 14,
+        "function": "main",
+        "line": 273,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      {
+        "column": 13,
+        "function": "main",
+        "line": 303,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      {
+        "column": 13,
+        "function": "dtoverlay_add",
+        "line": 482,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      {
+        "column": 13,
+        "function": "main",
+        "line": 338,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      }
+    ],
+    "added_unique_candidates": 4,
+    "baseline_unique_candidates": 70,
+    "combined_duplicates_removed": 0,
+    "combined_unique_candidates": 74
+  },
+  "delta_validation": {
+    "candidate_count": 4,
+    "counts": {
+      "deferred": 0,
+      "not_applicable": 0,
+      "reportable": 0,
+      "suppressed": 4
+    },
+    "coverage_complete": true,
+    "result": "validation-results.json"
+  },
+  "enhanced_batch_selection": {
+    "selected_batch_ids": [
+      "batch-00c5f31c6852b519",
+      "batch-820562ea1ac71695",
+      "batch-bf97d0f54c5d7f89"
+    ],
+    "selected_properties": [
+      "shell-command-injection",
+      "null-dereference",
+      "unbounded-copy"
+    ]
+  },
+  "mode": "ai-model-augmented-static-analysis",
+  "model_call": {
+    "backend": "stored-model-replay",
+    "cached": false,
+    "executed": false,
+    "model": null,
+    "response_id": null,
+    "saved_usage": null,
+    "usage": {
+      "cached_input_tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "repository_id": "e28b74bda4a6531f",
+  "schema_version": "1.0.0",
+  "security_model": {
+    "compiled_rules": 2,
+    "opportunities": 51,
+    "proposed_wrappers": 1,
+    "rejected_wrappers": 0,
+    "validated_propagators": 1,
+    "validated_sanitizers": 0,
+    "validated_sources": 1,
+    "validated_wrappers": 1
+  },
+  "static_scan": {
+    "filtered_matches": 0,
+    "generated_duplicates_removed": 0,
+    "generated_unique_candidates": 4,
+    "parse_errors": 1,
+    "raw_matches": 4,
+    "status": "completed-partial",
+    "taint_matches": 0
+  },
+  "status": "completed"
+}

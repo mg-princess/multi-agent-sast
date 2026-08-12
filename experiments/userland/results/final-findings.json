@@ -1,0 +1,383 @@
+{
+  "findings": [
+    {
+      "batch_id": "batch-27ab9421ac1029c8",
+      "changed_after_refinement": false,
+      "final": {
+        "artifact": "experiments/userland/results/batch-27ab9421ac1029c8-codex-luna-v1/final-v2-cold.json",
+        "assumptions": [],
+        "checked_conditions": [],
+        "confidence": 0.99,
+        "disposition": "drop",
+        "rationale": "printf is reached with Usage, but Usage is initialized exclusively from fixed string literals. The supplied evidence does not establish attacker or external control of the format value, so the required security condition is unsatisfied.",
+        "severity": "high",
+        "stage": "initial-three-batch-analysis",
+        "status": "rejected"
+      },
+      "history": [
+        {
+          "artifact": "experiments/userland/results/batch-27ab9421ac1029c8-codex-luna-v1/final-v2-cold.json",
+          "assumptions": [],
+          "checked_conditions": [],
+          "confidence": 0.99,
+          "disposition": "drop",
+          "rationale": "printf is reached with Usage, but Usage is initialized exclusively from fixed string literals. The supplied evidence does not establish attacker or external control of the format value, so the required security condition is unsatisfied.",
+          "severity": "high",
+          "stage": "initial-three-batch-analysis",
+          "status": "rejected"
+        }
+      ],
+      "id": "SAST-5979548BB63E",
+      "location": {
+        "column": 9,
+        "function": "main",
+        "line": 63,
+        "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
+      },
+      "origin_classes": [],
+      "origins": [],
+      "property": "uncontrolled-format-string",
+      "required_conditions": [],
+      "title": null
+    },
+    {
+      "batch_id": "batch-820562ea1ac71695",
+      "changed_after_refinement": false,
+      "final": {
+        "artifact": "experiments/userland/results/batch-820562ea1ac71695-codex-luna-v3/final-v2-cold.json",
+        "assumptions": [],
+        "checked_conditions": [],
+        "confidence": 0.98,
+        "disposition": "report",
+        "rationale": "The allocation at line 945 may return NULL; params is assigned that value at line 946 and is dereferenced at line 953 via *params, with subsequent field dereferences also present. No null check, assertion, or termination barrier is shown. The source is an allocation-failure null state rather than attacker-controlled input, but the null-dereference path is reachable and complete.",
+        "severity": "medium",
+        "stage": "initial-three-batch-analysis",
+        "status": "confirmed"
+      },
+      "history": [
+        {
+          "artifact": "experiments/userland/results/batch-820562ea1ac71695-codex-luna-v3/final-v2-cold.json",
+          "assumptions": [],
+          "checked_conditions": [],
+          "confidence": 0.98,
+          "disposition": "report",
+          "rationale": "The allocation at line 945 may return NULL; params is assigned that value at line 946 and is dereferenced at line 953 via *params, with subsequent field dereferences also present. No null check, assertion, or termination barrier is shown. The source is an allocation-failure null state rather than attacker-controlled input, but the null-dereference path is reachable and complete.",
+          "severity": "medium",
+          "stage": "initial-three-batch-analysis",
+          "status": "confirmed"
+        }
+      ],
+      "id": "SAST-90C3BE5C4A36",
+      "location": {
+        "column": 5,
+        "function": "do_ping_test",
+        "line": 953,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "origin_classes": [],
+      "origins": [],
+      "property": "null-dereference",
+      "required_conditions": [],
+      "title": null
+    },
+    {
+      "batch_id": "batch-820562ea1ac71695",
+      "changed_after_refinement": false,
+      "final": {
+        "artifact": "experiments/userland/results/batch-820562ea1ac71695-codex-luna-v3/final-v2-cold.json",
+        "assumptions": [],
+        "checked_conditions": [],
+        "confidence": 0.92,
+        "disposition": "report",
+        "rationale": "The supplied trace shows malloc failure at line 1061, assignment of the null result to params at line 1063, and direct dereference at line 1068. No effective null check, assertion, or terminating barrier is disclosed. The source is allocation failure and is not attacker-controlled.",
+        "severity": "medium",
+        "stage": "initial-three-batch-analysis",
+        "status": "confirmed"
+      },
+      "history": [
+        {
+          "artifact": "experiments/userland/results/batch-820562ea1ac71695-codex-luna-v3/final-v2-cold.json",
+          "assumptions": [],
+          "checked_conditions": [],
+          "confidence": 0.92,
+          "disposition": "report",
+          "rationale": "The supplied trace shows malloc failure at line 1061, assignment of the null result to params at line 1063, and direct dereference at line 1068. No effective null check, assertion, or terminating barrier is disclosed. The source is allocation failure and is not attacker-controlled.",
+          "severity": "medium",
+          "stage": "initial-three-batch-analysis",
+          "status": "confirmed"
+        }
+      ],
+      "id": "SAST-C34E48DF9CA6",
+      "location": {
+        "column": 5,
+        "function": "do_vchi_ping_test",
+        "line": 1068,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "origin_classes": [],
+      "origins": [],
+      "property": "null-dereference",
+      "required_conditions": [],
+      "title": null
+    },
+    {
+      "batch_id": "batch-ddd3637cda8ec0c7",
+      "changed_after_refinement": true,
+      "final": {
+        "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+        "assumptions": [
+          "Validation is limited to the supplied bounded path evidence."
+        ],
+        "checked_conditions": [
+          {
+            "condition": "the source exceeds the destination capacity",
+            "evidence": "Before strcpy, new_path_len is checked against sizeof(target_path), and the check includes the target path length plus the copied suffix length.",
+            "state": "unsatisfied"
+          }
+        ],
+        "confidence": 0.9,
+        "disposition": "drop",
+        "rationale": "The strcpy sink is reached, but on the reported path new_path_len is checked against the 256-byte target_path capacity before the copy. The supplied evidence therefore refutes the required overflow condition for this path. Source attacker control and caller bindings remain unresolved.",
+        "severity": "high",
+        "stage": "ast-caller-deep-validation",
+        "status": "rejected"
+      },
+      "history": [
+        {
+          "artifact": "experiments/userland/results/batch-ddd3637cda8ec0c7-codex-luna-v1/final-v2-cold.json",
+          "assumptions": [],
+          "checked_conditions": [],
+          "confidence": 0.96,
+          "disposition": "defer",
+          "rationale": "The strcpy sink is syntactically reached and target_path has fixed capacity. A preceding check rejects new_path_len at or above sizeof(target_path), indicating a relevant size barrier. However, the summary is partial and does not establish attacker control, exact NUL-termination and length correspondence between p, sym_path, and sym_len, or complete path feasibility. Therefore the candidate cannot be confirmed or rejected.",
+          "severity": "high",
+          "stage": "initial-three-batch-analysis",
+          "status": "needs-review"
+        },
+        {
+          "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+          "assumptions": [
+            "Validation is limited to the supplied bounded path evidence."
+          ],
+          "checked_conditions": [
+            {
+              "condition": "the source exceeds the destination capacity",
+              "evidence": "Before strcpy, new_path_len is checked against sizeof(target_path), and the check includes the target path length plus the copied suffix length.",
+              "state": "unsatisfied"
+            }
+          ],
+          "confidence": 0.9,
+          "disposition": "drop",
+          "rationale": "The strcpy sink is reached, but on the reported path new_path_len is checked against the 256-byte target_path capacity before the copy. The supplied evidence therefore refutes the required overflow condition for this path. Source attacker control and caller bindings remain unresolved.",
+          "severity": "high",
+          "stage": "ast-caller-deep-validation",
+          "status": "rejected"
+        }
+      ],
+      "id": "SAST-7F76C9FAEB48",
+      "location": {
+        "column": 7,
+        "function": "dtoverlay_apply_overlay_paths",
+        "line": 1113,
+        "path": "helpers/dtoverlay/dtoverlay.c"
+      },
+      "origin_classes": [
+        "ai-specification-expansion",
+        "static-tool"
+      ],
+      "origins": [
+        "semgrep-ce",
+        "rg-specification"
+      ],
+      "property": "unbounded-copy",
+      "required_conditions": [],
+      "title": null
+    },
+    {
+      "batch_id": "batch-ddd3637cda8ec0c7",
+      "changed_after_refinement": true,
+      "final": {
+        "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+        "assumptions": [
+          "Under normal NUL-terminated string semantics, strlen(name) and strcpy(name) refer to the same string length."
+        ],
+        "checked_conditions": [
+          {
+            "condition": "the source exceeds the destination capacity",
+            "evidence": "The allocation is sized as sizeof(*new_str) + strlen(name), which accommodates strlen(name) + 1 copied bytes under normal NUL-terminated semantics; whether fdt_getprop_by_offset guarantees those semantics is unresolved.",
+            "state": "unknown"
+          }
+        ],
+        "confidence": 0.97,
+        "disposition": "drop",
+        "rationale": "The strcpy sink is reached, but the destination allocation includes strlen(name) extra bytes beyond the struct's embedded char[1], matching the copied string including its terminating NUL under normal semantics. However, the supplied evidence does not establish the property length or NUL-termination guarantees of fdt_getprop_by_offset, so the overflow condition cannot be conclusively refuted.",
+        "severity": "high",
+        "stage": "ast-caller-deep-validation",
+        "status": "needs-review"
+      },
+      "history": [
+        {
+          "artifact": "experiments/userland/results/batch-ddd3637cda8ec0c7-codex-luna-v1/final-v2-cold.json",
+          "assumptions": [],
+          "checked_conditions": [],
+          "confidence": 0.95,
+          "disposition": "defer",
+          "rationale": "The strcpy sink is reached, but the destination allocation is calculated as sizeof(*new_str) + strlen(name), which normally provides capacity for the copied string and terminator. However, the length and termination guarantees of fdt_getprop_by_offset, integer-overflow behavior, and attacker control of DTB content are unresolved, so the required overflow condition cannot be established or refuted conclusively.",
+          "severity": "high",
+          "stage": "initial-three-batch-analysis",
+          "status": "needs-review"
+        },
+        {
+          "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+          "assumptions": [
+            "Under normal NUL-terminated string semantics, strlen(name) and strcpy(name) refer to the same string length."
+          ],
+          "checked_conditions": [
+            {
+              "condition": "the source exceeds the destination capacity",
+              "evidence": "The allocation is sized as sizeof(*new_str) + strlen(name), which accommodates strlen(name) + 1 copied bytes under normal NUL-terminated semantics; whether fdt_getprop_by_offset guarantees those semantics is unresolved.",
+              "state": "unknown"
+            }
+          ],
+          "confidence": 0.97,
+          "disposition": "drop",
+          "rationale": "The strcpy sink is reached, but the destination allocation includes strlen(name) extra bytes beyond the struct's embedded char[1], matching the copied string including its terminating NUL under normal semantics. However, the supplied evidence does not establish the property length or NUL-termination guarantees of fdt_getprop_by_offset, so the overflow condition cannot be conclusively refuted.",
+          "severity": "high",
+          "stage": "ast-caller-deep-validation",
+          "status": "needs-review"
+        }
+      ],
+      "id": "SAST-A15F70E1362E",
+      "location": {
+        "column": 7,
+        "function": "dtoverlay_filter_symbols",
+        "line": 1402,
+        "path": "helpers/dtoverlay/dtoverlay.c"
+      },
+      "origin_classes": [
+        "ai-specification-expansion",
+        "static-tool"
+      ],
+      "origins": [
+        "semgrep-ce",
+        "rg-specification"
+      ],
+      "property": "unbounded-copy",
+      "required_conditions": [],
+      "title": null
+    },
+    {
+      "batch_id": "batch-ddd3637cda8ec0c7",
+      "changed_after_refinement": true,
+      "final": {
+        "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+        "assumptions": [
+          "Attacker control of the command-line argument is invocation-dependent and is not established by the supplied evidence.",
+          "No implicit maximum length for argv-derived override_value is assumed."
+        ],
+        "checked_conditions": [
+          {
+            "condition": "the source exceeds the destination capacity",
+            "evidence": "target_value has capacity 256, but the length of override_value is not established.",
+            "state": "unknown"
+          }
+        ],
+        "confidence": 0.88,
+        "disposition": "report",
+        "rationale": "The strcpy sink is directly reached with override_value, and target_value is a 256-byte destination. No destination-size validation or effective property-specific barrier is shown. However, parameter binding is unresolved and the evidence does not establish that the supplied source exceeds 256 bytes or is attacker-controlled, so the finding cannot be confirmed or rejected.",
+        "severity": "high",
+        "stage": "ast-caller-deep-validation",
+        "status": "needs-review"
+      },
+      "history": [
+        {
+          "artifact": "experiments/userland/results/batch-ddd3637cda8ec0c7-codex-luna-v1/final-v2-cold.json",
+          "assumptions": [],
+          "checked_conditions": [],
+          "confidence": 0.97,
+          "disposition": "defer",
+          "rationale": "The strcpy sink is reached with override_value into a fixed 256-byte destination, and no length barrier is shown. However, attacker control and whether the value exceeds destination capacity are unverified, so the finding requires review.",
+          "severity": "high",
+          "stage": "initial-three-batch-analysis",
+          "status": "needs-review"
+        },
+        {
+          "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+          "assumptions": [
+            "Attacker control of the command-line argument is invocation-dependent and is not established by the supplied evidence.",
+            "No implicit maximum length for argv-derived override_value is assumed."
+          ],
+          "checked_conditions": [
+            {
+              "condition": "the source exceeds the destination capacity",
+              "evidence": "target_value has capacity 256, but the length of override_value is not established.",
+              "state": "unknown"
+            }
+          ],
+          "confidence": 0.88,
+          "disposition": "report",
+          "rationale": "The strcpy sink is directly reached with override_value, and target_value is a 256-byte destination. No destination-size validation or effective property-specific barrier is shown. However, parameter binding is unresolved and the evidence does not establish that the supplied source exceeds 256 bytes or is attacker-controlled, so the finding cannot be confirmed or rejected.",
+          "severity": "high",
+          "stage": "ast-caller-deep-validation",
+          "status": "needs-review"
+        }
+      ],
+      "id": "SAST-2B3FA4140454",
+      "location": {
+        "column": 7,
+        "function": "dtoverlay_foreach_override_target",
+        "line": 1859,
+        "path": "helpers/dtoverlay/dtoverlay.c"
+      },
+      "origin_classes": [
+        "ai-specification-expansion",
+        "static-tool"
+      ],
+      "origins": [
+        "semgrep-ce",
+        "rg-specification"
+      ],
+      "property": "unbounded-copy",
+      "required_conditions": [],
+      "title": null
+    }
+  ],
+  "interpretation": [
+    "This file supersedes the initial three-batch status table for final disposition, but preserves every original artifact and decision in history.",
+    "The selected batches are an MVP scope reduction, not repository-wide vulnerability coverage.",
+    "Legacy rg-specification origins are classified as AI specification expansion because an AI-produced specification drove deterministic rg collection.",
+    "No new model call is required to build this canonical result."
+  ],
+  "schema_version": "1.0.0",
+  "scope": "canonical result for the three selected MVP batches",
+  "sources": {
+    "initial_summary": {
+      "path": "experiments/userland/results/three-batch-summary.json",
+      "sha256": "edb5dc08b835df4c025d694db1920aa673d1b9df51270a9a6e84b5c6e5927b55"
+    },
+    "refinements": [
+      {
+        "label": "ast-caller-deep-validation",
+        "path": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+        "sha256": "ed38989bc3c33e88788f3a968dfa116b8ada2256579e5e92f3a4d52d8caa16da"
+      }
+    ]
+  },
+  "totals": {
+    "changed_after_refinement": 3,
+    "disposition": {
+      "drop": 3,
+      "report": 3
+    },
+    "findings": 6,
+    "origin_classes": {
+      "ai-specification-expansion": 3,
+      "static-tool": 3
+    },
+    "status": {
+      "confirmed": 2,
+      "needs-review": 2,
+      "rejected": 2
+    }
+  }
+}

@@ -61,6 +61,8 @@ class _RecordingBackend:
                 "sources": [],
                 "sinks": [],
                 "barriers": [],
+                "wrapper_sinks": [],
+                "variant_queries": [],
                 "notes": ["bounded test scope"],
             }
         elif role == "candidate_explorer":
@@ -199,6 +201,11 @@ class SelectedBatchScopeTests(unittest.TestCase):
             )
             specification_payload = backend.calls[0]["payload"]
             self.assertEqual(specification_payload["repository"]["function_count"], 1)
+            self.assertEqual(len(specification_payload["candidate_seeds"]), 1)
+            self.assertEqual(
+                specification_payload["candidate_seeds"][0]["location"]["path"],
+                specification_payload["repository"]["functions"][0]["path"],
+            )
             self.assertEqual(
                 specification_payload["selected_batch_scope"]["batch_ids"], [batch_id]
             )

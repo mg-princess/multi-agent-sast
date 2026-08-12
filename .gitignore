@@ -4,6 +4,7 @@
 .env
 .env.*
 _workspace/
+submission/
 __pycache__/
 *.pyc
 userland-master/
@@ -16,29 +17,18 @@ experiments/sast-tools/results/semgrep-py-results.json
 experiments/sast-tools/results/mvp-function-cache.json
 experiments/sast-tools/results/mvp-agent-cache.json
 experiments/sast-tools/results/mvp-gemini-agent-cache.json
-experiments/userland/results/cppcheck-build/
-experiments/userland/results/**/agent-cache.json
-experiments/userland/results/**/function-cache.json
-experiments/userland/results/**/*-cache.json
+experiments/**/cppcheck-build/
+experiments/**/agent-cache.json
+experiments/**/function-cache.json
+experiments/**/*-cache.json
 experiments/sast-tools/results/*.sqlite
 experiments/sast-tools/results/*.sqlite-shm
 experiments/sast-tools/results/*.sqlite-wal
-experiments/userland/results/**/*.sqlite
-experiments/userland/results/**/*.sqlite-shm
-experiments/userland/results/**/*.sqlite-wal
+experiments/**/*.sqlite
+experiments/**/*.sqlite-shm
+experiments/**/*.sqlite-wal
 experiments/userland/results/runs/
+experiments/**/semgrep-state/
 analysis-results/
 
-# Keep only the canonical experiment artifacts referenced by README.
-experiments/userland/results/*-preflight/
-experiments/userland/results/canary-*/
-experiments/userland/results/live-cold-ablation-null-v1/
-experiments/userland/results/live-cold-ablation-null-v2/
-experiments/userland/results/batch-*-codex-luna-v*/*
-!experiments/userland/results/batch-*-codex-luna-v*/final-v2-cold.json
-!experiments/userland/results/batch-*-codex-luna-v*/final-v2-warm.json
-experiments/userland/results/batch-ddd3637cda8ec0c7-ast-caller-v1/*
-!experiments/userland/results/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/
-experiments/userland/results/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/*
-!experiments/userland/results/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json
-!experiments/userland/results/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/warm.json
+# Archive is intentionally versioned except transient caches covered above.

@@ -1,22 +1,20 @@
 {
   "batch_scope": {
-    "allowed_function_count": 4,
+    "allowed_function_count": 11,
     "allowed_paths": [
-      "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft.c",
-      "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft_base.c",
-      "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
-      "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c"
+      "helpers/dtoverlay/dtoverlay.c",
+      "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
     ],
-    "candidates_after_family_coalescing": 1,
-    "candidates_after_scope": 1,
+    "candidates_after_family_coalescing": 3,
+    "candidates_after_scope": 3,
     "candidates_before_scope": 70,
     "candidates_coalesced": 0,
-    "candidates_excluded": 69,
+    "candidates_excluded": 67,
     "enabled": true,
     "selected_batch_ids": [
-      "batch-27ab9421ac1029c8"
+      "batch-ddd3637cda8ec0c7"
     ],
-    "selection_path": "/Users/mgprincess/Documents/SAST agent/experiments/userland/results/batch-selection.json",
+    "selection_path": "experiments/userland/results/batch-selection.json",
     "selection_policy_version": "ep-co-tool-evidence-v2"
   },
   "coalesced_candidates": [],
@@ -27,267 +25,140 @@
     "routed_candidates": 0
   },
   "deferred_findings": [],
-  "dropped_findings": [
-    {
-      "barriers": [],
-      "confidence": 0.99,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 9,
-              "function": "main",
-              "line": 63,
-              "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
-            },
-            {
-              "column": 22,
-              "line": 63,
-              "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
-            }
-          ],
-          "message": "A non-literal value is used as the printf format string.",
-          "producer": "semgrep-ce",
-          "rule_id": "Users.mgprincess.Documents.SASTagent.experiments.sast-tools.rules.sast-lab.uncontrolled-format-string"
-        },
-        {
-          "line": "printf(Usage);",
-          "locations": [
-            {
-              "line": 63,
-              "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
-            }
-          ],
-          "message": "AI repository specification selected this sink; a deterministic property-specific collector matched it to an independent candidate.",
-          "producer": "rg-specification",
-          "rule_id": "spec-sink:printf"
-        },
-        {
-          "line": "printf(Usage);",
-          "locations": [
-            {
-              "line": 63,
-              "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
-            }
-          ],
-          "message": "AI repository specification selected this sink; a deterministic property-specific collector created a candidate.",
-          "producer": "rg-specification",
-          "rule_id": "spec-sink:printf"
-        }
-      ],
-      "fingerprint": "5979548bb63e7c278b60dda03991af2546718a642b9507e286556bbdc086dea3",
-      "id": "SAST-5979548BB63E",
-      "kind": "uncontrolled-format-string",
-      "location": {
-        "column": 9,
-        "function": "main",
-        "line": 63,
-        "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
-      },
-      "metadata": {
-        "call_arguments": {
-          "first": "Usage",
-          "second": null
-        },
-        "candidate_explorer": {
-          "analysis": {
-            "barrier_effective": false,
-            "confidence": 0.98,
-            "evidence": [
-              "At line 38, Usage is defined as a local char array initialized solely from string literals.",
-              "The tracked value Usage reaches printf directly at line 63 as its format argument.",
-              "No argv-derived or other external data flow into Usage is shown.",
-              "The argc condition at line 62 controls whether printf executes but does not sanitize or alter the format value."
-            ],
-            "hypothesis": "This is a non-external literal format string, so the uncontrolled-format-string finding is not security-relevant based on the supplied evidence.",
-            "path_complete": true,
-            "security_facts": [
-              "printf is reached with Usage as the format argument.",
-              "Usage is locally initialized from fixed string literals.",
-              "External input is exposed through argc/argv, but no flow from argv to Usage is established."
-            ],
-            "sink_reached": true,
-            "source_control": "not-external",
-            "tracked_value": "Usage",
-            "unresolved_edges": []
-          },
-          "backend": "codex-cli",
-          "cached": true,
-          "mocked": false,
-          "model": "gpt-5.6-luna",
-          "response_id": "019feb73-fa41-7da3-bcbb-666c83af0a67"
-        },
-        "independent_origin_count": 2,
-        "judge_reporter": {
-          "backend": "deterministic-conditional-reporter",
-          "cached": false,
-          "decision": {
-            "confidence": 0.99,
-            "disposition": "drop",
-            "finding_id": "SAST-5979548BB63E",
-            "rationale": "The deterministic Judge routing policy preserved the Path Validator result; validator_result_sufficient.",
-            "severity": "high",
-            "summary": "Uncontrolled format string"
-          },
-          "mocked": false,
-          "model": null,
-          "response_id": null
-        },
-        "judge_routing": {
-          "ai_available": true,
-          "high_uncertainty_threshold": 0.35,
-          "mode": "conditional",
-          "reasons": [
-            "validator_result_sufficient"
-          ],
-          "route": false
-        },
-        "producer_severity": "ERROR",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": true
-        },
-        "selected_batch_refs": [
-          "batch-27ab9421ac1029c8"
-        ],
-        "tracked_value": "Usage"
-      },
-      "origins": [
-        "semgrep-ce",
-        "rg-specification"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 9,
-            "function": "main",
-            "line": 63,
-            "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 22,
-            "line": 63,
-            "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
-          },
-          "step": 2
-        }
-      ],
-      "required_conditions": [
-        "the format value is controlled by an external caller"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "high",
-      "sink": {
-        "location": {
-          "column": 9,
-          "function": "main",
-          "line": 63,
-          "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
-        },
-        "reached": true,
-        "symbol": "printf"
-      },
-      "source": null,
-      "status": "rejected",
-      "title": "Uncontrolled format string",
-      "uncertainty": 0.01,
-      "validation": {
-        "agent_role": "path_validator",
-        "assumptions": [
-          "The supplied Explorer output accurately reflects the bounded code and data flow."
-        ],
-        "backend": "codex-cli",
-        "barrier_effective": false,
-        "cached": false,
-        "checked_conditions": [
-          {
-            "condition": "the format value is controlled by an external caller",
-            "evidence": "Usage is a local char array initialized solely from string literals; no argv or other external data flows into it.",
-            "state": "unsatisfied"
-          }
-        ],
-        "high_uncertainty_threshold": 0.65,
-        "mocked": false,
-        "model": "gpt-5.6-luna",
-        "model_verdict": "rejected",
-        "path_complete": true,
-        "rationale": "printf is reached with Usage, but Usage is initialized exclusively from fixed string literals. The supplied evidence does not establish attacker or external control of the format value, so the required security condition is unsatisfied.",
-        "reasons": [
-          "dangerous_sink_reached"
-        ],
-        "response_id": "019feb7e-7ea8-7e50-bf22-9eaae75729c0",
-        "route": true,
-        "semantic_gate": {
-          "passed": true,
-          "reasons": []
-        },
-        "sink_reachable": true,
-        "source_control": "not-external",
-        "usage": {
-          "cached_input_tokens": 14080,
-          "input_tokens": 19017,
-          "output_tokens": 246,
-          "reasoning_output_tokens": 88,
-          "total_tokens": 19263
-        },
-        "verdict": "rejected"
-      }
-    }
-  ],
+  "dropped_findings": [],
   "findings": [],
   "multi_agent": {
     "backend": "codex-cli",
     "budget_error": null,
     "deterministic_collection": {
-      "attached_evidence": 2,
+      "attached_evidence": 24,
       "backend": "rg",
       "barrier_matches": 0,
       "barrier_patterns": [],
       "candidate_creation_policy": "property-specific-sink-shape-then-semantic-validation",
-      "generated_candidates": 1,
-      "patterns_run": 2,
+      "generated_candidates": 3,
+      "generated_candidates_by_origin": {
+        "ai-specification": 3,
+        "ai-variant-mining": 15
+      },
+      "generated_variant_candidates": 15,
+      "generated_wrapper_candidates": 0,
+      "patterns_run": 8,
       "rejected_nonliteral_patterns": {
         "barriers": [],
         "sinks": [],
-        "sources": []
+        "sources": [],
+        "variants": [],
+        "wrappers": []
       },
       "search_scope": {
         "mode": "selected-paths",
         "paths": [
-          "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft.c",
-          "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft_base.c",
-          "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
-          "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c"
+          "helpers/dtoverlay/dtoverlay.c",
+          "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
         ]
       },
-      "sink_matches": 15,
+      "sink_matches": 6,
       "sink_patterns": [
         {
-          "property": "uncontrolled-format-string",
-          "symbol": "printf"
+          "property": "unbounded-copy",
+          "symbol": "strcpy"
         }
       ],
-      "source_matches": 1,
+      "source_matches": 12,
       "source_patterns": [
         {
-          "kind": "argv",
-          "symbol": "main"
+          "kind": "command-line-argument",
+          "symbol": "argv"
         }
       ],
-      "unmatched_sink_observations": 14
+      "unmatched_sink_observations": 0,
+      "variant_sink_matches": 30,
+      "verified_variant_patterns": [
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-09D4F59D3B2F",
+          "seed_location": {
+            "column": 7,
+            "line": 1113,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-00324B9EF895",
+          "seed_location": {
+            "column": 7,
+            "line": 1402,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-97289939E372",
+          "seed_location": {
+            "column": 7,
+            "line": 1859,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-BF83E31AEFDD",
+          "seed_location": {
+            "column": 13,
+            "line": 2101,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-409C7F31ABAE",
+          "seed_location": {
+            "column": 10,
+            "line": 2135,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-9922FE76831A",
+          "seed_location": {
+            "column": 10,
+            "line": 2141,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        }
+      ],
+      "verified_wrapper_patterns": [],
+      "wrapper_sink_matches": 0
     },
     "enabled": true,
     "judge_reporter": {
-      "backend": "deterministic-conditional-reporter",
+      "backend": null,
       "cached": false,
       "mocked": false,
       "model": null,
       "response_id": null,
-      "run_summary": "AI Judge/Reporter was skipped because deterministic routing found no escalation candidates.",
+      "run_summary": "Judge/Reporter was not called because no AI-validated candidates were available.",
       "unresolved_risks": []
     },
     "mocked": false,
@@ -295,26 +166,71 @@
     "repository_specification": {
       "barriers": [],
       "focus_kinds": [
-        "uncontrolled-format-string"
+        "unbounded-copy"
       ],
       "model_version": "repository-specification-v1",
       "notes": [
-        "Repository metadata identifies main(int argc, char *argv[]) as the external-input entry point and shows printf as a reachable call, but does not establish whether user-controlled data reaches the format-string argument."
+        "The bounded metadata identifies strcpy sinks and main(argc, argv) as the clearest external-input boundary. No call-site argument mapping or verified copy-length barrier was supplied, so project wrappers and barriers are omitted."
       ],
       "sinks": [
         {
-          "property": "uncontrolled-format-string",
-          "rationale": "printf is called in the selected execution scope and is a C variadic formatting sink.",
-          "symbol_pattern": "printf"
+          "property": "unbounded-copy",
+          "rationale": "Supplied candidate seeds directly identify strcpy as a reached dangerous sink.",
+          "symbol_pattern": "strcpy"
         }
       ],
       "sources": [
         {
-          "kind": "argv",
-          "rationale": "main exposes command-line arguments as external input.",
-          "symbol_pattern": "main"
+          "kind": "command-line-argument",
+          "rationale": "main receives externally supplied command-line data through argv; attacker control is context-dependent.",
+          "symbol_pattern": "argv"
         }
-      ]
+      ],
+      "variant_queries": [
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-09D4F59D3B2F",
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-00324B9EF895",
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-97289939E372",
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-BF83E31AEFDD",
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-409C7F31ABAE",
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-9922FE76831A",
+          "sink_symbol": "strcpy"
+        }
+      ],
+      "wrapper_sinks": []
     },
     "reproducibility": {
       "cache_identity_sha256": "fc4de59dfafacb333880a87f6c9ee900409d9ad9615f73eaf2cea1e3b82ab029",
@@ -352,8 +268,10 @@
   "policy": {
     "agent_contract": "role prompt + strict JSON Schema",
     "cache_key": "repository+path+function+body_hash+tracked_value+property",
-    "judge_routing": "needs_review_or_conflict_or_critical_or_uncertain_high",
-    "progressive_disclosure": "function_only_on_cache_miss",
+    "coalesce_candidate_families": true,
+    "judge_routing": "conditional",
+    "progressive_disclosure": "progressive-summary",
+    "reuse_function_summaries": true,
     "skill": "token-efficient-sast",
     "validator_routing": "sink_reached_or_conflict_or_high_uncertainty"
   },
@@ -5591,7 +5509,7 @@
       }
     ],
     "diagnostics": [],
-    "edge_count": 17000,
+    "edge_count": 24395,
     "entry_points": [
       {
         "confidence": 0.6,
@@ -21495,9 +21413,10 @@
     "function_count": 4403,
     "mapper": "regex-repository-map",
     "repository_id": "e28b74bda4a6531f",
-    "resolved_edge_count": 7719,
+    "resolved_edge_count": 9937,
     "schema_version": "1.0.0",
-    "unresolved_edge_count": 9281
+    "unresolved_edge_count": 14458,
+    "value_fact_count": 13349
   },
   "repository_map": {
     "file_count": 654,
@@ -77645,126 +77564,223 @@
   "semantic_batch_plan": {
     "batches": [
       {
-        "base_score": 57.4,
-        "batch_id": "batch-27ab9421ac1029c8",
-        "critical_operation_count": 2,
+        "base_score": 74.8947,
+        "batch_id": "batch-ddd3637cda8ec0c7",
+        "critical_operation_count": 4,
         "critical_operations": [
           {
             "confidence": 0.8,
             "edge_id": null,
-            "function_id": "fn-0ff268210bd38556",
-            "id": "co-4a10a6492c4922cd",
-            "property": "uncontrolled-format-string",
+            "function_id": "fn-02628995784ce158",
+            "id": "co-5a1e9c2e986051cf",
+            "property": "unbounded-copy",
             "provenance": "deterministic-call-match",
-            "symbol": "printf"
+            "symbol": "sprintf"
           },
           {
             "confidence": 0.8,
             "edge_id": null,
-            "function_id": "fn-6d254e182c980297",
-            "id": "co-c5160a757e06b901",
-            "property": "uncontrolled-format-string",
+            "function_id": "fn-2b33ff2a01a25b1d",
+            "id": "co-0b83cf81c2c8eaae",
+            "property": "unbounded-copy",
             "provenance": "deterministic-call-match",
-            "symbol": "printf"
+            "symbol": "strcpy"
+          },
+          {
+            "confidence": 0.8,
+            "edge_id": null,
+            "function_id": "fn-6618a114dbfc6d29",
+            "id": "co-ad2a713292bd7ba8",
+            "property": "unbounded-copy",
+            "provenance": "deterministic-call-match",
+            "symbol": "strcpy"
+          },
+          {
+            "confidence": 0.8,
+            "edge_id": null,
+            "function_id": "fn-e49db44e83489b8d",
+            "id": "co-57ff02a4bd6a88fe",
+            "property": "unbounded-copy",
+            "provenance": "deterministic-call-match",
+            "symbol": "strcpy"
           }
         ],
         "entry_point": {
           "confidence": 1.0,
           "evidence": "language entry point",
-          "function_id": "fn-0ff268210bd38556",
-          "id": "ep-88bfa9ec9840274e",
+          "function_id": "fn-97df43b5dc6c8e63",
+          "id": "ep-64dd46d22b0d595a",
           "kind": "main",
-          "line": 50,
-          "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
+          "line": 110,
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
           "symbol": "main"
         },
-        "estimated_tokens": 706,
-        "function_count": 4,
+        "estimated_tokens": 8224,
+        "function_count": 11,
         "function_ids": [
-          "fn-0ff268210bd38556",
-          "fn-5785962dd739a499",
-          "fn-e7c341a7d88c2775",
-          "fn-6d254e182c980297"
+          "fn-97df43b5dc6c8e63",
+          "fn-b1e213b5ef0f31c9",
+          "fn-02628995784ce158",
+          "fn-41896b1a5053f023",
+          "fn-0015ba9aeca67a3a",
+          "fn-85dc45178c5cc8ec",
+          "fn-2b33ff2a01a25b1d",
+          "fn-6618a114dbfc6d29",
+          "fn-70018f43616c33ed",
+          "fn-6cbd34ef96daac8a",
+          "fn-e49db44e83489b8d"
         ],
         "functions": [
           {
-            "body_hash": "dbcc5cbe29e3b290cd1050ab7bc07bbf506b83e710c09e86a5bdf326769186d8",
-            "end_line": 109,
-            "estimated_tokens": 543,
-            "id": "fn-0ff268210bd38556",
-            "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
-            "signature": "int main(int argc, char *argv[])",
-            "start_line": 50,
+            "body_hash": "d4af1b8faddeffd73220ff7dfc7cbb598f2620467bb55533e452f2035e32d721",
+            "end_line": 353,
+            "estimated_tokens": 1583,
+            "id": "fn-97df43b5dc6c8e63",
+            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+            "signature": "int main(int argc, const char **argv)",
+            "start_line": 110,
             "symbol": "main"
           },
           {
-            "body_hash": "7f48c2875394490155d76401991b8b02723db7e3ca6e8d2e9b6c800d801ad79c",
-            "end_line": 135,
-            "estimated_tokens": 22,
-            "id": "fn-5785962dd739a499",
-            "path": "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft.c",
-            "signature": "void gpu_fft_release(struct GPU_FFT *info)",
-            "start_line": 133,
-            "symbol": "gpu_fft_release"
+            "body_hash": "570d842a5f67850209eb28b2918b6daecb2948464e20cedad17d5da3b526935c",
+            "end_line": 788,
+            "estimated_tokens": 1466,
+            "id": "fn-b1e213b5ef0f31c9",
+            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+            "signature": "static int dtoverlay_remove(STATE_T *state, const char *overlay, int and_later)",
+            "start_line": 609,
+            "symbol": "dtoverlay_remove"
           },
           {
-            "body_hash": "e827048f6f0ea7b8b6d0ea0931519b471d3aeb69c4fa59cfc6ff6eacce214a81",
-            "end_line": 180,
-            "estimated_tokens": 74,
-            "id": "fn-e7c341a7d88c2775",
-            "path": "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft_base.c",
-            "signature": "void gpu_fft_base_release(struct GPU_FFT_BASE *base)",
-            "start_line": 172,
-            "symbol": "gpu_fft_base_release"
+            "body_hash": "2614da80daab893b40ac12658123674f0183ba00254846c3dae40862c76b2540",
+            "end_line": 2614,
+            "estimated_tokens": 162,
+            "id": "fn-02628995784ce158",
+            "path": "helpers/dtoverlay/dtoverlay.c",
+            "signature": "void dtoverlay_init_map(const char *overlay_dir, const char *compatible, int compatible_len)",
+            "start_line": 2592,
+            "symbol": "dtoverlay_init_map"
           },
           {
-            "body_hash": "b2a00ca4e9cdbb63df988dfd2ed66c09aa0387fd44a5e3bd69017258cab476bb",
-            "end_line": 81,
-            "estimated_tokens": 67,
-            "id": "fn-6d254e182c980297",
-            "path": "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c",
-            "signature": "void unmapmem(void *addr, unsigned size)",
-            "start_line": 71,
-            "symbol": "unmapmem"
+            "body_hash": "f865ca354d9ccf50d98af474d689dd7d150beb0bdf690f14e32d29a0834526ec",
+            "end_line": 607,
+            "estimated_tokens": 1172,
+            "id": "fn-41896b1a5053f023",
+            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+            "signature": "static int dtoverlay_add(STATE_T *state, const char *overlay, int argc, const char **argv)",
+            "start_line": 461,
+            "symbol": "dtoverlay_add"
+          },
+          {
+            "body_hash": "d2afdd5e030e96045d023289adb3bec9699c9ad261b11d1e93f8dc6006dc931a",
+            "end_line": 1282,
+            "estimated_tokens": 1250,
+            "id": "fn-0015ba9aeca67a3a",
+            "path": "helpers/dtoverlay/dtoverlay.c",
+            "signature": "int dtoverlay_merge_overlay(DTBLOB_T *base_dtb, DTBLOB_T *overlay_dtb)",
+            "start_line": 1129,
+            "symbol": "dtoverlay_merge_overlay"
+          },
+          {
+            "body_hash": "0235e3eff37b0b3014ce414f2df4fdf369ad6528dba335e715e6a224a386afc9",
+            "end_line": 459,
+            "estimated_tokens": 341,
+            "id": "fn-85dc45178c5cc8ec",
+            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+            "signature": "static int apply_parameter(DTBLOB_T *overlay_dtb, const char *arg, int is_dtparam, STRING_VEC_T *used_props, char **param_string)",
+            "start_line": 413,
+            "symbol": "apply_parameter"
+          },
+          {
+            "body_hash": "307d189791b100759a40590c30d83c89c0088a94bd4a0337d30b832036dd13cd",
+            "end_line": 1442,
+            "estimated_tokens": 545,
+            "id": "fn-2b33ff2a01a25b1d",
+            "path": "helpers/dtoverlay/dtoverlay.c",
+            "signature": "int dtoverlay_filter_symbols(DTBLOB_T *dtb)",
+            "start_line": 1354,
+            "symbol": "dtoverlay_filter_symbols"
+          },
+          {
+            "body_hash": "86000c15c029b30d5ecadc2fd7dd11ddf7b1573b6a5cdc9ae0e5987277895b3e",
+            "end_line": 1126,
+            "estimated_tokens": 721,
+            "id": "fn-6618a114dbfc6d29",
+            "path": "helpers/dtoverlay/dtoverlay.c",
+            "signature": "static int dtoverlay_apply_overlay_paths(DTBLOB_T *base_dtb, int strings_off, DTBLOB_T *overlay_dtb, int frag_off, const char *type)",
+            "start_line": 1039,
+            "symbol": "dtoverlay_apply_overlay_paths"
+          },
+          {
+            "body_hash": "f686f0fc46c708e8633d3d3f3e70ea3f681c3e3bc6518e1f971c36df4cffbb1f",
+            "end_line": 411,
+            "estimated_tokens": 211,
+            "id": "fn-70018f43616c33ed",
+            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+            "signature": "int dtparam_apply(DTBLOB_T *dtb, const char *override_name, const char *override_data, int data_len, const char *override_value, STRING_VEC_T *used_props)",
+            "start_line": 385,
+            "symbol": "dtparam_apply"
+          },
+          {
+            "body_hash": "379f52c17866e6dbbfe9a6ad528ac5f6f88a47111126d8950bc90b9a189307b8",
+            "end_line": 1914,
+            "estimated_tokens": 130,
+            "id": "fn-6cbd34ef96daac8a",
+            "path": "helpers/dtoverlay/dtoverlay.c",
+            "signature": "int dtoverlay_apply_override(DTBLOB_T *dtb, const char *override_name, const char *override_data, int data_len, const char *override_value)",
+            "start_line": 1905,
+            "symbol": "dtoverlay_apply_override"
+          },
+          {
+            "body_hash": "9055d1c4214f305778f9bb7b23035625fdad360750803a6eefa199d5d8a711c5",
+            "end_line": 1902,
+            "estimated_tokens": 643,
+            "id": "fn-e49db44e83489b8d",
+            "path": "helpers/dtoverlay/dtoverlay.c",
+            "signature": "int dtoverlay_foreach_override_target(DTBLOB_T *dtb, const char *override_name, const char *override_data, int data_len, const char *override_value, override_callback_t callback, void *callback_state)",
+            "start_line": 1821,
+            "symbol": "dtoverlay_foreach_override_target"
           }
         ],
-        "line_count": 83,
+        "line_count": 1091,
         "policy_version": "ep-co-tool-evidence-v2",
-        "property": "uncontrolled-format-string",
-        "resolved_edge_count": 3,
+        "property": "unbounded-copy",
+        "resolved_edge_count": 12,
         "score_components": {
-          "critical_operations": 8.0,
+          "critical_operations": 12.0,
           "entry_confidence": 6.0,
           "entry_point": 18.0,
           "independent_tool_bonus": 0.0,
-          "property_impact": 15.0,
-          "size_fit": 8.0,
-          "tool_candidate_evidence": 6.0,
-          "trace_resolution": 2.4,
-          "unresolved_penalty": -6.0
+          "property_impact": 17.0,
+          "size_fit": 12.0,
+          "tool_candidate_evidence": 18.0,
+          "trace_resolution": 1.8947,
+          "unresolved_penalty": -10.0
         },
         "selection_components": {
-          "directory_diversity_bonus": 0.0,
+          "directory_diversity_bonus": 4.0,
           "overlap_penalty": -0.0,
           "property_diversity_bonus": 10.0
         },
-        "selection_rank": 3,
-        "selection_score": 67.4,
-        "tool_candidate_count": 1,
+        "selection_rank": 1,
+        "selection_score": 88.8947,
+        "tool_candidate_count": 3,
         "tool_finding_ids": [
-          "SAST-5979548BB63E"
+          "SAST-2B3FA4140454",
+          "SAST-7F76C9FAEB48",
+          "SAST-A15F70E1362E"
         ],
         "tool_origins": [
           "semgrep-ce"
         ],
-        "trace_resolution_ratio": 0.2,
-        "unresolved_edge_count": 12
+        "trace_resolution_ratio": 0.1579,
+        "unresolved_edge_count": 64
       }
     ],
     "mode": "selected",
     "policy": "entry-point forward reachability intersected with property-specific critical-operation reverse reachability",
     "selected_batch_ids": [
-      "batch-27ab9421ac1029c8"
+      "batch-ddd3637cda8ec0c7"
     ],
     "selection_deferred": false,
     "shards": []
@@ -77774,29 +77790,29 @@
     "agent_budget": {
       "actual_token_overrun": 0,
       "consumed_calls": 1,
-      "consumed_tokens": 19263,
+      "consumed_tokens": 20038,
       "denied_calls": 0,
       "failed_calls": 0,
-      "max_calls": 6,
-      "max_tokens": 150000,
+      "max_calls": 1,
+      "max_tokens": 30000,
       "reserved_calls": 0,
       "reserved_tokens": 0,
       "unknown_usage_tokens": 0
     },
     "agent_cache": {
-      "entries": 4,
-      "hit_rate": 0.6667,
-      "hits": 2,
+      "entries": 1,
+      "hit_rate": 0.0,
+      "hits": 0,
       "misses": 1,
-      "saved_input_tokens": 33923,
-      "saved_output_tokens": 511,
-      "saved_tokens": 34434,
+      "saved_input_tokens": 0,
+      "saved_output_tokens": 0,
+      "saved_tokens": 0,
       "writes": 1
     },
     "cache": {
-      "entries": 1,
-      "hit_rate": 1.0,
-      "hits": 1,
+      "entries": 0,
+      "hit_rate": 0.0,
+      "hits": 0,
       "misses": 0,
       "writes": 0
     },
@@ -77807,49 +77823,54 @@
         "cppcheck": 52,
         "semgrep-ce": 26
       },
+      "by_origin_after_specification": {
+        "ai-specification": 6,
+        "ai-variant-mining": 3,
+        "cppcheck": 44,
+        "semgrep-ce": 26
+      },
       "coalesced_candidates": 0,
       "deferred_findings": 0,
-      "dropped_findings": 1,
-      "duplicates_removed": 9,
+      "dropped_findings": 0,
+      "duplicates_removed": 26,
       "filtered_non_security": 451,
       "normalized_candidates": 78,
-      "processed_candidates": 1,
+      "processed_candidates": 0,
       "raw_candidates": 529,
       "reported_findings": 0,
-      "selected_scope_candidates": 1,
-      "unique_candidates": 1,
-      "unprocessed_candidates": 0,
-      "validator_calls": 1,
-      "validator_requests": 1,
+      "selected_candidate_ids": [],
+      "selected_scope_candidates": 3,
+      "unique_candidates": 3,
+      "unprocessed_candidates": 3,
+      "validator_calls": 0,
+      "validator_requests": 0,
       "validator_skips": 0
     },
     "exploration": {
       "budgets": {
-        "estimated_tokens_consumed": 19263,
-        "max_agent_calls": 6,
-        "max_candidates": 100,
-        "max_estimated_tokens": 150000,
-        "max_functions": 4
+        "estimated_tokens_consumed": 20038,
+        "max_agent_calls": 1,
+        "max_candidates": 0,
+        "max_estimated_tokens": 30000,
+        "max_functions": 11
       },
-      "claimed_fingerprints": 1,
-      "discovered_functions": 1,
-      "discovered_security_facts": 4,
+      "claimed_fingerprints": 0,
+      "discovered_functions": 0,
+      "discovered_security_facts": 0,
       "iterative_graph_queries": false,
-      "pruned_edges": 10,
-      "scope": "bounded-on-demand-callee-traversal",
-      "stop_reason": "fixpoint_no_new_functions_or_security_facts",
+      "pruned_edges": 0,
+      "scope": "bounded-on-demand-callee-and-caller-traversal",
+      "stop_reason": "candidate_budget_exhausted",
       "unresolved_edges": 0
     },
     "judge_routing": {
       "ai_calls": 0,
       "ai_candidates": 0,
       "ai_requests": 0,
-      "deterministic_candidates": 1,
+      "deterministic_candidates": 0,
       "high_uncertainty_threshold": 0.35,
       "mode": "conditional",
-      "reasons": {
-        "validator_result_sufficient": 1
-      }
+      "reasons": {}
     },
     "roles": {
       "batch_builder": {
@@ -77872,29 +77893,23 @@
         "token_sources": []
       },
       "candidate_explorer": {
-        "agent_cache_hits": 1,
+        "agent_cache_hits": 0,
         "agent_calls": 0,
-        "agent_requests": 1,
-        "backends": [
-          "codex-cli"
-        ],
+        "agent_requests": 0,
+        "backends": [],
         "calls": 0,
-        "candidates_in": 1,
-        "candidates_out": 1,
+        "candidates_in": 0,
+        "candidates_out": 0,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
         "input_tokens": 0,
-        "models": [
-          "gpt-5.6-luna"
-        ],
+        "models": [],
         "output_tokens": 0,
         "reasoning_output_tokens": 0,
-        "requests": 1,
-        "saved_tokens": 16919,
-        "token_sources": [
-          "exact_codex_cli_session"
-        ]
+        "requests": 0,
+        "saved_tokens": 0,
+        "token_sources": []
       },
       "clang_analyzer": {
         "agent_cache_hits": 0,
@@ -77940,8 +77955,8 @@
         "agent_requests": 0,
         "backends": [],
         "calls": 1,
-        "candidates_in": 79,
-        "candidates_out": 1,
+        "candidates_in": 96,
+        "candidates_out": 3,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
@@ -77955,28 +77970,22 @@
       },
       "path_validator": {
         "agent_cache_hits": 0,
-        "agent_calls": 1,
-        "agent_requests": 1,
-        "backends": [
-          "codex-cli"
-        ],
-        "calls": 1,
-        "candidates_in": 1,
-        "candidates_out": 1,
+        "agent_calls": 0,
+        "agent_requests": 0,
+        "backends": [],
+        "calls": 0,
+        "candidates_in": 0,
+        "candidates_out": 0,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
-        "input_tokens": 19017,
-        "models": [
-          "gpt-5.6-luna"
-        ],
-        "output_tokens": 246,
-        "reasoning_output_tokens": 88,
-        "requests": 1,
+        "input_tokens": 0,
+        "models": [],
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "requests": 0,
         "saved_tokens": 0,
-        "token_sources": [
-          "exact_codex_cli_session"
-        ]
+        "token_sources": []
       },
       "repository_graph": {
         "agent_cache_hits": 0,
@@ -78017,68 +78026,151 @@
         "token_sources": []
       },
       "repository_specification": {
-        "agent_cache_hits": 1,
-        "agent_calls": 0,
+        "agent_cache_hits": 0,
+        "agent_calls": 1,
         "agent_requests": 1,
         "backends": [
           "codex-cli"
         ],
-        "calls": 0,
+        "calls": 1,
         "candidates_in": 0,
         "candidates_out": 0,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
-        "input_tokens": 0,
+        "input_tokens": 19310,
         "models": [
           "gpt-5.6-luna"
         ],
-        "output_tokens": 0,
-        "reasoning_output_tokens": 0,
+        "output_tokens": 728,
+        "reasoning_output_tokens": 278,
         "requests": 1,
-        "saved_tokens": 17515,
+        "saved_tokens": 0,
         "token_sources": [
           "exact_codex_cli_session"
         ]
       }
     },
     "specification_collection": {
-      "attached_evidence": 2,
+      "attached_evidence": 24,
       "backend": "rg",
       "barrier_matches": 0,
       "barrier_patterns": [],
       "candidate_creation_policy": "property-specific-sink-shape-then-semantic-validation",
-      "generated_candidates": 1,
-      "patterns_run": 2,
+      "generated_candidates": 3,
+      "generated_candidates_by_origin": {
+        "ai-specification": 3,
+        "ai-variant-mining": 15
+      },
+      "generated_variant_candidates": 15,
+      "generated_wrapper_candidates": 0,
+      "patterns_run": 8,
       "rejected_nonliteral_patterns": {
         "barriers": [],
         "sinks": [],
-        "sources": []
+        "sources": [],
+        "variants": [],
+        "wrappers": []
       },
       "search_scope": {
         "mode": "selected-paths",
         "paths": [
-          "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft.c",
-          "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft_base.c",
-          "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
-          "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c"
+          "helpers/dtoverlay/dtoverlay.c",
+          "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
         ]
       },
-      "sink_matches": 15,
+      "sink_matches": 6,
       "sink_patterns": [
         {
-          "property": "uncontrolled-format-string",
-          "symbol": "printf"
+          "property": "unbounded-copy",
+          "symbol": "strcpy"
         }
       ],
-      "source_matches": 1,
+      "source_matches": 12,
       "source_patterns": [
         {
-          "kind": "argv",
-          "symbol": "main"
+          "kind": "command-line-argument",
+          "symbol": "argv"
         }
       ],
-      "unmatched_sink_observations": 14
+      "unmatched_sink_observations": 0,
+      "variant_sink_matches": 30,
+      "verified_variant_patterns": [
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-09D4F59D3B2F",
+          "seed_location": {
+            "column": 7,
+            "line": 1113,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-00324B9EF895",
+          "seed_location": {
+            "column": 7,
+            "line": 1402,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-97289939E372",
+          "seed_location": {
+            "column": 7,
+            "line": 1859,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-BF83E31AEFDD",
+          "seed_location": {
+            "column": 13,
+            "line": 2101,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-409C7F31ABAE",
+          "seed_location": {
+            "column": 10,
+            "line": 2135,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        },
+        {
+          "argument_index": 0,
+          "property": "unbounded-copy",
+          "rationale": "Search for additional call sites of the exact seeded sink and property.",
+          "seed_finding_id": "SAST-9922FE76831A",
+          "seed_location": {
+            "column": 10,
+            "line": 2141,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "sink_symbol": "strcpy"
+        }
+      ],
+      "verified_wrapper_patterns": [],
+      "wrapper_sink_matches": 0
     },
     "token_counting_method": "per-role exact provider/session usage, replay fixture, or estimated chars/4",
     "tools": {
@@ -78099,25 +78191,585 @@
       }
     },
     "totals": {
-      "agent_cache_hits": 2,
+      "agent_cache_hits": 0,
       "agent_calls": 1,
-      "agent_requests": 3,
+      "agent_requests": 1,
       "calls": 5,
-      "input_tokens": 19017,
-      "output_tokens": 246,
-      "reasoning_output_tokens": 88,
-      "requests": 7,
-      "saved_tokens": 34434,
-      "tokens": 19263
+      "input_tokens": 19310,
+      "output_tokens": 728,
+      "reasoning_output_tokens": 278,
+      "requests": 5,
+      "saved_tokens": 0,
+      "tokens": 20038
     },
     "validator": {
       "backend": "codex-cli",
       "mocked": false,
       "model": "gpt-5.6-luna",
-      "routing_reasons": {
-        "dangerous_sink_reached": 1
-      }
+      "routing_reasons": {}
     }
   },
-  "unprocessed_candidates": []
+  "unprocessed_candidates": [
+    {
+      "barriers": [],
+      "confidence": 0.68,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 7,
+              "function": "dtoverlay_apply_overlay_paths",
+              "line": 1113,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            },
+            {
+              "column": 47,
+              "line": 1113,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "Unbounded strcpy call requires destination-size validation.",
+          "producer": "semgrep-ce",
+          "rule_id": "PROJECT_ROOT.experiments.sast-tools.rules.sast-lab.unbounded-strcpy"
+        },
+        {
+          "line": "strcpy(target_path + target_path_len, p);",
+          "locations": [
+            {
+              "line": 1113,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI repository specification selected this sink; a deterministic property-specific collector matched it to an independent candidate.",
+          "producer": "ai-specification-collector",
+          "rule_id": "spec-sink:strcpy"
+        },
+        {
+          "line": "strcpy(target_path + target_path_len, p);",
+          "locations": [
+            {
+              "line": 1113,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI repository specification selected this sink; a deterministic property-specific collector created a candidate.",
+          "producer": "ai-specification-collector",
+          "rule_id": "spec-sink:strcpy"
+        },
+        {
+          "line": "strcpy(target_path + target_path_len, p);",
+          "locations": [
+            {
+              "line": 1113,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-00324B9EF895:strcpy",
+          "seed_finding_id": "SAST-00324B9EF895"
+        },
+        {
+          "line": "strcpy(target_path + target_path_len, p);",
+          "locations": [
+            {
+              "line": 1113,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-97289939E372:strcpy",
+          "seed_finding_id": "SAST-97289939E372"
+        },
+        {
+          "line": "strcpy(target_path + target_path_len, p);",
+          "locations": [
+            {
+              "line": 1113,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-BF83E31AEFDD:strcpy",
+          "seed_finding_id": "SAST-BF83E31AEFDD"
+        },
+        {
+          "line": "strcpy(target_path + target_path_len, p);",
+          "locations": [
+            {
+              "line": 1113,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-409C7F31ABAE:strcpy",
+          "seed_finding_id": "SAST-409C7F31ABAE"
+        },
+        {
+          "line": "strcpy(target_path + target_path_len, p);",
+          "locations": [
+            {
+              "line": 1113,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-9922FE76831A:strcpy",
+          "seed_finding_id": "SAST-9922FE76831A"
+        }
+      ],
+      "fingerprint": "7f76c9faeb482d97fbd1c7c62c1b46ee47d2abe41e2ab113f378f31be1255daf",
+      "id": "SAST-7F76C9FAEB48",
+      "kind": "unbounded-copy",
+      "location": {
+        "column": 7,
+        "function": "dtoverlay_apply_overlay_paths",
+        "line": 1113,
+        "path": "helpers/dtoverlay/dtoverlay.c"
+      },
+      "metadata": {
+        "call_arguments": {
+          "first": "target_path + target_path_len",
+          "second": "p"
+        },
+        "independent_origin_count": 3,
+        "producer_severity": "ERROR",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": true
+        },
+        "selected_batch_refs": [
+          "batch-ddd3637cda8ec0c7"
+        ],
+        "tracked_value": "p"
+      },
+      "origins": [
+        "semgrep-ce",
+        "ai-specification",
+        "ai-variant-mining"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 7,
+            "function": "dtoverlay_apply_overlay_paths",
+            "line": 1113,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 47,
+            "line": 1113,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "step": 2
+        }
+      ],
+      "required_conditions": [
+        "the source exceeds the destination capacity"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "high",
+      "sink": {
+        "location": {
+          "column": 7,
+          "function": "dtoverlay_apply_overlay_paths",
+          "line": 1113,
+          "path": "helpers/dtoverlay/dtoverlay.c"
+        },
+        "reached": true,
+        "symbol": "strcpy"
+      },
+      "source": null,
+      "status": "candidate",
+      "title": "Unbounded copy",
+      "uncertainty": 0.32,
+      "validation": {
+        "backend": null,
+        "reasons": [],
+        "route": false
+      }
+    },
+    {
+      "barriers": [],
+      "confidence": 0.68,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 7,
+              "function": "dtoverlay_filter_symbols",
+              "line": 1402,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            },
+            {
+              "column": 33,
+              "line": 1402,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "Unbounded strcpy call requires destination-size validation.",
+          "producer": "semgrep-ce",
+          "rule_id": "PROJECT_ROOT.experiments.sast-tools.rules.sast-lab.unbounded-strcpy"
+        },
+        {
+          "line": "strcpy(new_str->str, name);",
+          "locations": [
+            {
+              "line": 1402,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI repository specification selected this sink; a deterministic property-specific collector matched it to an independent candidate.",
+          "producer": "ai-specification-collector",
+          "rule_id": "spec-sink:strcpy"
+        },
+        {
+          "line": "strcpy(new_str->str, name);",
+          "locations": [
+            {
+              "line": 1402,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI repository specification selected this sink; a deterministic property-specific collector created a candidate.",
+          "producer": "ai-specification-collector",
+          "rule_id": "spec-sink:strcpy"
+        },
+        {
+          "line": "strcpy(new_str->str, name);",
+          "locations": [
+            {
+              "line": 1402,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-09D4F59D3B2F:strcpy",
+          "seed_finding_id": "SAST-09D4F59D3B2F"
+        },
+        {
+          "line": "strcpy(new_str->str, name);",
+          "locations": [
+            {
+              "line": 1402,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-97289939E372:strcpy",
+          "seed_finding_id": "SAST-97289939E372"
+        },
+        {
+          "line": "strcpy(new_str->str, name);",
+          "locations": [
+            {
+              "line": 1402,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-BF83E31AEFDD:strcpy",
+          "seed_finding_id": "SAST-BF83E31AEFDD"
+        },
+        {
+          "line": "strcpy(new_str->str, name);",
+          "locations": [
+            {
+              "line": 1402,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-409C7F31ABAE:strcpy",
+          "seed_finding_id": "SAST-409C7F31ABAE"
+        },
+        {
+          "line": "strcpy(new_str->str, name);",
+          "locations": [
+            {
+              "line": 1402,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-9922FE76831A:strcpy",
+          "seed_finding_id": "SAST-9922FE76831A"
+        }
+      ],
+      "fingerprint": "a15f70e1362eb2d5afe379087a0a49b9784b68263a0e34574019d84fe3de6ba5",
+      "id": "SAST-A15F70E1362E",
+      "kind": "unbounded-copy",
+      "location": {
+        "column": 7,
+        "function": "dtoverlay_filter_symbols",
+        "line": 1402,
+        "path": "helpers/dtoverlay/dtoverlay.c"
+      },
+      "metadata": {
+        "call_arguments": {
+          "first": "new_str->str",
+          "second": "name"
+        },
+        "independent_origin_count": 3,
+        "producer_severity": "ERROR",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": true
+        },
+        "selected_batch_refs": [
+          "batch-ddd3637cda8ec0c7"
+        ],
+        "tracked_value": "name"
+      },
+      "origins": [
+        "semgrep-ce",
+        "ai-specification",
+        "ai-variant-mining"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 7,
+            "function": "dtoverlay_filter_symbols",
+            "line": 1402,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 33,
+            "line": 1402,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "step": 2
+        }
+      ],
+      "required_conditions": [
+        "the source exceeds the destination capacity"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "high",
+      "sink": {
+        "location": {
+          "column": 7,
+          "function": "dtoverlay_filter_symbols",
+          "line": 1402,
+          "path": "helpers/dtoverlay/dtoverlay.c"
+        },
+        "reached": true,
+        "symbol": "strcpy"
+      },
+      "source": null,
+      "status": "candidate",
+      "title": "Unbounded copy",
+      "uncertainty": 0.32,
+      "validation": {
+        "backend": null,
+        "reasons": [],
+        "route": false
+      }
+    },
+    {
+      "barriers": [],
+      "confidence": 0.68,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 7,
+              "function": "dtoverlay_foreach_override_target",
+              "line": 1859,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            },
+            {
+              "column": 43,
+              "line": 1859,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "Unbounded strcpy call requires destination-size validation.",
+          "producer": "semgrep-ce",
+          "rule_id": "PROJECT_ROOT.experiments.sast-tools.rules.sast-lab.unbounded-strcpy"
+        },
+        {
+          "line": "strcpy(target_value, override_value);",
+          "locations": [
+            {
+              "line": 1859,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI repository specification selected this sink; a deterministic property-specific collector matched it to an independent candidate.",
+          "producer": "ai-specification-collector",
+          "rule_id": "spec-sink:strcpy"
+        },
+        {
+          "line": "strcpy(target_value, override_value);",
+          "locations": [
+            {
+              "line": 1859,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI repository specification selected this sink; a deterministic property-specific collector created a candidate.",
+          "producer": "ai-specification-collector",
+          "rule_id": "spec-sink:strcpy"
+        },
+        {
+          "line": "strcpy(target_value, override_value);",
+          "locations": [
+            {
+              "line": 1859,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-09D4F59D3B2F:strcpy",
+          "seed_finding_id": "SAST-09D4F59D3B2F"
+        },
+        {
+          "line": "strcpy(target_value, override_value);",
+          "locations": [
+            {
+              "line": 1859,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-00324B9EF895:strcpy",
+          "seed_finding_id": "SAST-00324B9EF895"
+        },
+        {
+          "line": "strcpy(target_value, override_value);",
+          "locations": [
+            {
+              "line": 1859,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-BF83E31AEFDD:strcpy",
+          "seed_finding_id": "SAST-BF83E31AEFDD"
+        },
+        {
+          "line": "strcpy(target_value, override_value);",
+          "locations": [
+            {
+              "line": 1859,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-409C7F31ABAE:strcpy",
+          "seed_finding_id": "SAST-409C7F31ABAE"
+        },
+        {
+          "line": "strcpy(target_value, override_value);",
+          "locations": [
+            {
+              "line": 1859,
+              "path": "helpers/dtoverlay/dtoverlay.c"
+            }
+          ],
+          "message": "AI requested a bounded same-sink variant search grounded in an existing static candidate; deterministic collection found this additional call site. It remains a candidate, not a vulnerability verdict.",
+          "producer": "ai-variant-collector",
+          "rule_id": "spec-variant:SAST-9922FE76831A:strcpy",
+          "seed_finding_id": "SAST-9922FE76831A"
+        }
+      ],
+      "fingerprint": "2b3fa41404547dc80c4402374432f6a934b04c1d76bc1793415a3be9f6bff27e",
+      "id": "SAST-2B3FA4140454",
+      "kind": "unbounded-copy",
+      "location": {
+        "column": 7,
+        "function": "dtoverlay_foreach_override_target",
+        "line": 1859,
+        "path": "helpers/dtoverlay/dtoverlay.c"
+      },
+      "metadata": {
+        "call_arguments": {
+          "first": "target_value",
+          "second": "override_value"
+        },
+        "independent_origin_count": 3,
+        "producer_severity": "ERROR",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": true
+        },
+        "selected_batch_refs": [
+          "batch-ddd3637cda8ec0c7"
+        ],
+        "tracked_value": "override_value"
+      },
+      "origins": [
+        "semgrep-ce",
+        "ai-specification",
+        "ai-variant-mining"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 7,
+            "function": "dtoverlay_foreach_override_target",
+            "line": 1859,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 43,
+            "line": 1859,
+            "path": "helpers/dtoverlay/dtoverlay.c"
+          },
+          "step": 2
+        }
+      ],
+      "required_conditions": [
+        "the source exceeds the destination capacity"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "high",
+      "sink": {
+        "location": {
+          "column": 7,
+          "function": "dtoverlay_foreach_override_target",
+          "line": 1859,
+          "path": "helpers/dtoverlay/dtoverlay.c"
+        },
+        "reached": true,
+        "symbol": "strcpy"
+      },
+      "source": null,
+      "status": "candidate",
+      "title": "Unbounded copy",
+      "uncertainty": 0.32,
+      "validation": {
+        "backend": null,
+        "reasons": [],
+        "route": false
+      }
+    }
+  ]
 }

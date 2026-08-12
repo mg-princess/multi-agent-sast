@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "userland-ai-candidate-discovery-canary",
+  "batch_id": "batch-ddd3637cda8ec0c7",
+  "property": "unbounded-copy",
+  "execution": {
+    "backend": "codex-cli",
+    "model_reference": "gpt-5.6-luna",
+    "codex_cli_version": "0.146.0",
+    "fresh_agent_cache": true,
+    "max_agent_calls": 1,
+    "max_estimated_tokens": 30000,
+    "max_output_token_reservation": 512,
+    "processed_candidates": 0,
+    "follow_up_validation_executed": false
+  },
+  "usage": {
+    "agent_calls": 1,
+    "input_tokens": 19310,
+    "output_tokens": 728,
+    "reasoning_output_tokens": 278,
+    "exact_agent_session_tokens": 20038
+  },
+  "candidate_result": {
+    "static_candidates_in_selected_batch": 3,
+    "raw_ai_specification_candidates": 3,
+    "raw_ai_variant_candidates": 15,
+    "unique_candidates_after_merge_and_scope": 3,
+    "new_finding_ids": 0,
+    "verified_wrapper_patterns": 0,
+    "verified_variant_queries": 6,
+    "final_finding_ids": [
+      "SAST-2B3FA4140454",
+      "SAST-7F76C9FAEB48",
+      "SAST-A15F70E1362E"
+    ]
+  },
+  "decision": {
+    "candidate_uplift_observed": false,
+    "second_stage_reason": "Not run because discovery produced no new finding ID.",
+    "interpretation": "On this batch, AI candidate expansion added provenance to existing Semgrep findings but did not expand unique candidate coverage. The 20038 session tokens were incremental discovery cost.",
+    "limitations": [
+      "One cold run on one selected semantic batch is not a repository-wide precision or recall evaluation.",
+      "The model reference is an alias rather than a fixed snapshot.",
+      "The repeated seed-grounded queries searched the same strcpy sink and were redundant after merge."
+    ]
+  },
+  "follow_up_policy_replay": {
+    "model_calls": 0,
+    "batch_scoped_seeds": 3,
+    "invalid_out_of_batch_queries": 3,
+    "valid_queries_before_merge": 3,
+    "queries_after_merge": 1,
+    "standard_argument_correction": "strcpy index 0 -> 1",
+    "search_scope": "Semgrep-uncovered dtoverlay_main.c only",
+    "new_matches": 0,
+    "new_candidates": 0,
+    "artifact": {
+      "path": "experiments/userland/results/ai-candidate-canary-unbounded-v1/policy-replay.json",
+      "sha256": "8e8b994995047da0460880ed14d863f30393aeb879137baae87170dd7d0e487a"
+    }
+  },
+  "artifacts": {
+    "discovery": {
+      "path": "experiments/userland/results/ai-candidate-canary-unbounded-v1/discovery.json",
+      "sha256": "51b10d5f78cfb183e2f3aecd285558205cee24f9ba50208b3a944b8e08a4d1ff"
+    },
+    "agent_cache": {
+      "path": "experiments/userland/results/ai-candidate-canary-unbounded-v1/agent-cache.json",
+      "sha256": "a4104b2387b758841ec216111c57759974a3c2ccd9029d37ad5c420a55908874"
+    }
+  }
+}

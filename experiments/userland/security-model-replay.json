@@ -1,0 +1,41 @@
+{
+  "model_version": "security-model-ir-v2",
+  "wrappers": [
+    {
+      "wrapper_symbol": "run_cmd",
+      "wrapped_sink_symbol": "system",
+      "property": "shell-command-injection",
+      "tracked_argument_indices": [0],
+      "variadic_start_index": 1,
+      "rationale": "Stored AI canary identified run_cmd as a project wrapper around system; this replay exercises the new rule-compiler path without another model call."
+    }
+  ],
+  "sources": [
+    {
+      "kind": "entrypoint-parameter",
+      "function_symbol": "main",
+      "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+      "line": 110,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "property": "shell-command-injection",
+      "rationale": "CLI argument values are the realistic external source for this command wrapper."
+    }
+  ],
+  "propagators": [
+    {
+      "function_symbol": "sprintf_dup",
+      "path": "host_applications/linux/apps/dtoverlay/utils.c",
+      "line": 313,
+      "property": "shell-command-injection",
+      "from_argument_indices": [0],
+      "variadic_start_index": 1,
+      "to_return": true,
+      "rationale": "The returned allocation is formatted from the fixed and variadic arguments."
+    }
+  ],
+  "sanitizers": [],
+  "notes": [
+    "Stored replay extended to taint IR v2; no property-specific shell sanitizer was deterministically evidenced."
+  ]
+}

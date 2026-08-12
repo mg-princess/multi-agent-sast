@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "userland-ai-wrapper-discovery-canary",
+  "batch_selection": {
+    "batch_id": "batch-00c5f31c6852b519",
+    "property": "shell-command-injection",
+    "catalog_rank": 76,
+    "selection_rationale": "Highest-ranked non-final shell-command-injection batch with a project-specific run_cmd wrapper around system.",
+    "function_count": 4,
+    "line_count": 589,
+    "estimated_tokens": 4299,
+    "static_candidates": 1
+  },
+  "execution": {
+    "backend": "codex-cli",
+    "model_reference": "gpt-5.6-luna",
+    "codex_cli_version": "0.146.0",
+    "fresh_agent_cache": true,
+    "max_agent_calls": 1,
+    "max_estimated_tokens": 30000,
+    "max_output_token_reservation": 512,
+    "processed_candidates": 0,
+    "follow_up_validation_executed": false
+  },
+  "usage": {
+    "agent_calls": 1,
+    "input_tokens": 18326,
+    "output_tokens": 401,
+    "reasoning_output_tokens": 142,
+    "exact_agent_session_tokens": 18727
+  },
+  "candidate_result": {
+    "verified_wrapper_patterns": [
+      {
+        "wrapper_symbol": "run_cmd",
+        "wrapped_sink_symbol": "system",
+        "property": "shell-command-injection",
+        "proposed_argument_index": 0
+      }
+    ],
+    "raw_wrapper_matches": 5,
+    "generated_wrapper_candidates": 3,
+    "generated_variant_candidates": 0,
+    "static_candidates_in_selected_batch": 1,
+    "unique_candidates_after_merge_and_scope": 4,
+    "new_finding_ids": [
+      "SAST-4A8DF7E976D1",
+      "SAST-5B260DE0CFF4",
+      "SAST-FFA36BB76986"
+    ],
+    "new_candidate_locations": [
+      "host_applications/linux/apps/dtoverlay/dtoverlay_main.c:273",
+      "host_applications/linux/apps/dtoverlay/dtoverlay_main.c:303",
+      "host_applications/linux/apps/dtoverlay/dtoverlay_main.c:338"
+    ],
+    "existing_static_finding_id": "SAST-6C2CEF470060"
+  },
+  "decision": {
+    "candidate_coverage_uplift_observed": true,
+    "validated_vulnerability_uplift_observed": false,
+    "second_stage_reason": "Not run in this discovery-only canary because additional Explorer and Validator model calls would materially increase token cost.",
+    "interpretation": "The AI proposed a real project wrapper and deterministic collection expanded the scoped candidate set from one direct system call to four unique call sites. This demonstrates candidate discovery beyond the direct Semgrep sink rule, but not improved vulnerability detection because the three new candidates were not path-validated.",
+    "limitations": [
+      "Wrapper corroboration currently proves only that run_cmd calls system; it does not deterministically prove how the variadic call arguments flow into the command string.",
+      "The line-oriented call parser did not create a candidate for the multi-line run_cmd call at dtoverlay_main.c:482.",
+      "Two generated candidates use fixed command literals, and the remaining generated call uses a fixed format string with cfg_dir; candidate precision is therefore unmeasured and may be low.",
+      "The token difference from the earlier unbounded-copy canary is not an optimization ablation because this batch has fewer functions and fewer estimated tokens.",
+      "One cold run on one semantic batch is not a repository-wide precision or recall evaluation.",
+      "The model reference is an alias rather than a fixed snapshot."
+    ]
+  },
+  "artifacts": {
+    "discovery": {
+      "path": "experiments/userland/results/ai-candidate-canary-shell-command-v1/discovery.json",
+      "sha256": "5d24232c2063e554c9f4c1f4131509533cee1493d346913203b4f0c61dce5675"
+    },
+    "agent_cache": {
+      "path": "experiments/userland/results/ai-candidate-canary-shell-command-v1/agent-cache.json",
+      "sha256": "8a543069c76145f27e5a916cdf6daab18f80eaf00310714bb70335338b9c3a7b"
+    },
+    "batch_selection": {
+      "path": "experiments/userland/results/ai-candidate-canary-shell-command-v1/batch-selection.json",
+      "sha256": "50fb42c2588cfe7dce781bb0c09fc0bba7719df30c82f0f9105ae5f99ef82394"
+    }
+  }
+}

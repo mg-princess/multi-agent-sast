@@ -236,6 +236,7 @@ class CodexCLIBackend:
     mocked = False
     _REASONING_EFFORTS = {"low", "medium", "high", "xhigh", "max"}
     EFFICIENT_ROLE_EFFORTS = {
+        "security_model_generation": "low",
         "repository_specification": "low",
         "candidate_explorer": "medium",
         "candidate_explorer_turn": "medium",

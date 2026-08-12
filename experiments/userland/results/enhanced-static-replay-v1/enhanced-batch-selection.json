@@ -1,0 +1,850 @@
+{
+  "candidate_sources": {
+    "ai_generated_static_rule": 4,
+    "baseline": 70,
+    "combined": 74
+  },
+  "repository": {
+    "directory": "userland-master",
+    "file_count": 654,
+    "function_count": 4403,
+    "repository_id": "e28b74bda4a6531f"
+  },
+  "schema_version": "1.0.0",
+  "selected_batch_ids": [
+    "batch-00c5f31c6852b519",
+    "batch-820562ea1ac71695",
+    "batch-bf97d0f54c5d7f89"
+  ],
+  "selected_batches": [
+    {
+      "base_score": 76.2973,
+      "batch_id": "batch-00c5f31c6852b519",
+      "critical_operation_count": 3,
+      "critical_operations": [
+        {
+          "confidence": 0.68,
+          "edge_id": null,
+          "function_id": "fn-41896b1a5053f023",
+          "id": "co-d352d4459974c396",
+          "property": "shell-command-injection",
+          "provenance": "normalized-candidate-evidence",
+          "symbol": "run_cmd"
+        },
+        {
+          "confidence": 0.68,
+          "edge_id": null,
+          "function_id": "fn-97df43b5dc6c8e63",
+          "id": "co-d2539d1d37993b71",
+          "property": "shell-command-injection",
+          "provenance": "normalized-candidate-evidence",
+          "symbol": "run_cmd"
+        },
+        {
+          "confidence": 0.8,
+          "edge_id": null,
+          "function_id": "fn-d3f7270a054fb5a4",
+          "id": "co-186636237d586dd6",
+          "property": "shell-command-injection",
+          "provenance": "deterministic-call-match",
+          "symbol": "system"
+        }
+      ],
+      "entry_point": {
+        "confidence": 1.0,
+        "evidence": "language entry point",
+        "function_id": "fn-97df43b5dc6c8e63",
+        "id": "ep-64dd46d22b0d595a",
+        "kind": "main",
+        "line": 110,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+        "symbol": "main"
+      },
+      "estimated_tokens": 4299,
+      "function_count": 4,
+      "function_ids": [
+        "fn-97df43b5dc6c8e63",
+        "fn-d3f7270a054fb5a4",
+        "fn-b1e213b5ef0f31c9",
+        "fn-41896b1a5053f023"
+      ],
+      "functions": [
+        {
+          "body_hash": "d4af1b8faddeffd73220ff7dfc7cbb598f2620467bb55533e452f2035e32d721",
+          "end_line": 353,
+          "estimated_tokens": 1583,
+          "id": "fn-97df43b5dc6c8e63",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "argc",
+              "provenance": "source-signature",
+              "type": "int argc"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "argv",
+              "provenance": "source-signature",
+              "type": "const char **argv"
+            }
+          ],
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "int main(int argc, const char **argv)",
+          "start_line": 110,
+          "symbol": "main"
+        },
+        {
+          "body_hash": "86c92617489c722dd6ace345f5bf02fa4ad5a2fa3502f1ad90a3b876e705d847",
+          "end_line": 273,
+          "estimated_tokens": 78,
+          "id": "fn-d3f7270a054fb5a4",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "fmt",
+              "provenance": "source-signature",
+              "type": "const char *fmt"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "arg1",
+              "provenance": "source-signature",
+              "type": "..."
+            }
+          ],
+          "path": "host_applications/linux/apps/dtoverlay/utils.c",
+          "signature": "int run_cmd(const char *fmt, ...)",
+          "start_line": 256,
+          "symbol": "run_cmd"
+        },
+        {
+          "body_hash": "570d842a5f67850209eb28b2918b6daecb2948464e20cedad17d5da3b526935c",
+          "end_line": 788,
+          "estimated_tokens": 1466,
+          "id": "fn-b1e213b5ef0f31c9",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "state",
+              "provenance": "source-signature",
+              "type": "STATE_T *state"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "overlay",
+              "provenance": "source-signature",
+              "type": "const char *overlay"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "and_later",
+              "provenance": "source-signature",
+              "type": "int and_later"
+            }
+          ],
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "static int dtoverlay_remove(STATE_T *state, const char *overlay, int and_later)",
+          "start_line": 609,
+          "symbol": "dtoverlay_remove"
+        },
+        {
+          "body_hash": "f865ca354d9ccf50d98af474d689dd7d150beb0bdf690f14e32d29a0834526ec",
+          "end_line": 607,
+          "estimated_tokens": 1172,
+          "id": "fn-41896b1a5053f023",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "state",
+              "provenance": "source-signature",
+              "type": "STATE_T *state"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "overlay",
+              "provenance": "source-signature",
+              "type": "const char *overlay"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "argc",
+              "provenance": "source-signature",
+              "type": "int argc"
+            },
+            {
+              "capacity_elements": null,
+              "index": 3,
+              "name": "argv",
+              "provenance": "source-signature",
+              "type": "const char **argv"
+            }
+          ],
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "static int dtoverlay_add(STATE_T *state, const char *overlay, int argc, const char **argv)",
+          "start_line": 461,
+          "symbol": "dtoverlay_add"
+        }
+      ],
+      "line_count": 589,
+      "policy_version": "ep-co-tool-evidence-v2",
+      "property": "shell-command-injection",
+      "resolved_edge_count": 8,
+      "score_components": {
+        "critical_operations": 12.0,
+        "entry_confidence": 6.0,
+        "entry_point": 18.0,
+        "independent_tool_bonus": 3.0,
+        "property_impact": 20.0,
+        "size_fit": 8.0,
+        "tool_candidate_evidence": 18.0,
+        "trace_resolution": 1.2973,
+        "unresolved_penalty": -10.0
+      },
+      "selection_components": {
+        "directory_diversity_bonus": 4.0,
+        "overlap_penalty": -0.0,
+        "property_diversity_bonus": 10.0
+      },
+      "selection_rank": 1,
+      "selection_score": 90.2973,
+      "tool_candidate_count": 5,
+      "tool_finding_ids": [
+        "SAST-4A8DF7E976D1",
+        "SAST-5B260DE0CFF4",
+        "SAST-6C2CEF470060",
+        "SAST-B7E765FE37DF",
+        "SAST-FFA36BB76986"
+      ],
+      "tool_origins": [
+        "ai-generated-static-rule",
+        "semgrep-ce"
+      ],
+      "trace_resolution_ratio": 0.1081,
+      "unresolved_edge_count": 66
+    },
+    {
+      "base_score": 70.6726,
+      "batch_id": "batch-820562ea1ac71695",
+      "critical_operation_count": 2,
+      "critical_operations": [
+        {
+          "confidence": 0.72,
+          "edge_id": null,
+          "function_id": "fn-086ccf1d6fcd28cc",
+          "id": "co-059ed69a2da4c6aa",
+          "property": "null-dereference",
+          "provenance": "normalized-candidate-evidence",
+          "symbol": "pointer-dereference"
+        },
+        {
+          "confidence": 0.72,
+          "edge_id": null,
+          "function_id": "fn-b03ec1e474ad70d3",
+          "id": "co-3f50b461f8107737",
+          "property": "null-dereference",
+          "provenance": "normalized-candidate-evidence",
+          "symbol": "pointer-dereference"
+        }
+      ],
+      "entry_point": {
+        "confidence": 1.0,
+        "evidence": "language entry point",
+        "function_id": "fn-bb923f267a2dd111",
+        "id": "ep-fbef9f630ccbc2e3",
+        "kind": "main",
+        "line": 1755,
+        "path": "interface/vchiq_arm/vchiq_test.c",
+        "symbol": "main"
+      },
+      "estimated_tokens": 4198,
+      "function_count": 5,
+      "function_ids": [
+        "fn-bb923f267a2dd111",
+        "fn-0e1c40c7b65750c4",
+        "fn-7a1fb4654292f6bf",
+        "fn-086ccf1d6fcd28cc",
+        "fn-b03ec1e474ad70d3"
+      ],
+      "functions": [
+        {
+          "body_hash": "871e228e4969944229449bcd7002642729f73798fadc5f63d323d294430f6c91",
+          "end_line": 1764,
+          "estimated_tokens": 43,
+          "id": "fn-bb923f267a2dd111",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "argc",
+              "provenance": "source-signature",
+              "type": "int argc"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "argv",
+              "provenance": "source-signature",
+              "type": "char **argv"
+            }
+          ],
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "int main(int argc, char **argv)",
+          "start_line": 1755,
+          "symbol": "main"
+        },
+        {
+          "body_hash": "6a2329d48575786356df87c8f604008b61bc1a0f65618e085db7f408db251cdc",
+          "end_line": 334,
+          "estimated_tokens": 1110,
+          "id": "fn-0e1c40c7b65750c4",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "argc",
+              "provenance": "source-signature",
+              "type": "int argc"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "argv",
+              "provenance": "source-signature",
+              "type": "char **argv"
+            }
+          ],
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static int vchiq_test(int argc, char **argv)",
+          "start_line": 158,
+          "symbol": "vchiq_test"
+        },
+        {
+          "body_hash": "788cd8ecc8816d923554d52096806e61ff14fdff485718adc2f51798ee75f404",
+          "end_line": 709,
+          "estimated_tokens": 1218,
+          "id": "fn-7a1fb4654292f6bf",
+          "parameters": [],
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static VCHIQ_STATUS_T vchiq_ping_test(void)",
+          "start_line": 600,
+          "symbol": "vchiq_ping_test"
+        },
+        {
+          "body_hash": "79a17588c9e6fe72973386f9a13ffc19bcda854c9fe979ed56bca82443317668",
+          "end_line": 1054,
+          "estimated_tokens": 787,
+          "id": "fn-086ccf1d6fcd28cc",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "service",
+              "provenance": "source-signature",
+              "type": "VCHIQ_SERVICE_HANDLE_T service"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "size",
+              "provenance": "source-signature",
+              "type": "int size"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "async",
+              "provenance": "source-signature",
+              "type": "int async"
+            },
+            {
+              "capacity_elements": null,
+              "index": 3,
+              "name": "oneway",
+              "provenance": "source-signature",
+              "type": "int oneway"
+            },
+            {
+              "capacity_elements": null,
+              "index": 4,
+              "name": "iters",
+              "provenance": "source-signature",
+              "type": "int iters"
+            }
+          ],
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static void do_ping_test(VCHIQ_SERVICE_HANDLE_T service, int size, int async, int oneway, int iters)",
+          "start_line": 941,
+          "symbol": "do_ping_test"
+        },
+        {
+          "body_hash": "10545645159160cb09c16fd644a5e5791bc384d1561451ab403c53d9015f2d58",
+          "end_line": 1193,
+          "estimated_tokens": 1040,
+          "id": "fn-b03ec1e474ad70d3",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "service",
+              "provenance": "source-signature",
+              "type": "VCHI_SERVICE_HANDLE_T service"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "size",
+              "provenance": "source-signature",
+              "type": "int size"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "async",
+              "provenance": "source-signature",
+              "type": "int async"
+            },
+            {
+              "capacity_elements": null,
+              "index": 3,
+              "name": "oneway",
+              "provenance": "source-signature",
+              "type": "int oneway"
+            },
+            {
+              "capacity_elements": null,
+              "index": 4,
+              "name": "iters",
+              "provenance": "source-signature",
+              "type": "int iters"
+            }
+          ],
+          "path": "interface/vchiq_arm/vchiq_test.c",
+          "signature": "static void do_vchi_ping_test(VCHI_SERVICE_HANDLE_T service, int size, int async, int oneway, int iters)",
+          "start_line": 1056,
+          "symbol": "do_vchi_ping_test"
+        }
+      ],
+      "line_count": 549,
+      "policy_version": "ep-co-tool-evidence-v2",
+      "property": "null-dereference",
+      "resolved_edge_count": 44,
+      "score_components": {
+        "critical_operations": 8.0,
+        "entry_confidence": 6.0,
+        "entry_point": 18.0,
+        "independent_tool_bonus": 0.0,
+        "property_impact": 14.0,
+        "size_fit": 12.0,
+        "tool_candidate_evidence": 18.0,
+        "trace_resolution": 4.6726,
+        "unresolved_penalty": -10.0
+      },
+      "selection_components": {
+        "directory_diversity_bonus": 4.0,
+        "overlap_penalty": -0.0,
+        "property_diversity_bonus": 10.0
+      },
+      "selection_rank": 2,
+      "selection_score": 84.6726,
+      "tool_candidate_count": 9,
+      "tool_finding_ids": [
+        "SAST-17BF19E31F1F",
+        "SAST-2571AC645029",
+        "SAST-504D83EC2783",
+        "SAST-73EA5C6011E0",
+        "SAST-90C3BE5C4A36",
+        "SAST-AF34588BCA42",
+        "SAST-C34E48DF9CA6",
+        "SAST-C96B00AC92F3",
+        "SAST-F123A4361998"
+      ],
+      "tool_origins": [
+        "cppcheck"
+      ],
+      "trace_resolution_ratio": 0.3894,
+      "unresolved_edge_count": 69
+    },
+    {
+      "base_score": 74.4118,
+      "batch_id": "batch-bf97d0f54c5d7f89",
+      "critical_operation_count": 5,
+      "critical_operations": [
+        {
+          "confidence": 0.8,
+          "edge_id": null,
+          "function_id": "fn-02628995784ce158",
+          "id": "co-5a1e9c2e986051cf",
+          "property": "unbounded-copy",
+          "provenance": "deterministic-call-match",
+          "symbol": "sprintf"
+        },
+        {
+          "confidence": 0.8,
+          "edge_id": null,
+          "function_id": "fn-2b33ff2a01a25b1d",
+          "id": "co-0b83cf81c2c8eaae",
+          "property": "unbounded-copy",
+          "provenance": "deterministic-call-match",
+          "symbol": "strcpy"
+        },
+        {
+          "confidence": 0.8,
+          "edge_id": null,
+          "function_id": "fn-41b9e6baa0e2c59e",
+          "id": "co-eaab751173636210",
+          "property": "unbounded-copy",
+          "provenance": "deterministic-call-match",
+          "symbol": "strcpy"
+        },
+        {
+          "confidence": 0.8,
+          "edge_id": null,
+          "function_id": "fn-6618a114dbfc6d29",
+          "id": "co-ad2a713292bd7ba8",
+          "property": "unbounded-copy",
+          "provenance": "deterministic-call-match",
+          "symbol": "strcpy"
+        },
+        {
+          "confidence": 0.8,
+          "edge_id": null,
+          "function_id": "fn-e49db44e83489b8d",
+          "id": "co-57ff02a4bd6a88fe",
+          "property": "unbounded-copy",
+          "provenance": "deterministic-call-match",
+          "symbol": "strcpy"
+        }
+      ],
+      "entry_point": {
+        "confidence": 1.0,
+        "evidence": "language entry point",
+        "function_id": "fn-41b9e6baa0e2c59e",
+        "id": "ep-3d77a1d3bbf3fa7f",
+        "kind": "main",
+        "line": 47,
+        "path": "host_applications/linux/apps/dtmerge/dtmerge.c",
+        "symbol": "main"
+      },
+      "estimated_tokens": 4620,
+      "function_count": 7,
+      "function_ids": [
+        "fn-41b9e6baa0e2c59e",
+        "fn-0015ba9aeca67a3a",
+        "fn-6cbd34ef96daac8a",
+        "fn-02628995784ce158",
+        "fn-2b33ff2a01a25b1d",
+        "fn-6618a114dbfc6d29",
+        "fn-e49db44e83489b8d"
+      ],
+      "functions": [
+        {
+          "body_hash": "5a944e059519157e749e0817d8ab51aadbcb2a72ffcea8702955182314f0f81b",
+          "end_line": 222,
+          "estimated_tokens": 1169,
+          "id": "fn-41b9e6baa0e2c59e",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "argc",
+              "provenance": "source-signature",
+              "type": "int argc"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "argv",
+              "provenance": "source-signature",
+              "type": "char **argv"
+            }
+          ],
+          "path": "host_applications/linux/apps/dtmerge/dtmerge.c",
+          "signature": "int main(int argc, char **argv)",
+          "start_line": 47,
+          "symbol": "main"
+        },
+        {
+          "body_hash": "d2afdd5e030e96045d023289adb3bec9699c9ad261b11d1e93f8dc6006dc931a",
+          "end_line": 1282,
+          "estimated_tokens": 1250,
+          "id": "fn-0015ba9aeca67a3a",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "base_dtb",
+              "provenance": "source-signature",
+              "type": "DTBLOB_T *base_dtb"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "overlay_dtb",
+              "provenance": "source-signature",
+              "type": "DTBLOB_T *overlay_dtb"
+            }
+          ],
+          "path": "helpers/dtoverlay/dtoverlay.c",
+          "signature": "int dtoverlay_merge_overlay(DTBLOB_T *base_dtb, DTBLOB_T *overlay_dtb)",
+          "start_line": 1129,
+          "symbol": "dtoverlay_merge_overlay"
+        },
+        {
+          "body_hash": "379f52c17866e6dbbfe9a6ad528ac5f6f88a47111126d8950bc90b9a189307b8",
+          "end_line": 1914,
+          "estimated_tokens": 130,
+          "id": "fn-6cbd34ef96daac8a",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "dtb",
+              "provenance": "source-signature",
+              "type": "DTBLOB_T *dtb"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "override_name",
+              "provenance": "source-signature",
+              "type": "const char *override_name"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "override_data",
+              "provenance": "source-signature",
+              "type": "const char *override_data"
+            },
+            {
+              "capacity_elements": null,
+              "index": 3,
+              "name": "data_len",
+              "provenance": "source-signature",
+              "type": "int data_len"
+            },
+            {
+              "capacity_elements": null,
+              "index": 4,
+              "name": "override_value",
+              "provenance": "source-signature",
+              "type": "const char *override_value"
+            }
+          ],
+          "path": "helpers/dtoverlay/dtoverlay.c",
+          "signature": "int dtoverlay_apply_override(DTBLOB_T *dtb, const char *override_name, const char *override_data, int data_len, const char *override_value)",
+          "start_line": 1905,
+          "symbol": "dtoverlay_apply_override"
+        },
+        {
+          "body_hash": "2614da80daab893b40ac12658123674f0183ba00254846c3dae40862c76b2540",
+          "end_line": 2614,
+          "estimated_tokens": 162,
+          "id": "fn-02628995784ce158",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "overlay_dir",
+              "provenance": "source-signature",
+              "type": "const char *overlay_dir"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "compatible",
+              "provenance": "source-signature",
+              "type": "const char *compatible"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "compatible_len",
+              "provenance": "source-signature",
+              "type": "int compatible_len"
+            }
+          ],
+          "path": "helpers/dtoverlay/dtoverlay.c",
+          "signature": "void dtoverlay_init_map(const char *overlay_dir, const char *compatible, int compatible_len)",
+          "start_line": 2592,
+          "symbol": "dtoverlay_init_map"
+        },
+        {
+          "body_hash": "307d189791b100759a40590c30d83c89c0088a94bd4a0337d30b832036dd13cd",
+          "end_line": 1442,
+          "estimated_tokens": 545,
+          "id": "fn-2b33ff2a01a25b1d",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "dtb",
+              "provenance": "source-signature",
+              "type": "DTBLOB_T *dtb"
+            }
+          ],
+          "path": "helpers/dtoverlay/dtoverlay.c",
+          "signature": "int dtoverlay_filter_symbols(DTBLOB_T *dtb)",
+          "start_line": 1354,
+          "symbol": "dtoverlay_filter_symbols"
+        },
+        {
+          "body_hash": "86000c15c029b30d5ecadc2fd7dd11ddf7b1573b6a5cdc9ae0e5987277895b3e",
+          "end_line": 1126,
+          "estimated_tokens": 721,
+          "id": "fn-6618a114dbfc6d29",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "base_dtb",
+              "provenance": "source-signature",
+              "type": "DTBLOB_T *base_dtb"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "strings_off",
+              "provenance": "source-signature",
+              "type": "int strings_off"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "overlay_dtb",
+              "provenance": "source-signature",
+              "type": "DTBLOB_T *overlay_dtb"
+            },
+            {
+              "capacity_elements": null,
+              "index": 3,
+              "name": "frag_off",
+              "provenance": "source-signature",
+              "type": "int frag_off"
+            },
+            {
+              "capacity_elements": null,
+              "index": 4,
+              "name": "type",
+              "provenance": "source-signature",
+              "type": "const char *type"
+            }
+          ],
+          "path": "helpers/dtoverlay/dtoverlay.c",
+          "signature": "static int dtoverlay_apply_overlay_paths(DTBLOB_T *base_dtb, int strings_off, DTBLOB_T *overlay_dtb, int frag_off, const char *type)",
+          "start_line": 1039,
+          "symbol": "dtoverlay_apply_overlay_paths"
+        },
+        {
+          "body_hash": "9055d1c4214f305778f9bb7b23035625fdad360750803a6eefa199d5d8a711c5",
+          "end_line": 1902,
+          "estimated_tokens": 643,
+          "id": "fn-e49db44e83489b8d",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "dtb",
+              "provenance": "source-signature",
+              "type": "DTBLOB_T *dtb"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "override_name",
+              "provenance": "source-signature",
+              "type": "const char *override_name"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "override_data",
+              "provenance": "source-signature",
+              "type": "const char *override_data"
+            },
+            {
+              "capacity_elements": null,
+              "index": 3,
+              "name": "data_len",
+              "provenance": "source-signature",
+              "type": "int data_len"
+            },
+            {
+              "capacity_elements": null,
+              "index": 4,
+              "name": "override_value",
+              "provenance": "source-signature",
+              "type": "const char *override_value"
+            },
+            {
+              "capacity_elements": null,
+              "index": 5,
+              "name": "callback",
+              "provenance": "source-signature",
+              "type": "override_callback_t callback"
+            },
+            {
+              "capacity_elements": null,
+              "index": 6,
+              "name": "callback_state",
+              "provenance": "source-signature",
+              "type": "void *callback_state"
+            }
+          ],
+          "path": "helpers/dtoverlay/dtoverlay.c",
+          "signature": "int dtoverlay_foreach_override_target(DTBLOB_T *dtb, const char *override_name, const char *override_data, int data_len, const char *override_value, override_callback_t callback, void *callback_state)",
+          "start_line": 1821,
+          "symbol": "dtoverlay_foreach_override_target"
+        }
+      ],
+      "line_count": 622,
+      "policy_version": "ep-co-tool-evidence-v2",
+      "property": "unbounded-copy",
+      "resolved_edge_count": 8,
+      "score_components": {
+        "critical_operations": 12.0,
+        "entry_confidence": 6.0,
+        "entry_point": 18.0,
+        "independent_tool_bonus": 0.0,
+        "property_impact": 17.0,
+        "size_fit": 12.0,
+        "tool_candidate_evidence": 18.0,
+        "trace_resolution": 1.4118,
+        "unresolved_penalty": -10.0
+      },
+      "selection_components": {
+        "directory_diversity_bonus": 0.0,
+        "overlap_penalty": -0.0,
+        "property_diversity_bonus": 10.0
+      },
+      "selection_rank": 3,
+      "selection_score": 84.4118,
+      "tool_candidate_count": 5,
+      "tool_finding_ids": [
+        "SAST-2B3FA4140454",
+        "SAST-7F76C9FAEB48",
+        "SAST-909BC257F2AE",
+        "SAST-92EB0AF22CAA",
+        "SAST-A15F70E1362E"
+      ],
+      "tool_origins": [
+        "semgrep-ce"
+      ],
+      "trace_resolution_ratio": 0.1176,
+      "unresolved_edge_count": 60
+    }
+  ],
+  "selection_count": 3,
+  "selection_deferred": false,
+  "selection_policy_version": "ai-security-model-static-rescan-v1"
+}

@@ -193,8 +193,8 @@ def normalize_semgrep(payload: dict[str, Any], analysis_root: Path) -> tuple[lis
     findings: list[dict[str, Any]] = []
     filtered = 0
     for result in payload.get("results", []):
-        rule_id = str(result.get("check_id", "unknown"))
-        kind = canonical_kind(rule_id)
+        raw_rule_id = str(result.get("check_id", "unknown"))
+        kind = canonical_kind(raw_rule_id)
         if kind is None:
             filtered += 1
             continue
@@ -218,7 +218,21 @@ def normalize_semgrep(payload: dict[str, Any], analysis_root: Path) -> tuple[lis
             int(start_location["line"]),
             int(end_location["line"]),
         )
-        expected_symbol = "strcpy" if kind == "unbounded-copy" else "printf"
+        extra = result.get("extra", {})
+        rule_metadata = extra.get("metadata", {})
+        rule_id = (
+            str(rule_metadata.get("canonical_rule_id", raw_rule_id))
+            if rule_metadata.get("ai_generated_static_rule") is True
+            else raw_rule_id
+        )
+        generated_wrapper = (
+            str(rule_metadata.get("wrapper_symbol", ""))
+            if rule_metadata.get("ai_generated_static_rule") is True
+            else ""
+        )
+        expected_symbol = generated_wrapper or (
+            "strcpy" if kind == "unbounded-copy" else "printf"
+        )
         call = re.search(
             rf"\b{re.escape(expected_symbol)}\s*\(\s*(?P<first>[^,)]*)"
             rf"(?:,\s*(?P<second>[^,)]*))?",
@@ -234,7 +248,6 @@ def normalize_semgrep(payload: dict[str, Any], analysis_root: Path) -> tuple[lis
             filtered += 1
             continue
         primary = end_location if kind == "double-free" else start_location
-        extra = result.get("extra", {})
         finding = _base_finding(
                 kind=kind,
                 producer="semgrep-ce",
@@ -245,6 +258,29 @@ def normalize_semgrep(payload: dict[str, Any], analysis_root: Path) -> tuple[lis
                 producer_severity=str(extra.get("severity", "WARNING")),
                 confidence=0.68,
             )
+        if generated_wrapper:
+            finding["origins"] = [
+                "ai-generated-taint-rule"
+                if rule_metadata.get("rule_mode") == "taint"
+                else "ai-generated-static-rule"
+            ]
+            finding["sink"] = {
+                "symbol": generated_wrapper,
+                "wrapped_symbol": str(rule_metadata.get("wrapped_sink_symbol", "")),
+                "reached": True,
+                "location": dict(primary),
+            }
+            finding["metadata"]["security_model"] = {
+                "generated_rule": True,
+                "rule_mode": rule_metadata.get("rule_mode", "wrapper-call-shape"),
+                "model_version": rule_metadata.get("security_model_version"),
+                "tracked_argument_indices": list(
+                    rule_metadata.get("tracked_argument_indices", [])
+                ),
+                "variadic_start_index": rule_metadata.get("variadic_start_index"),
+                "argument_authority": rule_metadata.get("argument_authority"),
+                "wrapped_sink_symbol": rule_metadata.get("wrapped_sink_symbol"),
+            }
         if call is not None:
             first = (call.group("first") or "").strip()
             second = (call.group("second") or "").strip()
@@ -370,3 +406,23 @@ def load_candidates(
         },
     }
     return findings, stats
+
+
+def semgrep_successful_paths(
+    semgrep_results_path: Path, analysis_root: Path
+) -> frozenset[str]:
+    """Return scanner-reported paths without parse or execution errors."""
+
+    payload = json.loads(semgrep_results_path.read_text(encoding="utf-8"))
+    scanned = {
+        normalize_path(str(path), analysis_root)
+        for path in (payload.get("paths", {}) or {}).get("scanned", [])
+    }
+    failed = {
+        normalize_path(str(error.get("path")), analysis_root)
+        for error in payload.get("errors", [])
+        if isinstance(error, dict) and error.get("path")
+    }
+    if payload.get("skipped_rules"):
+        return frozenset()
+    return frozenset(scanned - failed)

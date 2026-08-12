@@ -1,65 +1,115 @@
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from sast_launcher import ACTION_LABELS, _safe_slug, build_batch_command
+from sast_launcher import (
+    ACTION_LABELS,
+    _safe_slug,
+    _attach_enhanced_summary,
+    _write_baseline_summary,
+    build_enhance_command,
+    build_prepare_command,
+)
 
 
 class SastLauncherTests(unittest.TestCase):
-    def test_public_menu_has_only_test_and_scan(self) -> None:
+    def test_public_menu_has_only_test_and_baseline_scan(self) -> None:
         self.assertEqual(set(ACTION_LABELS), {"test", "scan"})
+        self.assertIn("기본 정적 분석", ACTION_LABELS["scan"])
 
-    def test_batch_command_uses_generated_artifacts_and_shared_cache(self) -> None:
+    def test_prepare_command_has_no_agent_backend(self) -> None:
+        command = build_prepare_command(Path("/tmp/target"), Path("/tmp/output"))
+        self.assertIn("mvp/prepare_userland_batches.py", command)
+        self.assertNotIn("--agent-backend", command)
+        self.assertNotIn("--model", command)
+
+    def test_enhance_command_is_explicit_and_bounded_to_one_model_stage(self) -> None:
+        command = build_enhance_command(
+            Path("/tmp/target"),
+            Path("/tmp/run/baseline"),
+            Path("/tmp/run/enhanced"),
+            model="model-test",
+        )
+        self.assertIn("mvp/run_enhanced_static.py", command)
+        self.assertEqual(command[command.index("--model") + 1], "model-test")
+        self.assertNotIn("mvp/run_mvp.py", command)
+
+    def test_enhance_command_can_replay_stored_model_without_live_role(self) -> None:
+        command = build_enhance_command(
+            Path("/tmp/target"),
+            Path("/tmp/run/baseline"),
+            Path("/tmp/run/enhanced"),
+            model="model-test",
+            security_model=Path("/tmp/security-model.json"),
+        )
+        self.assertEqual(
+            command[command.index("--security-model") + 1],
+            "/tmp/security-model.json",
+        )
+
+    def test_baseline_summary_records_zero_agent_usage(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            target = root / "target repo"
-            preparation = root / "run" / "preparation"
-            run_root = root / "run"
-            command, result_path = build_batch_command(
-                {
-                    "batch_id": "batch-test",
-                    "tool_candidate_count": 2,
-                    "function_count": 4,
-                    "function_ids": ["a", "b", "c", "d", "e"],
-                },
-                analysis_root=target,
-                preparation_dir=preparation,
-                run_root=run_root,
+            _write_baseline_summary(
+                root,
+                Path("/tmp/target"),
+                [
+                    {
+                        "batch_id": "batch-test",
+                        "property": "shell-command-injection",
+                        "entry_point": {"symbol": "main"},
+                        "function_count": 4,
+                        "tool_candidate_count": 1,
+                    }
+                ],
             )
-        self.assertEqual(command[command.index("--experiment-root") + 1], str(target))
+            payload = json.loads((root / "summary.json").read_text())
+        self.assertEqual(payload["agent_calls"], 0)
+        self.assertEqual(payload["agent_tokens"], 0)
+        self.assertEqual(payload["mode"], "baseline-static-and-batching")
+
+    def test_enhanced_summary_updates_top_level_usage_and_delta(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            enhanced = root / "enhanced"
+            enhanced.mkdir()
+            _write_baseline_summary(root, Path("/tmp/target"), [])
+            (enhanced / "summary.json").write_text(
+                json.dumps(
+                    {
+                        "model_call": {
+                            "executed": True,
+                            "usage": {"total_tokens": 321},
+                        },
+                        "security_model": {
+                            "validated_wrappers": 1,
+                            "compiled_rules": 1,
+                        },
+                        "delta": {"added_unique_candidates": 4},
+                        "enhanced_batch_selection": {"selected_batch_ids": ["b"]},
+                        "delta_validation": {
+                            "candidate_count": 4,
+                            "coverage_complete": True,
+                            "counts": {"reportable": 0, "suppressed": 4, "deferred": 0},
+                        },
+                    }
+                )
+            )
+            _attach_enhanced_summary(root, enhanced)
+            payload = json.loads((root / "summary.json").read_text())
+        self.assertEqual(payload["agent_calls"], 1)
+        self.assertEqual(payload["agent_tokens"], 321)
+        self.assertEqual(payload["enhanced_static"]["added_unique_candidates"], 4)
         self.assertEqual(
-            command[command.index("--batch-selection") + 1],
-            str(preparation / "batch-selection.json"),
+            payload["enhanced_static"]["delta_validation"]["counts"]["suppressed"],
+            4,
         )
-        self.assertIn("--judge-routing", command)
-        self.assertEqual(command[command.index("--judge-routing") + 1], "risk-only")
-        self.assertEqual(command[command.index("--max-candidates") + 1], "2")
-        self.assertEqual(command[command.index("--max-functions") + 1], "5")
-        self.assertEqual(
-            command[command.index("--agent-cache") + 1],
-            str(run_root / "cache" / "agent-cache.json"),
-        )
-        self.assertEqual(result_path, run_root / "batches" / "batch-test" / "result.json")
 
     def test_target_name_is_sanitized_for_result_directory(self) -> None:
         self.assertEqual(_safe_slug(Path("C++ target (copy)")), "C-target-copy")
-
-    def test_automatic_scan_caps_each_batch_scope(self) -> None:
-        command, _ = build_batch_command(
-            {
-                "batch_id": "batch-large",
-                "tool_candidate_count": 99,
-                "function_count": 80,
-                "function_ids": [str(index) for index in range(80)],
-            },
-            analysis_root=Path("/tmp/target"),
-            preparation_dir=Path("/tmp/run/preparation"),
-            run_root=Path("/tmp/run"),
-        )
-        self.assertEqual(command[command.index("--max-candidates") + 1], "10")
-        self.assertEqual(command[command.index("--max-functions") + 1], "25")
 
 
 if __name__ == "__main__":

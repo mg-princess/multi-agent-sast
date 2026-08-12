@@ -29,6 +29,8 @@
           {"symbol_pattern": "snprintf", "property": "destination-bounds", "rationale": "It limits output size but does not quote shell syntax."},
           {"symbol_pattern": "explicit null guard", "property": "null-dereference", "rationale": "A dominating guard can prevent dereference."}
         ],
+        "wrapper_sinks": [],
+        "variant_queries": [],
         "notes": ["External parameters are not attacker-controlled unless the benchmark assumption says so."]
       },
       "usage": {"input_tokens": 320, "output_tokens": 260, "total_tokens": 580}
