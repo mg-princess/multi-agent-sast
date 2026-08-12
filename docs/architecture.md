@@ -41,9 +41,6 @@ AI가 직접 finding을 삽입하지 않는다. AI가 제한된 모델을 제안
 
 ## 산출물 경계
 
-- `experiments/userland/results/`: 현재 기준선과 최종 요약
-- `experiments/archive/`: 과거 실험 원본
-- `analysis-results/`: 사용자가 새로 실행한 결과
-- `docs/archive/legacy/`: 단계별 작업 기록과 과거 실행 가이드
-
-정리의 파일 단위 기준은 [`cleanup-plan.md`](cleanup-plan.md)에 있다.
+- `experiments/userland/results/`: 기준선, 최종 판정과 증강 분석 근거
+- `experiments/sast-tools/`: 비교 도구 실행과 결과
+- `analysis-results/`: 사용자가 새로 실행한 결과(버전 관리 제외)

@@ -1,0 +1,56 @@
+{
+  "scope": "Compact AST and caller refinement evidence for the three selected unbounded-copy findings",
+  "findings": [
+    {
+      "id": "SAST-2B3FA4140454",
+      "title": "Unbounded copy",
+      "kind": "unbounded-copy",
+      "status": "needs-review",
+      "severity": "high",
+      "confidence": 0.88,
+      "location": {"column": 7, "function": "dtoverlay_foreach_override_target", "line": 1859, "path": "helpers/dtoverlay/dtoverlay.c"},
+      "origins": ["semgrep-ce", "rg-specification"],
+      "required_conditions": ["the source exceeds the destination capacity"],
+      "validation": {
+        "assumptions": ["Attacker control of the command-line argument is invocation-dependent and is not established by the supplied evidence.", "No implicit maximum length for argv-derived override_value is assumed."],
+        "checked_conditions": [{"condition": "the source exceeds the destination capacity", "evidence": "target_value has capacity 256, but the length of override_value is not established.", "state": "unknown"}],
+        "rationale": "The strcpy sink is directly reached with override_value, and target_value is a 256-byte destination. No destination-size validation or effective property-specific barrier is shown. However, parameter binding is unresolved and the evidence does not establish that the supplied source exceeds 256 bytes or is attacker-controlled, so the finding cannot be confirmed or rejected."
+      },
+      "metadata": {"judge_reporter": {"decision": {"disposition": "report", "rationale": "Unchecked copy into a fixed-size buffer remains plausible but unproven."}}}
+    },
+    {
+      "id": "SAST-7F76C9FAEB48",
+      "title": "Unbounded copy",
+      "kind": "unbounded-copy",
+      "status": "rejected",
+      "severity": "high",
+      "confidence": 0.9,
+      "location": {"column": 7, "function": "dtoverlay_apply_overlay_paths", "line": 1113, "path": "helpers/dtoverlay/dtoverlay.c"},
+      "origins": ["semgrep-ce", "rg-specification"],
+      "required_conditions": ["the source exceeds the destination capacity"],
+      "validation": {
+        "assumptions": ["Validation is limited to the supplied bounded path evidence."],
+        "checked_conditions": [{"condition": "the source exceeds the destination capacity", "evidence": "Before strcpy, new_path_len is checked against sizeof(target_path), including the target path and copied suffix lengths.", "state": "unsatisfied"}],
+        "rationale": "The strcpy sink is reached, but on the reported path new_path_len is checked against the 256-byte target_path capacity before the copy. The supplied evidence therefore refutes the required overflow condition for this path."
+      },
+      "metadata": {"judge_reporter": {"decision": {"disposition": "drop", "rationale": "The relevant size barrier refutes the reported overflow path."}}}
+    },
+    {
+      "id": "SAST-A15F70E1362E",
+      "title": "Unbounded copy",
+      "kind": "unbounded-copy",
+      "status": "needs-review",
+      "severity": "high",
+      "confidence": 0.97,
+      "location": {"column": 7, "function": "dtoverlay_filter_symbols", "line": 1402, "path": "helpers/dtoverlay/dtoverlay.c"},
+      "origins": ["semgrep-ce", "rg-specification"],
+      "required_conditions": ["the source exceeds the destination capacity"],
+      "validation": {
+        "assumptions": ["Under normal NUL-terminated string semantics, strlen(name) and strcpy(name) refer to the same string length."],
+        "checked_conditions": [{"condition": "the source exceeds the destination capacity", "evidence": "The allocation accommodates strlen(name) plus the terminating NUL under normal string semantics; the upstream termination contract remains unresolved.", "state": "unknown"}],
+        "rationale": "The destination allocation matches the copied string under normal NUL-terminated semantics. The supplied evidence does not establish the upstream length and termination contract, so the overflow condition cannot be conclusively refuted."
+      },
+      "metadata": {"judge_reporter": {"decision": {"disposition": "drop", "rationale": "No destination overflow is demonstrated under normal string semantics."}}}
+    }
+  ]
+}

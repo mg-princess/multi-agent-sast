@@ -182,7 +182,7 @@ null-dereference 배치에서 각자 fresh cache를 사용한 기준선과 최�
 
 AI sink 명세는 3개, seed 기반 variant는 15개의 중간 후보를 만들었지만 모두 기존 Semgrep finding 세 건으로 병합됐다. AI가 제시한 6개 variant query가 같은 `strcpy` sink를 반복 검색했기 때문이다. 신규 finding ID가 있을 때만 2차 검증한다는 조건에 따라 후속 Agent 호출은 하지 않았다.
 
-이 배치에서 AI 후보 확장은 탐지 범위를 넓히지 못했고 20,038 token의 추가 비용만 들었다. 한 배치에서 한 번 실행한 결과라 일반적인 탐지 성능으로 확대해 해석할 수는 없다. 다만 정적 도구가 같은 sink를 이미 열거했다면 seed별 variant 검색을 생략해야 한다는 설계 근거는 된다. 응답이 source가 두 번째 인자인 `strcpy`에 `argument_index=0`을 제안한 사례도 있어, 표준 sink의 인자 의미는 모델 출력이 아니라 결정적 규격으로 검증해야 한다. 원본과 구조화 요약은 [canary 기록](docs/archive/legacy/ai-candidate-canary.md)에 보존했다.
+이 배치에서 AI 후보 확장은 탐지 범위를 넓히지 못했고 20,038 token의 추가 비용만 들었다. 한 배치에서 한 번 실행한 결과라 일반적인 탐지 성능으로 확대해 해석할 수는 없다. 다만 정적 도구가 같은 sink를 이미 열거했다면 seed별 variant 검색을 생략해야 한다는 설계 근거는 된다. 응답이 source가 두 번째 인자인 `strcpy`에 `argument_index=0`을 제안한 사례도 있어, 표준 sink의 인자 의미는 모델 출력이 아니라 결정적 규격으로 검증해야 한다.
 
 이 문제를 반영한 정책 재생에서는 실제 모델을 다시 호출하지 않고 저장된 Specification 응답을 사용했다. 배치 함수 밖의 seed 3개를 먼저 제거하고, 남은 동일 `strcpy/unbounded-copy/index 1` 요청 3개를 하나로 병합했다. `argument_index=0` 제안은 표준 sink 규격에 따라 1로 교정했다. Semgrep이 정상 처리한 `helpers/dtoverlay/dtoverlay.c`는 검색에서 제외했지만, partial parsing 오류가 있던 `dtoverlay_main.c`까지 covered로 단정하지 않고 그 파일만 검색했다. 추가 match와 후보는 모두 0건이었다. 검증되지 않은 coverage를 가정하지 않으면서 반복 검색을 6회에서 미처리 경로 1회로 줄인 결과다.
 
@@ -207,7 +207,7 @@ Specification prompt와 payload도 wrapper 우선으로 바꿨다. 모델에는 
 
 실행 과정에서 두 한계도 드러났다. 현재 결정적 검증은 wrapper 정의가 하위 sink를 호출한다는 사실까지만 확인하며, `run_cmd(fmt, ...) → vsprintf_dup(fmt, ap) → system(cmd)`의 variadic 값 전달 관계는 증명하지 않는다. 또한 한 줄 단위 호출 인자 파서가 여러 줄에 걸친 `dtoverlay_main.c:482`의 `run_cmd()`를 후보로 만들지 못했다. 두 문제를 해결하기 전에는 신규 후보를 곧바로 취약점 성능 향상으로 해석할 수 없다.
 
-이번 18,727 token은 첫 canary보다 1,311 적지만, 배치 함수 수와 예상 token이 다르므로 정책 자체의 절감률로 사용하지 않는다. 상세 원본과 비판적 해석은 [두 번째 canary 기록](docs/archive/legacy/ai-wrapper-canary-shell-command.md)에 보존했다.
+이번 18,727 token은 첫 canary보다 1,311 적지만, 두 실험은 배치 함수 수와 예상 token 등 입력 범위가 달라 이 차이를 정책 자체의 절감률로 사용하지 않는다.
 
 ### 6.5 Security Model IR 기반 증강 정적 분석
 
@@ -306,7 +306,7 @@ and may correct or reject them.
 ./scripts/reproduce_offline.sh
 ```
 
-현재 기본 실행과 세 배치 재생성 명령은 [`docs/userland-sast-runbook.md`](docs/userland-sast-runbook.md)에 정리했다. cold, canary, AST 재검증 원본은 기본 결과와 분리해 `experiments/archive/`에 보존했다.
+현재 기본 실행과 세 배치 재생성 명령은 [`docs/userland-sast-runbook.md`](docs/userland-sast-runbook.md)에 정리했다. 최종 판정에 사용한 AST 재검증 근거는 축약된 구조화 결과로 함께 제공한다.
 
 저장된 결과만 사용해 최종 통합 보고서를 재생성하는 명령도 실행 가이드에 포함했다. 이 단계는 새 모델 세션을 호출하지 않는다.
 

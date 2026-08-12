@@ -13,7 +13,7 @@ PYTHONPATH=mvp python3 -m unittest discover -s mvp/tests -v
 echo "[2/3] Canonical final-result reproduction (no model call)"
 python3 mvp/finalize_userland_results.py \
   --initial-summary experiments/userland/results/three-batch-summary.json \
-  --refinement ast-caller-deep-validation=experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json \
+  --refinement ast-caller-deep-validation=experiments/userland/results/ast-caller-validation.json \
   --enhanced-summary experiments/userland/results/enhanced-static-replay-v1/summary.json \
   --output-json "$temporary_root/final-findings.json" \
   --output-md "$temporary_root/DETECTION_REPORT.md"

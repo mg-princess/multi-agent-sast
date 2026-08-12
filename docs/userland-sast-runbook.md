@@ -62,11 +62,6 @@ python3 mvp/run_enhanced_static.py \
   --security-model experiments/userland/security-model-replay.json
 ```
 
-## 보관된 기존 실험
-
-이전 Multi-Agent cold/warm, canary, AST 재검증 명령과 결과는 삭제하지 않았다.
-
-- 문서: [`docs/archive/legacy/`](archive/legacy/)
-- 원본 결과: [`experiments/archive/`](../experiments/archive/)
+## 실행 범위
 
 기본 CLI에서는 과거 고비용 검증 경로를 실행하지 않는다. Security Model IR, 결정적 compiler, 증강 재스캔과 delta-only Validation은 명시적인 `--enhance`에서만 baseline 뒤에 연결된다.

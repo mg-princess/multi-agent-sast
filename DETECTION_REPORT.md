@@ -85,4 +85,4 @@ Security Model IR v2 재생에서는 프로젝트 wrapper·source·propagator �
 
 기존 세 배치의 report 3건은 유지되며, 증강 분석이 추가한 Validation 통과 취약점은 0건이다. 두 결과는 범위가 달라 후보 수를 합치지 않는다. Ground truth 비교가 없으므로 false negative·false positive 또는 precision·recall 개선으로 해석하지 않는다.
 
-상세 근거는 [증강 결과 요약](experiments/userland/results/enhanced-static-replay-v1/summary.md)과 [후보별 Validation receipt](experiments/userland/results/enhanced-static-replay-v1/validation-results.json)에 있다. 저장 모델 재생의 신규 AI token은 0이지만, live IR v2 prompt 비용은 별도로 측정하지 않았다.
+상세 근거는 [증강 결과 요약](experiments/userland/results/enhanced-static-replay-v1/summary.json)과 [후보별 Validation receipt](experiments/userland/results/enhanced-static-replay-v1/validation-results.json)에 있다. 저장 모델 재생의 신규 AI token은 0이지만, live IR v2 prompt 비용은 별도로 측정하지 않았다.
