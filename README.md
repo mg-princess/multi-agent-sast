@@ -29,7 +29,7 @@
 | AI가 임의의 finding을 직접 추가 | symbol·인자·전달 관계를 검증한 모델만 규칙으로 컴파일 |
 | 모든 정적 후보에 AI 비용 사용 | baseline에 없던 증강 후보만 후속 검증하도록 설계 |
 
-최종 목표와 정리 기준은 [최종 구조](docs/architecture.md)와 [정리 기준](docs/cleanup-plan.md)에 고정했다.
+최종 목표와 구성요소별 책임은 [최종 구조](docs/architecture.md)에 정리했다.
 
 ## 동작 구조
 
@@ -120,7 +120,7 @@ null-dereference 배치에서 fresh cache를 각각 사용해 site 단위 기준
 
 개선한 AI 후보 발굴은 `unbounded-copy` 배치에서 별도의 1-call cold canary로 확인했다. Specification 1회에 exact session token 20,038을 사용했지만 신규 finding ID는 0건이었다. 동일 sink 반복 검색은 비용 대비 가치가 낮다는 근거가 됐다.
 
-다른 `shell-command-injection` 배치에서는 18,727 token으로 `run_cmd → system` wrapper call site 후보 3건을 추가했지만 검증된 취약점은 아니었다. 이 한계를 근거로 AI의 직접 후보 삽입 대신 보안 모델을 규칙으로 컴파일해 정적 엔진을 재실행하는 방향으로 구조를 정리했다. 상세 canary 자료는 [archive](docs/archive/legacy/)에 있다.
+다른 `shell-command-injection` 배치에서는 18,727 token으로 `run_cmd → system` wrapper call site 후보 3건을 추가했지만 검증된 취약점은 아니었다. 이 한계를 근거로 AI의 직접 후보 삽입 대신 보안 모델을 규칙으로 컴파일해 정적 엔진을 재실행하는 방향으로 구조를 정리했다.
 
 이 모델을 새 증강 파이프라인으로 재생하자 `run_cmd → system` wrapper, `argv` source와 `sprintf_dup` propagator가 검증됐고 call-shape·taint 규칙 두 개가 생성됐다. Property-specific shell sanitizer는 근거가 없어 0개로 유지했다. Call-shape 규칙은 기존 canary가 놓친 다중 행 호출 `dtoverlay_main.c:482`까지 찾아 후보 4건을 만들었지만 taint 규칙 match는 0건이었다.
 
@@ -135,19 +135,14 @@ null-dereference 배치에서 fresh cache를 각각 사용해 site 단위 기준
 | 토큰 절약 Skill | [`skills/token-efficient-sast/`](skills/token-efficient-sast/) |
 | 오케스트레이터와 역할 구현 | [`mvp/token_sast/`](mvp/token_sast/) |
 | 공통 finding 스키마 | [`mvp/schemas/finding.schema.json`](mvp/schemas/finding.schema.json) |
-| 배치 선정 결과 | [`experiments/userland/results/batch-selection.json`](experiments/userland/results/batch-selection.json) |
 | 세 배치 결과 요약 | [`experiments/userland/results/three-batch-summary.json`](experiments/userland/results/three-batch-summary.json) |
 | 후속 검증까지 합친 최종 finding | [`experiments/userland/results/final-findings.json`](experiments/userland/results/final-findings.json) |
-| 증강 정적 분석 재생 요약 | [`experiments/userland/results/enhanced-static-replay-v1/summary.md`](experiments/userland/results/enhanced-static-replay-v1/summary.md) |
 | 검증된 Security Model | [`experiments/userland/results/enhanced-static-replay-v1/validated-security-model.json`](experiments/userland/results/enhanced-static-replay-v1/validated-security-model.json) |
 | 생성된 Semgrep 규칙 | [`experiments/userland/results/enhanced-static-replay-v1/generated-rules.yml`](experiments/userland/results/enhanced-static-replay-v1/generated-rules.yml) |
-| 신규 후보 Validation 요약 | [`experiments/userland/results/enhanced-static-replay-v1/validation-summary.md`](experiments/userland/results/enhanced-static-replay-v1/validation-summary.md) |
 | 후보별 Validation receipt | [`experiments/userland/results/enhanced-static-replay-v1/validation-results.json`](experiments/userland/results/enhanced-static-replay-v1/validation-results.json) |
 | IR v2 Security Model prompt | [`mvp/token_sast/prompts/security_model_generation.md`](mvp/token_sast/prompts/security_model_generation.md) |
 | IR v2 출력 스키마 | [`mvp/token_sast/agent_schemas/security_model_generation.json`](mvp/token_sast/agent_schemas/security_model_generation.json) |
 | 최종 MVP 구조 | [`docs/architecture.md`](docs/architecture.md) |
-| 유지·통합·보관 분류 | [`docs/cleanup-plan.md`](docs/cleanup-plan.md) |
-| 과거 실험 원본 | [`experiments/archive/`](experiments/archive/) |
 | 실행 가이드 | [`docs/userland-sast-runbook.md`](docs/userland-sast-runbook.md) |
 
 ## 검증 범위

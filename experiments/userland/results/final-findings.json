@@ -124,20 +124,20 @@
       "batch_id": "batch-ddd3637cda8ec0c7",
       "changed_after_refinement": true,
       "final": {
-        "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+        "artifact": "experiments/userland/results/ast-caller-validation.json",
         "assumptions": [
           "Validation is limited to the supplied bounded path evidence."
         ],
         "checked_conditions": [
           {
             "condition": "the source exceeds the destination capacity",
-            "evidence": "Before strcpy, new_path_len is checked against sizeof(target_path), and the check includes the target path length plus the copied suffix length.",
+            "evidence": "Before strcpy, new_path_len is checked against sizeof(target_path), including the target path and copied suffix lengths.",
             "state": "unsatisfied"
           }
         ],
         "confidence": 0.9,
         "disposition": "drop",
-        "rationale": "The strcpy sink is reached, but on the reported path new_path_len is checked against the 256-byte target_path capacity before the copy. The supplied evidence therefore refutes the required overflow condition for this path. Source attacker control and caller bindings remain unresolved.",
+        "rationale": "The strcpy sink is reached, but on the reported path new_path_len is checked against the 256-byte target_path capacity before the copy. The supplied evidence therefore refutes the required overflow condition for this path.",
         "severity": "high",
         "stage": "ast-caller-deep-validation",
         "status": "rejected"
@@ -155,20 +155,20 @@
           "status": "needs-review"
         },
         {
-          "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+          "artifact": "experiments/userland/results/ast-caller-validation.json",
           "assumptions": [
             "Validation is limited to the supplied bounded path evidence."
           ],
           "checked_conditions": [
             {
               "condition": "the source exceeds the destination capacity",
-              "evidence": "Before strcpy, new_path_len is checked against sizeof(target_path), and the check includes the target path length plus the copied suffix length.",
+              "evidence": "Before strcpy, new_path_len is checked against sizeof(target_path), including the target path and copied suffix lengths.",
               "state": "unsatisfied"
             }
           ],
           "confidence": 0.9,
           "disposition": "drop",
-          "rationale": "The strcpy sink is reached, but on the reported path new_path_len is checked against the 256-byte target_path capacity before the copy. The supplied evidence therefore refutes the required overflow condition for this path. Source attacker control and caller bindings remain unresolved.",
+          "rationale": "The strcpy sink is reached, but on the reported path new_path_len is checked against the 256-byte target_path capacity before the copy. The supplied evidence therefore refutes the required overflow condition for this path.",
           "severity": "high",
           "stage": "ast-caller-deep-validation",
           "status": "rejected"
@@ -197,20 +197,20 @@
       "batch_id": "batch-ddd3637cda8ec0c7",
       "changed_after_refinement": true,
       "final": {
-        "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+        "artifact": "experiments/userland/results/ast-caller-validation.json",
         "assumptions": [
           "Under normal NUL-terminated string semantics, strlen(name) and strcpy(name) refer to the same string length."
         ],
         "checked_conditions": [
           {
             "condition": "the source exceeds the destination capacity",
-            "evidence": "The allocation is sized as sizeof(*new_str) + strlen(name), which accommodates strlen(name) + 1 copied bytes under normal NUL-terminated semantics; whether fdt_getprop_by_offset guarantees those semantics is unresolved.",
+            "evidence": "The allocation accommodates strlen(name) plus the terminating NUL under normal string semantics; the upstream termination contract remains unresolved.",
             "state": "unknown"
           }
         ],
         "confidence": 0.97,
         "disposition": "drop",
-        "rationale": "The strcpy sink is reached, but the destination allocation includes strlen(name) extra bytes beyond the struct's embedded char[1], matching the copied string including its terminating NUL under normal semantics. However, the supplied evidence does not establish the property length or NUL-termination guarantees of fdt_getprop_by_offset, so the overflow condition cannot be conclusively refuted.",
+        "rationale": "The destination allocation matches the copied string under normal NUL-terminated semantics. The supplied evidence does not establish the upstream length and termination contract, so the overflow condition cannot be conclusively refuted.",
         "severity": "high",
         "stage": "ast-caller-deep-validation",
         "status": "needs-review"
@@ -228,20 +228,20 @@
           "status": "needs-review"
         },
         {
-          "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+          "artifact": "experiments/userland/results/ast-caller-validation.json",
           "assumptions": [
             "Under normal NUL-terminated string semantics, strlen(name) and strcpy(name) refer to the same string length."
           ],
           "checked_conditions": [
             {
               "condition": "the source exceeds the destination capacity",
-              "evidence": "The allocation is sized as sizeof(*new_str) + strlen(name), which accommodates strlen(name) + 1 copied bytes under normal NUL-terminated semantics; whether fdt_getprop_by_offset guarantees those semantics is unresolved.",
+              "evidence": "The allocation accommodates strlen(name) plus the terminating NUL under normal string semantics; the upstream termination contract remains unresolved.",
               "state": "unknown"
             }
           ],
           "confidence": 0.97,
           "disposition": "drop",
-          "rationale": "The strcpy sink is reached, but the destination allocation includes strlen(name) extra bytes beyond the struct's embedded char[1], matching the copied string including its terminating NUL under normal semantics. However, the supplied evidence does not establish the property length or NUL-termination guarantees of fdt_getprop_by_offset, so the overflow condition cannot be conclusively refuted.",
+          "rationale": "The destination allocation matches the copied string under normal NUL-terminated semantics. The supplied evidence does not establish the upstream length and termination contract, so the overflow condition cannot be conclusively refuted.",
           "severity": "high",
           "stage": "ast-caller-deep-validation",
           "status": "needs-review"
@@ -270,7 +270,7 @@
       "batch_id": "batch-ddd3637cda8ec0c7",
       "changed_after_refinement": true,
       "final": {
-        "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+        "artifact": "experiments/userland/results/ast-caller-validation.json",
         "assumptions": [
           "Attacker control of the command-line argument is invocation-dependent and is not established by the supplied evidence.",
           "No implicit maximum length for argv-derived override_value is assumed."
@@ -302,7 +302,7 @@
           "status": "needs-review"
         },
         {
-          "artifact": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
+          "artifact": "experiments/userland/results/ast-caller-validation.json",
           "assumptions": [
             "Attacker control of the command-line argument is invocation-dependent and is not established by the supplied evidence.",
             "No implicit maximum length for argv-derived override_value is assumed."
@@ -358,8 +358,8 @@
     "refinements": [
       {
         "label": "ast-caller-deep-validation",
-        "path": "experiments/archive/userland/batch-ddd3637cda8ec0c7-ast-caller-v1/codex-targeted-ast-v2/cold.json",
-        "sha256": "ed38989bc3c33e88788f3a968dfa116b8ada2256579e5e92f3a4d52d8caa16da"
+        "path": "experiments/userland/results/ast-caller-validation.json",
+        "sha256": "5918ce2628eceab19d6a68407110fc48080b9fb42ecd60dac9cd2cf6c888ee49"
       }
     ]
   },
