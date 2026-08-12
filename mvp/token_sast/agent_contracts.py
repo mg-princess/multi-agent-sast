@@ -8,6 +8,7 @@ from typing import Any
 
 
 ROLES = (
+    "security_model_generation",
     "repository_specification",
     "candidate_explorer",
     "candidate_explorer_turn",

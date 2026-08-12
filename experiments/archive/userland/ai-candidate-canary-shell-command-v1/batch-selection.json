@@ -1,0 +1,222 @@
+{
+  "experiment_scope": {
+    "kind": "ranked-catalog-single-batch-canary",
+    "selection_rationale": "highest-ranked non-final shell-command-injection batch with a project-specific run_cmd wrapper around system",
+    "source_selection": "experiments/userland/results/batch-selection.json"
+  },
+  "limitations": [
+    "Regex call mapping is a possible-call approximation, not complete C/C++ dataflow proof.",
+    "Callback registration and externally visible entry points include heuristic candidates.",
+    "Static tool matches are independent candidate evidence, not vulnerability verdicts."
+  ],
+  "repository": {
+    "directory": "userland-master",
+    "file_count": 654,
+    "function_count": 4403,
+    "repository_id": "e28b74bda4a6531f",
+    "zip": {
+      "embedded_commit": "a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976",
+      "path": "userland-master.zip",
+      "sha256": "bfaa6ce43bf443219fae10046f3db501919e323f97ba364014e9216d4aa3da5c"
+    }
+  },
+  "schema_version": "1.0.0",
+  "selected_batch_ids": [
+    "batch-00c5f31c6852b519"
+  ],
+  "selected_batches": [
+    {
+      "base_score": 53.5789,
+      "batch_id": "batch-00c5f31c6852b519",
+      "critical_operation_count": 1,
+      "critical_operations": [
+        {
+          "confidence": 0.8,
+          "edge_id": null,
+          "function_id": "fn-d3f7270a054fb5a4",
+          "id": "co-186636237d586dd6",
+          "property": "shell-command-injection",
+          "provenance": "deterministic-call-match",
+          "symbol": "system"
+        }
+      ],
+      "entry_point": {
+        "confidence": 1.0,
+        "evidence": "language entry point",
+        "function_id": "fn-97df43b5dc6c8e63",
+        "id": "ep-64dd46d22b0d595a",
+        "kind": "main",
+        "line": 110,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+        "symbol": "main"
+      },
+      "estimated_tokens": 4299,
+      "function_count": 4,
+      "function_ids": [
+        "fn-97df43b5dc6c8e63",
+        "fn-d3f7270a054fb5a4",
+        "fn-b1e213b5ef0f31c9",
+        "fn-41896b1a5053f023"
+      ],
+      "functions": [
+        {
+          "body_hash": "d4af1b8faddeffd73220ff7dfc7cbb598f2620467bb55533e452f2035e32d721",
+          "end_line": 353,
+          "estimated_tokens": 1583,
+          "id": "fn-97df43b5dc6c8e63",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "argc",
+              "provenance": "source-signature",
+              "type": "int argc"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "argv",
+              "provenance": "source-signature",
+              "type": "const char **argv"
+            }
+          ],
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "int main(int argc, const char **argv)",
+          "start_line": 110,
+          "symbol": "main"
+        },
+        {
+          "body_hash": "86c92617489c722dd6ace345f5bf02fa4ad5a2fa3502f1ad90a3b876e705d847",
+          "end_line": 273,
+          "estimated_tokens": 78,
+          "id": "fn-d3f7270a054fb5a4",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "fmt",
+              "provenance": "source-signature",
+              "type": "const char *fmt"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "arg1",
+              "provenance": "source-signature",
+              "type": "..."
+            }
+          ],
+          "path": "host_applications/linux/apps/dtoverlay/utils.c",
+          "signature": "int run_cmd(const char *fmt, ...)",
+          "start_line": 256,
+          "symbol": "run_cmd"
+        },
+        {
+          "body_hash": "570d842a5f67850209eb28b2918b6daecb2948464e20cedad17d5da3b526935c",
+          "end_line": 788,
+          "estimated_tokens": 1466,
+          "id": "fn-b1e213b5ef0f31c9",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "state",
+              "provenance": "source-signature",
+              "type": "STATE_T *state"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "overlay",
+              "provenance": "source-signature",
+              "type": "const char *overlay"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "and_later",
+              "provenance": "source-signature",
+              "type": "int and_later"
+            }
+          ],
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "static int dtoverlay_remove(STATE_T *state, const char *overlay, int and_later)",
+          "start_line": 609,
+          "symbol": "dtoverlay_remove"
+        },
+        {
+          "body_hash": "f865ca354d9ccf50d98af474d689dd7d150beb0bdf690f14e32d29a0834526ec",
+          "end_line": 607,
+          "estimated_tokens": 1172,
+          "id": "fn-41896b1a5053f023",
+          "parameters": [
+            {
+              "capacity_elements": null,
+              "index": 0,
+              "name": "state",
+              "provenance": "source-signature",
+              "type": "STATE_T *state"
+            },
+            {
+              "capacity_elements": null,
+              "index": 1,
+              "name": "overlay",
+              "provenance": "source-signature",
+              "type": "const char *overlay"
+            },
+            {
+              "capacity_elements": null,
+              "index": 2,
+              "name": "argc",
+              "provenance": "source-signature",
+              "type": "int argc"
+            },
+            {
+              "capacity_elements": null,
+              "index": 3,
+              "name": "argv",
+              "provenance": "source-signature",
+              "type": "const char **argv"
+            }
+          ],
+          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "signature": "static int dtoverlay_add(STATE_T *state, const char *overlay, int argc, const char **argv)",
+          "start_line": 461,
+          "symbol": "dtoverlay_add"
+        }
+      ],
+      "line_count": 589,
+      "policy_version": "ep-co-tool-evidence-v2",
+      "property": "shell-command-injection",
+      "resolved_edge_count": 5,
+      "score_components": {
+        "critical_operations": 4.0,
+        "entry_confidence": 6.0,
+        "entry_point": 18.0,
+        "independent_tool_bonus": 0.0,
+        "property_impact": 20.0,
+        "size_fit": 8.0,
+        "tool_candidate_evidence": 6.0,
+        "trace_resolution": 1.5789,
+        "unresolved_penalty": -10.0
+      },
+      "selection_components": {
+        "catalog_replay": 0.0
+      },
+      "selection_rank": 1,
+      "selection_score": 53.5789,
+      "tool_candidate_count": 1,
+      "tool_finding_ids": [
+        "SAST-6C2CEF470060"
+      ],
+      "tool_origins": [
+        "semgrep-ce"
+      ],
+      "trace_resolution_ratio": 0.1316,
+      "unresolved_edge_count": 33
+    }
+  ],
+  "selection_count": 1,
+  "selection_deferred": false,
+  "selection_policy_version": "ep-co-tool-evidence-v2"
+}

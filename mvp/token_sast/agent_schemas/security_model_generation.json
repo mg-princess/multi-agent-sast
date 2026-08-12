@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "model_version": {"type": "string"},
+    "wrappers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "wrapper_symbol": {"type": "string"},
+          "wrapped_sink_symbol": {"type": "string"},
+          "property": {"type": "string"},
+          "tracked_argument_indices": {
+            "type": "array",
+            "items": {"type": "integer", "minimum": 0, "maximum": 15}
+          },
+          "variadic_start_index": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "maximum": 15
+          },
+          "rationale": {"type": "string"}
+        },
+        "required": [
+          "wrapper_symbol",
+          "wrapped_sink_symbol",
+          "property",
+          "tracked_argument_indices",
+          "variadic_start_index",
+          "rationale"
+        ]
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "properties": {
+          "kind": {"type": "string", "enum": ["entrypoint-parameter"]},
+          "function_symbol": {"type": "string"}, "path": {"type": "string"},
+          "line": {"type": "integer", "minimum": 1},
+          "parameter_index": {"type": "integer", "minimum": 0, "maximum": 15},
+          "parameter_name": {"type": "string"}, "property": {"type": "string"},
+          "rationale": {"type": "string"}
+        },
+        "required": ["kind", "function_symbol", "path", "line", "parameter_index", "parameter_name", "property", "rationale"]
+      }
+    },
+    "propagators": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "properties": {
+          "function_symbol": {"type": "string"}, "path": {"type": "string"},
+          "line": {"type": "integer", "minimum": 1}, "property": {"type": "string"},
+          "from_argument_indices": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 15}},
+          "variadic_start_index": {"type": ["integer", "null"], "minimum": 0, "maximum": 15},
+          "to_return": {"type": "boolean"}, "rationale": {"type": "string"}
+        },
+        "required": ["function_symbol", "path", "line", "property", "from_argument_indices", "variadic_start_index", "to_return", "rationale"]
+      }
+    },
+    "sanitizers": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "properties": {
+          "function_symbol": {"type": "string"}, "path": {"type": "string"},
+          "line": {"type": "integer", "minimum": 1}, "property": {"type": "string"},
+          "argument_indices": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 15}},
+          "rationale": {"type": "string"}
+        },
+        "required": ["function_symbol", "path", "line", "property", "argument_indices", "rationale"]
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["model_version", "wrappers", "sources", "propagators", "sanitizers", "notes"]
+}

@@ -8,6 +8,7 @@ from typing import Any
 from .agent_cache import CachedAgentRuntime
 from .graph import GraphQueryBudgetExceeded, GraphQuerySession
 from .schema import validate_finding
+from .sink_models import scoped_static_sink_coverage, standard_sink_contracts
 from .statistics import RunStatistics
 
 
@@ -23,7 +24,14 @@ class MultiAgentCoordinator:
         self.runtime = runtime
         self.statistics = statistics
 
-    def create_specification(self, repository_map: dict[str, Any]) -> dict[str, Any]:
+    def create_specification(
+        self,
+        repository_map: dict[str, Any],
+        candidate_seeds: list[dict[str, Any]] | None = None,
+        *,
+        static_tool_covered_paths: dict[str, set[str] | frozenset[str]] | None = None,
+        allowed_paths: set[str] | frozenset[str] | None = None,
+    ) -> dict[str, Any]:
         payload = {
             "repository": {
                 "repository_id": repository_map["repository_id"],
@@ -33,6 +41,20 @@ class MultiAgentCoordinator:
             },
             "security_model": "source -> propagation -> barrier -> sink -> required condition",
             "limits": {"max_patterns_per_category": 12},
+            "known_standard_sink_contracts": standard_sink_contracts(),
+            "known_static_sink_coverage": scoped_static_sink_coverage(
+                candidate_seeds or [], static_tool_covered_paths, allowed_paths
+            ),
+            "candidate_seeds": [
+                {
+                    "finding_id": finding.get("id"),
+                    "kind": finding.get("kind"),
+                    "location": finding.get("location"),
+                    "sink": finding.get("sink"),
+                    "origins": finding.get("origins", []),
+                }
+                for finding in (candidate_seeds or [])[:24]
+            ],
         }
         if repository_map.get("selected_batch_scope") is not None:
             payload["selected_batch_scope"] = repository_map["selected_batch_scope"]

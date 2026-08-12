@@ -1,1178 +1,25 @@
 {
   "batch_scope": {
-    "allowed_function_count": 5,
+    "allowed_function_count": 4,
     "allowed_paths": [
-      "interface/vchiq_arm/vchiq_test.c"
+      "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft.c",
+      "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft_base.c",
+      "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
+      "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c"
     ],
-    "candidates_after_family_coalescing": 2,
-    "candidates_after_scope": 9,
+    "candidates_after_family_coalescing": 1,
+    "candidates_after_scope": 1,
     "candidates_before_scope": 70,
-    "candidates_coalesced": 7,
-    "candidates_excluded": 61,
+    "candidates_coalesced": 0,
+    "candidates_excluded": 69,
     "enabled": true,
     "selected_batch_ids": [
-      "batch-820562ea1ac71695"
+      "batch-27ab9421ac1029c8"
     ],
-    "selection_path": "/Users/mgprincess/Documents/SAST agent/experiments/userland/results/batch-selection.json",
+    "selection_path": "experiments/userland/results/batch-selection.json",
     "selection_policy_version": "ep-co-tool-evidence-v2"
   },
-  "coalesced_candidates": [
-    {
-      "barriers": [],
-      "confidence": 0.72,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 4,
-              "function": "do_ping_test",
-              "line": 954,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 31,
-              "line": 946,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            }
-          ],
-          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
-          "producer": "cppcheck",
-          "rule_id": "nullPointerOutOfMemory",
-          "trace": [
-            {
-              "location": {
-                "column": 4,
-                "line": 954,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Null pointer dereference"
-            },
-            {
-              "location": {
-                "column": 31,
-                "line": 946,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "params is assigned '(struct test_params*)ping_buf' here."
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assuming allocation function fails"
-            }
-          ]
-        }
-      ],
-      "fingerprint": "af34588bca42aff987402686142b69cd93796b2a9a1d1a1f8b185025c257a7f6",
-      "id": "SAST-AF34588BCA42",
-      "kind": "null-dereference",
-      "location": {
-        "column": 4,
-        "function": "do_ping_test",
-        "line": 954,
-        "path": "interface/vchiq_arm/vchiq_test.c"
-      },
-      "metadata": {
-        "coalesced_into": {
-          "family_id": "family-51f81a101d5dab5d",
-          "policy": "cppcheck-null-root-cause-v1",
-          "representative_id": "SAST-90C3BE5C4A36"
-        },
-        "independent_origin_count": 1,
-        "producer_severity": "warning",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": false
-        },
-        "selected_batch_refs": [
-          "batch-820562ea1ac71695"
-        ]
-      },
-      "origins": [
-        "cppcheck"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 2
-        },
-        {
-          "location": {
-            "column": 31,
-            "line": 946,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 3
-        },
-        {
-          "location": {
-            "column": 4,
-            "function": "do_ping_test",
-            "line": 954,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 4
-        }
-      ],
-      "required_conditions": [
-        "the pointer remains null on the dereference path"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "medium",
-      "sink": {
-        "location": {
-          "column": 4,
-          "function": "do_ping_test",
-          "line": 954,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "reached": true,
-        "symbol": "pointer-dereference"
-      },
-      "source": {
-        "external": false,
-        "kind": "null-state",
-        "location": {
-          "column": 27,
-          "line": 945,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "symbol": "params"
-      },
-      "status": "candidate",
-      "title": "Possible null dereference",
-      "uncertainty": 0.28,
-      "validation": {
-        "backend": null,
-        "reasons": [],
-        "route": false
-      }
-    },
-    {
-      "barriers": [],
-      "confidence": 0.72,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 4,
-              "function": "do_ping_test",
-              "line": 955,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 31,
-              "line": 946,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            }
-          ],
-          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
-          "producer": "cppcheck",
-          "rule_id": "nullPointerOutOfMemory",
-          "trace": [
-            {
-              "location": {
-                "column": 4,
-                "line": 955,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Null pointer dereference"
-            },
-            {
-              "location": {
-                "column": 31,
-                "line": 946,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "params is assigned '(struct test_params*)ping_buf' here."
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assuming allocation function fails"
-            }
-          ]
-        }
-      ],
-      "fingerprint": "2571ac645029006cf31fae0db03ea03fbab26a484ebb07d8e42c8371f2adda27",
-      "id": "SAST-2571AC645029",
-      "kind": "null-dereference",
-      "location": {
-        "column": 4,
-        "function": "do_ping_test",
-        "line": 955,
-        "path": "interface/vchiq_arm/vchiq_test.c"
-      },
-      "metadata": {
-        "coalesced_into": {
-          "family_id": "family-51f81a101d5dab5d",
-          "policy": "cppcheck-null-root-cause-v1",
-          "representative_id": "SAST-90C3BE5C4A36"
-        },
-        "independent_origin_count": 1,
-        "producer_severity": "warning",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": false
-        },
-        "selected_batch_refs": [
-          "batch-820562ea1ac71695"
-        ]
-      },
-      "origins": [
-        "cppcheck"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 2
-        },
-        {
-          "location": {
-            "column": 31,
-            "line": 946,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 3
-        },
-        {
-          "location": {
-            "column": 4,
-            "function": "do_ping_test",
-            "line": 955,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 4
-        }
-      ],
-      "required_conditions": [
-        "the pointer remains null on the dereference path"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "medium",
-      "sink": {
-        "location": {
-          "column": 4,
-          "function": "do_ping_test",
-          "line": 955,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "reached": true,
-        "symbol": "pointer-dereference"
-      },
-      "source": {
-        "external": false,
-        "kind": "null-state",
-        "location": {
-          "column": 27,
-          "line": 945,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "symbol": "params"
-      },
-      "status": "candidate",
-      "title": "Possible null dereference",
-      "uncertainty": 0.28,
-      "validation": {
-        "backend": null,
-        "reasons": [],
-        "route": false
-      }
-    },
-    {
-      "barriers": [],
-      "confidence": 0.72,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 74,
-              "function": "do_ping_test",
-              "line": 959,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 31,
-              "line": 946,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            }
-          ],
-          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
-          "producer": "cppcheck",
-          "rule_id": "nullPointerOutOfMemory",
-          "trace": [
-            {
-              "location": {
-                "column": 74,
-                "line": 959,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Null pointer dereference"
-            },
-            {
-              "location": {
-                "column": 31,
-                "line": 946,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "params is assigned '(struct test_params*)ping_buf' here."
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assuming allocation function fails"
-            }
-          ]
-        }
-      ],
-      "fingerprint": "17bf19e31f1fc7bb72800b11672c50cde465d1b45a40a9c962e7dd426569a685",
-      "id": "SAST-17BF19E31F1F",
-      "kind": "null-dereference",
-      "location": {
-        "column": 74,
-        "function": "do_ping_test",
-        "line": 959,
-        "path": "interface/vchiq_arm/vchiq_test.c"
-      },
-      "metadata": {
-        "coalesced_into": {
-          "family_id": "family-51f81a101d5dab5d",
-          "policy": "cppcheck-null-root-cause-v1",
-          "representative_id": "SAST-90C3BE5C4A36"
-        },
-        "independent_origin_count": 1,
-        "producer_severity": "warning",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": false
-        },
-        "selected_batch_refs": [
-          "batch-820562ea1ac71695"
-        ]
-      },
-      "origins": [
-        "cppcheck"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 2
-        },
-        {
-          "location": {
-            "column": 31,
-            "line": 946,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 3
-        },
-        {
-          "location": {
-            "column": 74,
-            "function": "do_ping_test",
-            "line": 959,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 4
-        }
-      ],
-      "required_conditions": [
-        "the pointer remains null on the dereference path"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "medium",
-      "sink": {
-        "location": {
-          "column": 74,
-          "function": "do_ping_test",
-          "line": 959,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "reached": true,
-        "symbol": "pointer-dereference"
-      },
-      "source": {
-        "external": false,
-        "kind": "null-state",
-        "location": {
-          "column": 27,
-          "line": 945,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "symbol": "params"
-      },
-      "status": "candidate",
-      "title": "Possible null dereference",
-      "uncertainty": 0.28,
-      "validation": {
-        "backend": null,
-        "reasons": [],
-        "route": false
-      }
-    },
-    {
-      "barriers": [],
-      "confidence": 0.72,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 7,
-              "function": "do_ping_test",
-              "line": 983,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 31,
-              "line": 946,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            }
-          ],
-          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
-          "producer": "cppcheck",
-          "rule_id": "nullPointerOutOfMemory",
-          "trace": [
-            {
-              "location": {
-                "column": 7,
-                "line": 983,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Null pointer dereference"
-            },
-            {
-              "location": {
-                "column": 31,
-                "line": 946,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "params is assigned '(struct test_params*)ping_buf' here."
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assuming allocation function fails"
-            }
-          ]
-        }
-      ],
-      "fingerprint": "73ea5c6011e0d5400a8d9b384861765deae592d994a5aeccdf495e00047b0da7",
-      "id": "SAST-73EA5C6011E0",
-      "kind": "null-dereference",
-      "location": {
-        "column": 7,
-        "function": "do_ping_test",
-        "line": 983,
-        "path": "interface/vchiq_arm/vchiq_test.c"
-      },
-      "metadata": {
-        "coalesced_into": {
-          "family_id": "family-51f81a101d5dab5d",
-          "policy": "cppcheck-null-root-cause-v1",
-          "representative_id": "SAST-90C3BE5C4A36"
-        },
-        "independent_origin_count": 1,
-        "producer_severity": "warning",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": false
-        },
-        "selected_batch_refs": [
-          "batch-820562ea1ac71695"
-        ]
-      },
-      "origins": [
-        "cppcheck"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 2
-        },
-        {
-          "location": {
-            "column": 31,
-            "line": 946,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 3
-        },
-        {
-          "location": {
-            "column": 7,
-            "function": "do_ping_test",
-            "line": 983,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 4
-        }
-      ],
-      "required_conditions": [
-        "the pointer remains null on the dereference path"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "medium",
-      "sink": {
-        "location": {
-          "column": 7,
-          "function": "do_ping_test",
-          "line": 983,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "reached": true,
-        "symbol": "pointer-dereference"
-      },
-      "source": {
-        "external": false,
-        "kind": "null-state",
-        "location": {
-          "column": 27,
-          "line": 945,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "symbol": "params"
-      },
-      "status": "candidate",
-      "title": "Possible null dereference",
-      "uncertainty": 0.28,
-      "validation": {
-        "backend": null,
-        "reasons": [],
-        "route": false
-      }
-    },
-    {
-      "barriers": [],
-      "confidence": 0.72,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 4,
-              "function": "do_vchi_ping_test",
-              "line": 1069,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 31,
-              "line": 1063,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 1061,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 1061,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            }
-          ],
-          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
-          "producer": "cppcheck",
-          "rule_id": "nullPointerOutOfMemory",
-          "trace": [
-            {
-              "location": {
-                "column": 4,
-                "line": 1069,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Null pointer dereference"
-            },
-            {
-              "location": {
-                "column": 31,
-                "line": 1063,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "params is assigned '(struct test_params*)ping_buf' here."
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 1061,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 1061,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assuming allocation function fails"
-            }
-          ]
-        }
-      ],
-      "fingerprint": "c96b00ac92f358f6f1c57b538965063a7c7b6172206da542165bcc8ce28067de",
-      "id": "SAST-C96B00AC92F3",
-      "kind": "null-dereference",
-      "location": {
-        "column": 4,
-        "function": "do_vchi_ping_test",
-        "line": 1069,
-        "path": "interface/vchiq_arm/vchiq_test.c"
-      },
-      "metadata": {
-        "coalesced_into": {
-          "family_id": "family-b971257ffcea20a3",
-          "policy": "cppcheck-null-root-cause-v1",
-          "representative_id": "SAST-C34E48DF9CA6"
-        },
-        "independent_origin_count": 1,
-        "producer_severity": "warning",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": false
-        },
-        "selected_batch_refs": [
-          "batch-820562ea1ac71695"
-        ]
-      },
-      "origins": [
-        "cppcheck"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 27,
-            "line": 1061,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 27,
-            "line": 1061,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 2
-        },
-        {
-          "location": {
-            "column": 31,
-            "line": 1063,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 3
-        },
-        {
-          "location": {
-            "column": 4,
-            "function": "do_vchi_ping_test",
-            "line": 1069,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 4
-        }
-      ],
-      "required_conditions": [
-        "the pointer remains null on the dereference path"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "medium",
-      "sink": {
-        "location": {
-          "column": 4,
-          "function": "do_vchi_ping_test",
-          "line": 1069,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "reached": true,
-        "symbol": "pointer-dereference"
-      },
-      "source": {
-        "external": false,
-        "kind": "null-state",
-        "location": {
-          "column": 27,
-          "line": 1061,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "symbol": "params"
-      },
-      "status": "candidate",
-      "title": "Possible null dereference",
-      "uncertainty": 0.28,
-      "validation": {
-        "backend": null,
-        "reasons": [],
-        "route": false
-      }
-    },
-    {
-      "barriers": [],
-      "confidence": 0.72,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 4,
-              "function": "do_vchi_ping_test",
-              "line": 1070,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 31,
-              "line": 1063,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 1061,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 1061,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            }
-          ],
-          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
-          "producer": "cppcheck",
-          "rule_id": "nullPointerOutOfMemory",
-          "trace": [
-            {
-              "location": {
-                "column": 4,
-                "line": 1070,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Null pointer dereference"
-            },
-            {
-              "location": {
-                "column": 31,
-                "line": 1063,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "params is assigned '(struct test_params*)ping_buf' here."
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 1061,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 1061,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assuming allocation function fails"
-            }
-          ]
-        }
-      ],
-      "fingerprint": "f123a43619988c013d2cbbc97244b70ea0cece080372d4c4540bee519d5fb02b",
-      "id": "SAST-F123A4361998",
-      "kind": "null-dereference",
-      "location": {
-        "column": 4,
-        "function": "do_vchi_ping_test",
-        "line": 1070,
-        "path": "interface/vchiq_arm/vchiq_test.c"
-      },
-      "metadata": {
-        "coalesced_into": {
-          "family_id": "family-b971257ffcea20a3",
-          "policy": "cppcheck-null-root-cause-v1",
-          "representative_id": "SAST-C34E48DF9CA6"
-        },
-        "independent_origin_count": 1,
-        "producer_severity": "warning",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": false
-        },
-        "selected_batch_refs": [
-          "batch-820562ea1ac71695"
-        ]
-      },
-      "origins": [
-        "cppcheck"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 27,
-            "line": 1061,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 27,
-            "line": 1061,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 2
-        },
-        {
-          "location": {
-            "column": 31,
-            "line": 1063,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 3
-        },
-        {
-          "location": {
-            "column": 4,
-            "function": "do_vchi_ping_test",
-            "line": 1070,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 4
-        }
-      ],
-      "required_conditions": [
-        "the pointer remains null on the dereference path"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "medium",
-      "sink": {
-        "location": {
-          "column": 4,
-          "function": "do_vchi_ping_test",
-          "line": 1070,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "reached": true,
-        "symbol": "pointer-dereference"
-      },
-      "source": {
-        "external": false,
-        "kind": "null-state",
-        "location": {
-          "column": 27,
-          "line": 1061,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "symbol": "params"
-      },
-      "status": "candidate",
-      "title": "Possible null dereference",
-      "uncertainty": 0.28,
-      "validation": {
-        "backend": null,
-        "reasons": [],
-        "route": false
-      }
-    },
-    {
-      "barriers": [],
-      "confidence": 0.72,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 98,
-              "function": "do_vchi_ping_test",
-              "line": 1073,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 33,
-              "line": 1063,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 1061,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 1061,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            }
-          ],
-          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
-          "producer": "cppcheck",
-          "rule_id": "nullPointerOutOfMemory",
-          "trace": [
-            {
-              "location": {
-                "column": 98,
-                "line": 1073,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Null pointer dereference"
-            },
-            {
-              "location": {
-                "column": 33,
-                "line": 1063,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'params=(struct test_params*)ping_buf', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 1061,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 1061,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assuming allocation function fails"
-            }
-          ]
-        }
-      ],
-      "fingerprint": "504d83ec2783f7d4a0f6c552a1e4b254577ed990e63abbabc4e4a972adeab423",
-      "id": "SAST-504D83EC2783",
-      "kind": "null-dereference",
-      "location": {
-        "column": 98,
-        "function": "do_vchi_ping_test",
-        "line": 1073,
-        "path": "interface/vchiq_arm/vchiq_test.c"
-      },
-      "metadata": {
-        "coalesced_into": {
-          "family_id": "family-b971257ffcea20a3",
-          "policy": "cppcheck-null-root-cause-v1",
-          "representative_id": "SAST-C34E48DF9CA6"
-        },
-        "independent_origin_count": 1,
-        "producer_severity": "warning",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": false
-        },
-        "selected_batch_refs": [
-          "batch-820562ea1ac71695"
-        ]
-      },
-      "origins": [
-        "cppcheck"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 27,
-            "line": 1061,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 27,
-            "line": 1061,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 2
-        },
-        {
-          "location": {
-            "column": 33,
-            "line": 1063,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 3
-        },
-        {
-          "location": {
-            "column": 98,
-            "function": "do_vchi_ping_test",
-            "line": 1073,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 4
-        }
-      ],
-      "required_conditions": [
-        "the pointer remains null on the dereference path"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "medium",
-      "sink": {
-        "location": {
-          "column": 98,
-          "function": "do_vchi_ping_test",
-          "line": 1073,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "reached": true,
-        "symbol": "pointer-dereference"
-      },
-      "source": {
-        "external": false,
-        "kind": "null-state",
-        "location": {
-          "column": 27,
-          "line": 1061,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "symbol": "params"
-      },
-      "status": "candidate",
-      "title": "Possible null dereference",
-      "uncertainty": 0.28,
-      "validation": {
-        "backend": null,
-        "reasons": [],
-        "route": false
-      }
-    }
-  ],
+  "coalesced_candidates": [],
   "deep_validation": {
     "backend": "clang-static-analyzer",
     "enabled": false,
@@ -1180,182 +27,107 @@
     "routed_candidates": 0
   },
   "deferred_findings": [],
-  "dropped_findings": [],
-  "findings": [
+  "dropped_findings": [
     {
       "barriers": [],
-      "confidence": 0.98,
+      "confidence": 0.99,
       "evidence": [
         {
           "locations": [
             {
-              "column": 5,
-              "function": "do_ping_test",
-              "line": 953,
-              "path": "interface/vchiq_arm/vchiq_test.c"
+              "column": 9,
+              "function": "main",
+              "line": 63,
+              "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
             },
             {
-              "column": 31,
-              "line": 946,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 945,
-              "path": "interface/vchiq_arm/vchiq_test.c"
+              "column": 22,
+              "line": 63,
+              "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
             }
           ],
-          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
-          "producer": "cppcheck",
-          "rule_id": "nullPointerOutOfMemory",
-          "trace": [
+          "message": "A non-literal value is used as the printf format string.",
+          "producer": "semgrep-ce",
+          "rule_id": "PROJECT_ROOT.experiments.sast-tools.rules.sast-lab.uncontrolled-format-string"
+        },
+        {
+          "line": "printf(Usage);",
+          "locations": [
             {
-              "location": {
-                "column": 5,
-                "line": 953,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Null pointer dereference"
-            },
-            {
-              "location": {
-                "column": 31,
-                "line": 946,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "params is assigned '(struct test_params*)ping_buf' here."
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 945,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assuming allocation function fails"
+              "line": 63,
+              "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
             }
-          ]
+          ],
+          "message": "AI repository specification selected this sink; a deterministic property-specific collector matched it to an independent candidate.",
+          "producer": "rg-specification",
+          "rule_id": "spec-sink:printf"
+        },
+        {
+          "line": "printf(Usage);",
+          "locations": [
+            {
+              "line": 63,
+              "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
+            }
+          ],
+          "message": "AI repository specification selected this sink; a deterministic property-specific collector created a candidate.",
+          "producer": "rg-specification",
+          "rule_id": "spec-sink:printf"
         }
       ],
-      "fingerprint": "90c3be5c4a36aa047fadba32f53362ccbe5487da525efa341ffab5fc4b4949a5",
-      "id": "SAST-90C3BE5C4A36",
-      "kind": "null-dereference",
+      "fingerprint": "5979548bb63e7c278b60dda03991af2546718a642b9507e286556bbdc086dea3",
+      "id": "SAST-5979548BB63E",
+      "kind": "uncontrolled-format-string",
       "location": {
-        "column": 5,
-        "function": "do_ping_test",
-        "line": 953,
-        "path": "interface/vchiq_arm/vchiq_test.c"
+        "column": 9,
+        "function": "main",
+        "line": 63,
+        "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
       },
       "metadata": {
+        "call_arguments": {
+          "first": "Usage",
+          "second": null
+        },
         "candidate_explorer": {
           "analysis": {
             "barrier_effective": false,
             "confidence": 0.98,
             "evidence": [
-              "malloc(size + sizeof(struct test_params)) is assumed to fail, producing a null ping_buf.",
-              "params is assigned directly from ping_buf without a null check.",
-              "*params = g_params and subsequent params field accesses dereference params at lines 953-955.",
-              "The summarized path reaches the pointer-dereference sink."
+              "At line 38, Usage is defined as a local char array initialized solely from string literals.",
+              "The tracked value Usage reaches printf directly at line 63 as its format argument.",
+              "No argv-derived or other external data flow into Usage is shown.",
+              "The argc condition at line 62 controls whether printf executes but does not sanitize or alter the format value."
             ],
-            "hypothesis": "If malloc returns NULL, params remains NULL and is dereferenced at line 953, causing a null-pointer dereference.",
+            "hypothesis": "This is a non-external literal format string, so the uncontrolled-format-string finding is not security-relevant based on the supplied evidence.",
             "path_complete": true,
             "security_facts": [
-              "The source is an allocation-failure null state, not attacker-controlled input.",
-              "No null-check, assertion, or termination barrier is shown before the dereference.",
-              "The function summary identifies no unresolved edges for this tracked flow."
+              "printf is reached with Usage as the format argument.",
+              "Usage is locally initialized from fixed string literals.",
+              "External input is exposed through argc/argv, but no flow from argv to Usage is established."
             ],
             "sink_reached": true,
             "source_control": "not-external",
-            "tracked_value": "params",
+            "tracked_value": "Usage",
             "unresolved_edges": []
           },
           "backend": "codex-cli",
           "cached": true,
           "mocked": false,
           "model": "gpt-5.6-luna",
-          "response_id": "019feb79-9d66-7dd3-91fd-6df6c606e907"
+          "response_id": "019feb73-fa41-7da3-bcbb-666c83af0a67"
         },
-        "candidate_family": {
-          "family_id": "family-51f81a101d5dab5d",
-          "member_count": 5,
-          "members": [
-            {
-              "confidence": 0.72,
-              "finding_id": "SAST-90C3BE5C4A36",
-              "location": {
-                "column": 5,
-                "function": "do_ping_test",
-                "line": 953,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              }
-            },
-            {
-              "confidence": 0.72,
-              "finding_id": "SAST-AF34588BCA42",
-              "location": {
-                "column": 4,
-                "function": "do_ping_test",
-                "line": 954,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              }
-            },
-            {
-              "confidence": 0.72,
-              "finding_id": "SAST-2571AC645029",
-              "location": {
-                "column": 4,
-                "function": "do_ping_test",
-                "line": 955,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              }
-            },
-            {
-              "confidence": 0.72,
-              "finding_id": "SAST-17BF19E31F1F",
-              "location": {
-                "column": 74,
-                "function": "do_ping_test",
-                "line": 959,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              }
-            },
-            {
-              "confidence": 0.72,
-              "finding_id": "SAST-73EA5C6011E0",
-              "location": {
-                "column": 7,
-                "function": "do_ping_test",
-                "line": 983,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              }
-            }
-          ],
-          "policy": "cppcheck-null-root-cause-v1",
-          "representative_id": "SAST-90C3BE5C4A36"
-        },
-        "independent_origin_count": 1,
+        "independent_origin_count": 2,
         "judge_reporter": {
           "backend": "deterministic-conditional-reporter",
           "cached": false,
           "decision": {
-            "confidence": 0.98,
-            "disposition": "report",
-            "finding_id": "SAST-90C3BE5C4A36",
+            "confidence": 0.99,
+            "disposition": "drop",
+            "finding_id": "SAST-5979548BB63E",
             "rationale": "The deterministic Judge routing policy preserved the Path Validator result; validator_result_sufficient.",
-            "severity": "medium",
-            "summary": "Possible null dereference"
+            "severity": "high",
+            "summary": "Uncontrolled format string"
           },
           "mocked": false,
           "model": null,
@@ -1370,108 +142,84 @@
           ],
           "route": false
         },
-        "producer_severity": "warning",
+        "producer_severity": "ERROR",
         "repository_specification": {
           "candidate_generated": false,
           "focus_kind": true,
-          "matched_sink_evidence": false
+          "matched_sink_evidence": true
         },
         "selected_batch_refs": [
-          "batch-820562ea1ac71695"
-        ]
+          "batch-27ab9421ac1029c8"
+        ],
+        "tracked_value": "Usage"
       },
       "origins": [
-        "cppcheck"
+        "semgrep-ce",
+        "rg-specification"
       ],
       "path": [
         {
           "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
+            "column": 9,
+            "function": "main",
+            "line": 63,
+            "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
           },
           "step": 1
         },
         {
           "location": {
-            "column": 27,
-            "line": 945,
-            "path": "interface/vchiq_arm/vchiq_test.c"
+            "column": 22,
+            "line": 63,
+            "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
           },
           "step": 2
-        },
-        {
-          "location": {
-            "column": 31,
-            "line": 946,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 3
-        },
-        {
-          "location": {
-            "column": 5,
-            "function": "do_ping_test",
-            "line": 953,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 4
         }
       ],
       "required_conditions": [
-        "the pointer remains null on the dereference path"
+        "the format value is controlled by an external caller"
       ],
       "schema_version": "1.0.0",
-      "severity": "medium",
+      "severity": "high",
       "sink": {
         "location": {
-          "column": 5,
-          "function": "do_ping_test",
-          "line": 953,
-          "path": "interface/vchiq_arm/vchiq_test.c"
+          "column": 9,
+          "function": "main",
+          "line": 63,
+          "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c"
         },
         "reached": true,
-        "symbol": "pointer-dereference"
+        "symbol": "printf"
       },
-      "source": {
-        "external": false,
-        "kind": "null-state",
-        "location": {
-          "column": 27,
-          "line": 945,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "symbol": "params"
-      },
-      "status": "confirmed",
-      "title": "Possible null dereference",
-      "uncertainty": 0.02,
+      "source": null,
+      "status": "rejected",
+      "title": "Uncontrolled format string",
+      "uncertainty": 0.01,
       "validation": {
         "agent_role": "path_validator",
         "assumptions": [
-          "The summarized allocation-failure path accurately reflects runtime control flow.",
-          "A failed malloc returns NULL and no unshown recovery occurs before line 953."
+          "The supplied Explorer output accurately reflects the bounded code and data flow."
         ],
         "backend": "codex-cli",
         "barrier_effective": false,
         "cached": false,
         "checked_conditions": [
           {
-            "condition": "the pointer remains null on the dereference path",
-            "evidence": "malloc failure produces NULL, params is assigned directly from ping_buf, and no intervening null check or termination barrier is shown before the line-953 dereference.",
-            "state": "satisfied"
+            "condition": "the format value is controlled by an external caller",
+            "evidence": "Usage is a local char array initialized solely from string literals; no argv or other external data flows into it.",
+            "state": "unsatisfied"
           }
         ],
         "high_uncertainty_threshold": 0.65,
         "mocked": false,
         "model": "gpt-5.6-luna",
-        "model_verdict": "confirmed",
+        "model_verdict": "rejected",
         "path_complete": true,
-        "rationale": "The allocation at line 945 may return NULL; params is assigned that value at line 946 and is dereferenced at line 953 via *params, with subsequent field dereferences also present. No null check, assertion, or termination barrier is shown. The source is an allocation-failure null state rather than attacker-controlled input, but the null-dereference path is reachable and complete.",
+        "rationale": "printf is reached with Usage, but Usage is initialized exclusively from fixed string literals. The supplied evidence does not establish attacker or external control of the format value, so the required security condition is unsatisfied.",
         "reasons": [
           "dangerous_sink_reached"
         ],
-        "response_id": "019feb7c-76cf-7ea2-9d5f-d27f113383c4",
+        "response_id": "019feb7e-7ea8-7e50-bf22-9eaae75729c0",
         "route": true,
         "semantic_gate": {
           "passed": true,
@@ -1480,330 +228,28 @@
         "sink_reachable": true,
         "source_control": "not-external",
         "usage": {
-          "cached_input_tokens": 0,
-          "input_tokens": 19608,
-          "output_tokens": 318,
-          "reasoning_output_tokens": 98,
-          "total_tokens": 19926
+          "cached_input_tokens": 14080,
+          "input_tokens": 19017,
+          "output_tokens": 246,
+          "reasoning_output_tokens": 88,
+          "total_tokens": 19263
         },
-        "verdict": "confirmed"
-      }
-    },
-    {
-      "barriers": [],
-      "confidence": 0.92,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 5,
-              "function": "do_vchi_ping_test",
-              "line": 1068,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 31,
-              "line": 1063,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 1061,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            },
-            {
-              "column": 27,
-              "line": 1061,
-              "path": "interface/vchiq_arm/vchiq_test.c"
-            }
-          ],
-          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
-          "producer": "cppcheck",
-          "rule_id": "nullPointerOutOfMemory",
-          "trace": [
-            {
-              "location": {
-                "column": 5,
-                "line": 1068,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Null pointer dereference"
-            },
-            {
-              "location": {
-                "column": 31,
-                "line": 1063,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "params is assigned '(struct test_params*)ping_buf' here."
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 1061,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
-            },
-            {
-              "location": {
-                "column": 27,
-                "line": 1061,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              },
-              "message": "Assuming allocation function fails"
-            }
-          ]
-        }
-      ],
-      "fingerprint": "c34e48df9ca6c226cf7ce29741aa5b37ad8bfec56130984449c18d111f300f3a",
-      "id": "SAST-C34E48DF9CA6",
-      "kind": "null-dereference",
-      "location": {
-        "column": 5,
-        "function": "do_vchi_ping_test",
-        "line": 1068,
-        "path": "interface/vchiq_arm/vchiq_test.c"
-      },
-      "metadata": {
-        "candidate_explorer": {
-          "analysis": {
-            "barrier_effective": false,
-            "confidence": 0.92,
-            "evidence": [
-              "cppcheck traces malloc failure at line 1061, assignment to params at line 1063, and dereference at line 1068.",
-              "The bounded summary shows subsequent dereferences of params at lines 1069, 1070, and 1073.",
-              "No null check, assertion, or terminating barrier is disclosed on the traced path."
-            ],
-            "hypothesis": "If malloc(size + sizeof(struct test_params)) returns null and params remains null, do_vchi_ping_test dereferences params at line 1068, causing a null-pointer dereference.",
-            "path_complete": true,
-            "security_facts": [
-              "The tracked value is params.",
-              "The source condition is allocation failure, not attacker-controlled input.",
-              "The dereference sink is reached conditionally under the reported null state.",
-              "No effective barrier is present in the supplied path."
-            ],
-            "sink_reached": true,
-            "source_control": "not-external",
-            "tracked_value": "params",
-            "unresolved_edges": []
-          },
-          "backend": "codex-cli",
-          "cached": true,
-          "mocked": false,
-          "model": "gpt-5.6-luna",
-          "response_id": "019feb79-f6c7-7852-8b17-47191683d2ee"
-        },
-        "candidate_family": {
-          "family_id": "family-b971257ffcea20a3",
-          "member_count": 4,
-          "members": [
-            {
-              "confidence": 0.72,
-              "finding_id": "SAST-C34E48DF9CA6",
-              "location": {
-                "column": 5,
-                "function": "do_vchi_ping_test",
-                "line": 1068,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              }
-            },
-            {
-              "confidence": 0.72,
-              "finding_id": "SAST-C96B00AC92F3",
-              "location": {
-                "column": 4,
-                "function": "do_vchi_ping_test",
-                "line": 1069,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              }
-            },
-            {
-              "confidence": 0.72,
-              "finding_id": "SAST-F123A4361998",
-              "location": {
-                "column": 4,
-                "function": "do_vchi_ping_test",
-                "line": 1070,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              }
-            },
-            {
-              "confidence": 0.72,
-              "finding_id": "SAST-504D83EC2783",
-              "location": {
-                "column": 98,
-                "function": "do_vchi_ping_test",
-                "line": 1073,
-                "path": "interface/vchiq_arm/vchiq_test.c"
-              }
-            }
-          ],
-          "policy": "cppcheck-null-root-cause-v1",
-          "representative_id": "SAST-C34E48DF9CA6"
-        },
-        "independent_origin_count": 1,
-        "judge_reporter": {
-          "backend": "deterministic-conditional-reporter",
-          "cached": false,
-          "decision": {
-            "confidence": 0.92,
-            "disposition": "report",
-            "finding_id": "SAST-C34E48DF9CA6",
-            "rationale": "The deterministic Judge routing policy preserved the Path Validator result; validator_result_sufficient.",
-            "severity": "medium",
-            "summary": "Possible null dereference"
-          },
-          "mocked": false,
-          "model": null,
-          "response_id": null
-        },
-        "judge_routing": {
-          "ai_available": true,
-          "high_uncertainty_threshold": 0.35,
-          "mode": "conditional",
-          "reasons": [
-            "validator_result_sufficient"
-          ],
-          "route": false
-        },
-        "producer_severity": "warning",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": false
-        },
-        "selected_batch_refs": [
-          "batch-820562ea1ac71695"
-        ]
-      },
-      "origins": [
-        "cppcheck"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 27,
-            "line": 1061,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 27,
-            "line": 1061,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 2
-        },
-        {
-          "location": {
-            "column": 31,
-            "line": 1063,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 3
-        },
-        {
-          "location": {
-            "column": 5,
-            "function": "do_vchi_ping_test",
-            "line": 1068,
-            "path": "interface/vchiq_arm/vchiq_test.c"
-          },
-          "step": 4
-        }
-      ],
-      "required_conditions": [
-        "the pointer remains null on the dereference path"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "medium",
-      "sink": {
-        "location": {
-          "column": 5,
-          "function": "do_vchi_ping_test",
-          "line": 1068,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "reached": true,
-        "symbol": "pointer-dereference"
-      },
-      "source": {
-        "external": false,
-        "kind": "null-state",
-        "location": {
-          "column": 27,
-          "line": 1061,
-          "path": "interface/vchiq_arm/vchiq_test.c"
-        },
-        "symbol": "params"
-      },
-      "status": "confirmed",
-      "title": "Possible null dereference",
-      "uncertainty": 0.08,
-      "validation": {
-        "agent_role": "path_validator",
-        "assumptions": [],
-        "backend": "codex-cli",
-        "barrier_effective": false,
-        "cached": false,
-        "checked_conditions": [
-          {
-            "condition": "the pointer remains null on the dereference path",
-            "evidence": "The explorer trace states that malloc returns null, params remains null, and the dereference at line 1068 is reached without a barrier.",
-            "state": "satisfied"
-          }
-        ],
-        "high_uncertainty_threshold": 0.65,
-        "mocked": false,
-        "model": "gpt-5.6-luna",
-        "model_verdict": "confirmed",
-        "path_complete": true,
-        "rationale": "The supplied trace shows malloc failure at line 1061, assignment of the null result to params at line 1063, and direct dereference at line 1068. No effective null check, assertion, or terminating barrier is disclosed. The source is allocation failure and is not attacker-controlled.",
-        "reasons": [
-          "dangerous_sink_reached"
-        ],
-        "response_id": "019feb7c-a4dc-74b3-87f3-d0e469dc9f32",
-        "route": true,
-        "semantic_gate": {
-          "passed": true,
-          "reasons": []
-        },
-        "sink_reachable": true,
-        "source_control": "not-external",
-        "usage": {
-          "cached_input_tokens": 9984,
-          "input_tokens": 19756,
-          "output_tokens": 301,
-          "reasoning_output_tokens": 132,
-          "total_tokens": 20057
-        },
-        "verdict": "confirmed"
+        "verdict": "rejected"
       }
     }
   ],
+  "findings": [],
   "multi_agent": {
     "backend": "codex-cli",
     "budget_error": null,
     "deterministic_collection": {
-      "attached_evidence": 0,
+      "attached_evidence": 2,
       "backend": "rg",
-      "barrier_matches": 11,
-      "barrier_patterns": [
-        {
-          "property": "guard-or-assertion",
-          "symbol": "vcos_demand"
-        },
-        {
-          "property": "termination",
-          "symbol": "exit"
-        }
-      ],
+      "barrier_matches": 0,
+      "barrier_patterns": [],
       "candidate_creation_policy": "property-specific-sink-shape-then-semantic-validation",
-      "generated_candidates": 0,
-      "patterns_run": 8,
+      "generated_candidates": 1,
+      "patterns_run": 2,
       "rejected_nonliteral_patterns": {
         "barriers": [],
         "sinks": [],
@@ -1812,40 +258,27 @@
       "search_scope": {
         "mode": "selected-paths",
         "paths": [
-          "interface/vchiq_arm/vchiq_test.c"
+          "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft.c",
+          "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft_base.c",
+          "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
+          "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c"
         ]
       },
-      "sink_matches": 85,
+      "sink_matches": 15,
       "sink_patterns": [
         {
-          "property": "null-dereference",
-          "symbol": "strcmp"
-        },
-        {
-          "property": "null-dereference",
-          "symbol": "strcasecmp"
-        },
-        {
-          "property": "null-dereference",
-          "symbol": "strlen"
-        },
-        {
-          "property": "null-dereference",
+          "property": "uncontrolled-format-string",
           "symbol": "printf"
         }
       ],
-      "source_matches": 21,
+      "source_matches": 1,
       "source_patterns": [
         {
-          "kind": "command-line-argument",
-          "symbol": "argv"
-        },
-        {
-          "kind": "command-line-argument",
-          "symbol": "arguments"
+          "kind": "argv",
+          "symbol": "main"
         }
       ],
-      "unmatched_sink_observations": 85
+      "unmatched_sink_observations": 14
     },
     "enabled": true,
     "judge_reporter": {
@@ -1860,58 +293,26 @@
     "mocked": false,
     "model": "gpt-5.6-luna",
     "repository_specification": {
-      "barriers": [
-        {
-          "property": "guard-or-assertion",
-          "rationale": "Explicit demand/assert-style checking may prevent execution when a required condition is not met.",
-          "symbol_pattern": "vcos_demand"
-        },
-        {
-          "property": "termination",
-          "rationale": "Program termination prevents subsequent dereference paths from executing.",
-          "symbol_pattern": "exit"
-        }
-      ],
+      "barriers": [],
       "focus_kinds": [
-        "null-dereference"
+        "uncontrolled-format-string"
       ],
       "model_version": "repository-specification-v1",
       "notes": [
-        "Repository metadata exposes command-line inputs through argc/argv, but does not establish attacker control or prove any dereference is reachable from them.",
-        "Sink selection is limited to pointer-consuming library calls visible in the summarized call graph."
+        "Repository metadata identifies main(int argc, char *argv[]) as the external-input entry point and shows printf as a reachable call, but does not establish whether user-controlled data reaches the format-string argument."
       ],
       "sinks": [
         {
-          "property": "null-dereference",
-          "rationale": "String comparison dereferences its pointer arguments and can serve as a null-dereference sink.",
-          "symbol_pattern": "strcmp"
-        },
-        {
-          "property": "null-dereference",
-          "rationale": "Case-insensitive string comparison dereferences its pointer arguments and can serve as a null-dereference sink.",
-          "symbol_pattern": "strcasecmp"
-        },
-        {
-          "property": "null-dereference",
-          "rationale": "String length calculation dereferences its input pointer.",
-          "symbol_pattern": "strlen"
-        },
-        {
-          "property": "null-dereference",
-          "rationale": "Formatted output may dereference pointer arguments according to the format string.",
+          "property": "uncontrolled-format-string",
+          "rationale": "printf is called in the selected execution scope and is a C variadic formatting sink.",
           "symbol_pattern": "printf"
         }
       ],
       "sources": [
         {
-          "kind": "command-line-argument",
-          "rationale": "The main test entry point receives process arguments through argc/argv.",
-          "symbol_pattern": "argv"
-        },
-        {
-          "kind": "command-line-argument",
-          "rationale": "The test function directly receives command-line arguments and may propagate them to callees.",
-          "symbol_pattern": "arguments"
+          "kind": "argv",
+          "rationale": "main exposes command-line arguments as external input.",
+          "symbol_pattern": "main"
         }
       ]
     },
@@ -3236,24 +1637,6 @@
         "property": "double-free",
         "provenance": "deterministic-call-match",
         "symbol": "free"
-      },
-      {
-        "confidence": 0.72,
-        "edge_id": null,
-        "function_id": "fn-086ccf1d6fcd28cc",
-        "id": "co-059ed69a2da4c6aa",
-        "property": "null-dereference",
-        "provenance": "normalized-candidate-evidence",
-        "symbol": "pointer-dereference"
-      },
-      {
-        "confidence": 0.72,
-        "edge_id": null,
-        "function_id": "fn-b03ec1e474ad70d3",
-        "id": "co-3f50b461f8107737",
-        "property": "null-dereference",
-        "provenance": "normalized-candidate-evidence",
-        "symbol": "pointer-dereference"
       },
       {
         "confidence": 0.8,
@@ -79262,145 +77645,126 @@
   "semantic_batch_plan": {
     "batches": [
       {
-        "base_score": 67.5,
-        "batch_id": "batch-820562ea1ac71695",
+        "base_score": 57.4,
+        "batch_id": "batch-27ab9421ac1029c8",
         "critical_operation_count": 2,
         "critical_operations": [
           {
-            "confidence": 0.72,
+            "confidence": 0.8,
             "edge_id": null,
-            "function_id": "fn-086ccf1d6fcd28cc",
-            "id": "co-059ed69a2da4c6aa",
-            "property": "null-dereference",
-            "provenance": "normalized-candidate-evidence",
-            "symbol": "pointer-dereference"
+            "function_id": "fn-0ff268210bd38556",
+            "id": "co-4a10a6492c4922cd",
+            "property": "uncontrolled-format-string",
+            "provenance": "deterministic-call-match",
+            "symbol": "printf"
           },
           {
-            "confidence": 0.72,
+            "confidence": 0.8,
             "edge_id": null,
-            "function_id": "fn-b03ec1e474ad70d3",
-            "id": "co-3f50b461f8107737",
-            "property": "null-dereference",
-            "provenance": "normalized-candidate-evidence",
-            "symbol": "pointer-dereference"
+            "function_id": "fn-6d254e182c980297",
+            "id": "co-c5160a757e06b901",
+            "property": "uncontrolled-format-string",
+            "provenance": "deterministic-call-match",
+            "symbol": "printf"
           }
         ],
         "entry_point": {
           "confidence": 1.0,
           "evidence": "language entry point",
-          "function_id": "fn-bb923f267a2dd111",
-          "id": "ep-fbef9f630ccbc2e3",
+          "function_id": "fn-0ff268210bd38556",
+          "id": "ep-88bfa9ec9840274e",
           "kind": "main",
-          "line": 1755,
-          "path": "interface/vchiq_arm/vchiq_test.c",
+          "line": 50,
+          "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
           "symbol": "main"
         },
-        "estimated_tokens": 4198,
-        "function_count": 5,
+        "estimated_tokens": 706,
+        "function_count": 4,
         "function_ids": [
-          "fn-bb923f267a2dd111",
-          "fn-0e1c40c7b65750c4",
-          "fn-7a1fb4654292f6bf",
-          "fn-b03ec1e474ad70d3",
-          "fn-086ccf1d6fcd28cc"
+          "fn-0ff268210bd38556",
+          "fn-5785962dd739a499",
+          "fn-e7c341a7d88c2775",
+          "fn-6d254e182c980297"
         ],
         "functions": [
           {
-            "body_hash": "871e228e4969944229449bcd7002642729f73798fadc5f63d323d294430f6c91",
-            "end_line": 1764,
-            "estimated_tokens": 43,
-            "id": "fn-bb923f267a2dd111",
-            "path": "interface/vchiq_arm/vchiq_test.c",
-            "signature": "int main(int argc, char **argv)",
-            "start_line": 1755,
+            "body_hash": "dbcc5cbe29e3b290cd1050ab7bc07bbf506b83e710c09e86a5bdf326769186d8",
+            "end_line": 109,
+            "estimated_tokens": 543,
+            "id": "fn-0ff268210bd38556",
+            "path": "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
+            "signature": "int main(int argc, char *argv[])",
+            "start_line": 50,
             "symbol": "main"
           },
           {
-            "body_hash": "6a2329d48575786356df87c8f604008b61bc1a0f65618e085db7f408db251cdc",
-            "end_line": 334,
-            "estimated_tokens": 1110,
-            "id": "fn-0e1c40c7b65750c4",
-            "path": "interface/vchiq_arm/vchiq_test.c",
-            "signature": "static int vchiq_test(int argc, char **argv)",
-            "start_line": 158,
-            "symbol": "vchiq_test"
+            "body_hash": "7f48c2875394490155d76401991b8b02723db7e3ca6e8d2e9b6c800d801ad79c",
+            "end_line": 135,
+            "estimated_tokens": 22,
+            "id": "fn-5785962dd739a499",
+            "path": "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft.c",
+            "signature": "void gpu_fft_release(struct GPU_FFT *info)",
+            "start_line": 133,
+            "symbol": "gpu_fft_release"
           },
           {
-            "body_hash": "788cd8ecc8816d923554d52096806e61ff14fdff485718adc2f51798ee75f404",
-            "end_line": 709,
-            "estimated_tokens": 1218,
-            "id": "fn-7a1fb4654292f6bf",
-            "path": "interface/vchiq_arm/vchiq_test.c",
-            "signature": "static VCHIQ_STATUS_T vchiq_ping_test(void)",
-            "start_line": 600,
-            "symbol": "vchiq_ping_test"
+            "body_hash": "e827048f6f0ea7b8b6d0ea0931519b471d3aeb69c4fa59cfc6ff6eacce214a81",
+            "end_line": 180,
+            "estimated_tokens": 74,
+            "id": "fn-e7c341a7d88c2775",
+            "path": "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft_base.c",
+            "signature": "void gpu_fft_base_release(struct GPU_FFT_BASE *base)",
+            "start_line": 172,
+            "symbol": "gpu_fft_base_release"
           },
           {
-            "body_hash": "10545645159160cb09c16fd644a5e5791bc384d1561451ab403c53d9015f2d58",
-            "end_line": 1193,
-            "estimated_tokens": 1040,
-            "id": "fn-b03ec1e474ad70d3",
-            "path": "interface/vchiq_arm/vchiq_test.c",
-            "signature": "static void do_vchi_ping_test(VCHI_SERVICE_HANDLE_T service, int size, int async, int oneway, int iters)",
-            "start_line": 1056,
-            "symbol": "do_vchi_ping_test"
-          },
-          {
-            "body_hash": "79a17588c9e6fe72973386f9a13ffc19bcda854c9fe979ed56bca82443317668",
-            "end_line": 1054,
-            "estimated_tokens": 787,
-            "id": "fn-086ccf1d6fcd28cc",
-            "path": "interface/vchiq_arm/vchiq_test.c",
-            "signature": "static void do_ping_test(VCHIQ_SERVICE_HANDLE_T service, int size, int async, int oneway, int iters)",
-            "start_line": 941,
-            "symbol": "do_ping_test"
+            "body_hash": "b2a00ca4e9cdbb63df988dfd2ed66c09aa0387fd44a5e3bd69017258cab476bb",
+            "end_line": 81,
+            "estimated_tokens": 67,
+            "id": "fn-6d254e182c980297",
+            "path": "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c",
+            "signature": "void unmapmem(void *addr, unsigned size)",
+            "start_line": 71,
+            "symbol": "unmapmem"
           }
         ],
-        "line_count": 549,
+        "line_count": 83,
         "policy_version": "ep-co-tool-evidence-v2",
-        "property": "null-dereference",
-        "resolved_edge_count": 4,
+        "property": "uncontrolled-format-string",
+        "resolved_edge_count": 3,
         "score_components": {
           "critical_operations": 8.0,
           "entry_confidence": 6.0,
           "entry_point": 18.0,
           "independent_tool_bonus": 0.0,
-          "property_impact": 14.0,
-          "size_fit": 12.0,
-          "tool_candidate_evidence": 18.0,
-          "trace_resolution": 1.5,
-          "unresolved_penalty": -10.0
+          "property_impact": 15.0,
+          "size_fit": 8.0,
+          "tool_candidate_evidence": 6.0,
+          "trace_resolution": 2.4,
+          "unresolved_penalty": -6.0
         },
         "selection_components": {
-          "directory_diversity_bonus": 4.0,
+          "directory_diversity_bonus": 0.0,
           "overlap_penalty": -0.0,
           "property_diversity_bonus": 10.0
         },
-        "selection_rank": 2,
-        "selection_score": 81.5,
-        "tool_candidate_count": 9,
+        "selection_rank": 3,
+        "selection_score": 67.4,
+        "tool_candidate_count": 1,
         "tool_finding_ids": [
-          "SAST-17BF19E31F1F",
-          "SAST-2571AC645029",
-          "SAST-504D83EC2783",
-          "SAST-73EA5C6011E0",
-          "SAST-90C3BE5C4A36",
-          "SAST-AF34588BCA42",
-          "SAST-C34E48DF9CA6",
-          "SAST-C96B00AC92F3",
-          "SAST-F123A4361998"
+          "SAST-5979548BB63E"
         ],
         "tool_origins": [
-          "cppcheck"
+          "semgrep-ce"
         ],
-        "trace_resolution_ratio": 0.125,
-        "unresolved_edge_count": 28
+        "trace_resolution_ratio": 0.2,
+        "unresolved_edge_count": 12
       }
     ],
     "mode": "selected",
     "policy": "entry-point forward reachability intersected with property-specific critical-operation reverse reachability",
     "selected_batch_ids": [
-      "batch-820562ea1ac71695"
+      "batch-27ab9421ac1029c8"
     ],
     "selection_deferred": false,
     "shards": []
@@ -79409,30 +77773,30 @@
   "statistics": {
     "agent_budget": {
       "actual_token_overrun": 0,
-      "consumed_calls": 2,
-      "consumed_tokens": 39983,
+      "consumed_calls": 1,
+      "consumed_tokens": 19263,
       "denied_calls": 0,
       "failed_calls": 0,
-      "max_calls": 8,
-      "max_tokens": 200000,
+      "max_calls": 6,
+      "max_tokens": 150000,
       "reserved_calls": 0,
       "reserved_tokens": 0,
       "unknown_usage_tokens": 0
     },
     "agent_cache": {
-      "entries": 18,
-      "hit_rate": 0.6,
-      "hits": 3,
-      "misses": 2,
-      "saved_input_tokens": 56364,
-      "saved_output_tokens": 1396,
-      "saved_tokens": 57760,
-      "writes": 2
+      "entries": 4,
+      "hit_rate": 0.6667,
+      "hits": 2,
+      "misses": 1,
+      "saved_input_tokens": 33923,
+      "saved_output_tokens": 511,
+      "saved_tokens": 34434,
+      "writes": 1
     },
     "cache": {
-      "entries": 6,
+      "entries": 1,
       "hit_rate": 1.0,
-      "hits": 2,
+      "hits": 1,
       "misses": 0,
       "writes": 0
     },
@@ -79443,35 +77807,35 @@
         "cppcheck": 52,
         "semgrep-ce": 26
       },
-      "coalesced_candidates": 7,
+      "coalesced_candidates": 0,
       "deferred_findings": 0,
-      "dropped_findings": 0,
-      "duplicates_removed": 8,
+      "dropped_findings": 1,
+      "duplicates_removed": 9,
       "filtered_non_security": 451,
       "normalized_candidates": 78,
-      "processed_candidates": 2,
+      "processed_candidates": 1,
       "raw_candidates": 529,
-      "reported_findings": 2,
-      "selected_scope_candidates": 9,
-      "unique_candidates": 2,
+      "reported_findings": 0,
+      "selected_scope_candidates": 1,
+      "unique_candidates": 1,
       "unprocessed_candidates": 0,
-      "validator_calls": 2,
-      "validator_requests": 2,
+      "validator_calls": 1,
+      "validator_requests": 1,
       "validator_skips": 0
     },
     "exploration": {
       "budgets": {
-        "estimated_tokens_consumed": 39983,
-        "max_agent_calls": 8,
+        "estimated_tokens_consumed": 19263,
+        "max_agent_calls": 6,
         "max_candidates": 100,
-        "max_estimated_tokens": 200000,
-        "max_functions": 5
+        "max_estimated_tokens": 150000,
+        "max_functions": 4
       },
-      "claimed_fingerprints": 2,
-      "discovered_functions": 2,
-      "discovered_security_facts": 9,
+      "claimed_fingerprints": 1,
+      "discovered_functions": 1,
+      "discovered_security_facts": 4,
       "iterative_graph_queries": false,
-      "pruned_edges": 13,
+      "pruned_edges": 10,
       "scope": "bounded-on-demand-callee-traversal",
       "stop_reason": "fixpoint_no_new_functions_or_security_facts",
       "unresolved_edges": 0
@@ -79480,11 +77844,11 @@
       "ai_calls": 0,
       "ai_candidates": 0,
       "ai_requests": 0,
-      "deterministic_candidates": 2,
+      "deterministic_candidates": 1,
       "high_uncertainty_threshold": 0.35,
       "mode": "conditional",
       "reasons": {
-        "validator_result_sufficient": 2
+        "validator_result_sufficient": 1
       }
     },
     "roles": {
@@ -79508,15 +77872,15 @@
         "token_sources": []
       },
       "candidate_explorer": {
-        "agent_cache_hits": 2,
+        "agent_cache_hits": 1,
         "agent_calls": 0,
-        "agent_requests": 2,
+        "agent_requests": 1,
         "backends": [
           "codex-cli"
         ],
         "calls": 0,
-        "candidates_in": 2,
-        "candidates_out": 2,
+        "candidates_in": 1,
+        "candidates_out": 1,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
@@ -79526,8 +77890,8 @@
         ],
         "output_tokens": 0,
         "reasoning_output_tokens": 0,
-        "requests": 2,
-        "saved_tokens": 39531,
+        "requests": 1,
+        "saved_tokens": 16919,
         "token_sources": [
           "exact_codex_cli_session"
         ]
@@ -79576,8 +77940,8 @@
         "agent_requests": 0,
         "backends": [],
         "calls": 1,
-        "candidates_in": 78,
-        "candidates_out": 2,
+        "candidates_in": 79,
+        "candidates_out": 1,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
@@ -79591,24 +77955,24 @@
       },
       "path_validator": {
         "agent_cache_hits": 0,
-        "agent_calls": 2,
-        "agent_requests": 2,
+        "agent_calls": 1,
+        "agent_requests": 1,
         "backends": [
           "codex-cli"
         ],
-        "calls": 2,
-        "candidates_in": 2,
-        "candidates_out": 2,
+        "calls": 1,
+        "candidates_in": 1,
+        "candidates_out": 1,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
-        "input_tokens": 39364,
+        "input_tokens": 19017,
         "models": [
           "gpt-5.6-luna"
         ],
-        "output_tokens": 619,
-        "reasoning_output_tokens": 230,
-        "requests": 2,
+        "output_tokens": 246,
+        "reasoning_output_tokens": 88,
+        "requests": 1,
         "saved_tokens": 0,
         "token_sources": [
           "exact_codex_cli_session"
@@ -79672,29 +78036,20 @@
         "output_tokens": 0,
         "reasoning_output_tokens": 0,
         "requests": 1,
-        "saved_tokens": 18229,
+        "saved_tokens": 17515,
         "token_sources": [
           "exact_codex_cli_session"
         ]
       }
     },
     "specification_collection": {
-      "attached_evidence": 0,
+      "attached_evidence": 2,
       "backend": "rg",
-      "barrier_matches": 11,
-      "barrier_patterns": [
-        {
-          "property": "guard-or-assertion",
-          "symbol": "vcos_demand"
-        },
-        {
-          "property": "termination",
-          "symbol": "exit"
-        }
-      ],
+      "barrier_matches": 0,
+      "barrier_patterns": [],
       "candidate_creation_policy": "property-specific-sink-shape-then-semantic-validation",
-      "generated_candidates": 0,
-      "patterns_run": 8,
+      "generated_candidates": 1,
+      "patterns_run": 2,
       "rejected_nonliteral_patterns": {
         "barriers": [],
         "sinks": [],
@@ -79703,40 +78058,27 @@
       "search_scope": {
         "mode": "selected-paths",
         "paths": [
-          "interface/vchiq_arm/vchiq_test.c"
+          "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft.c",
+          "host_applications/linux/apps/hello_pi/hello_fft/gpu_fft_base.c",
+          "host_applications/linux/apps/hello_pi/hello_fft/hello_fft.c",
+          "host_applications/linux/apps/hello_pi/hello_fft/mailbox.c"
         ]
       },
-      "sink_matches": 85,
+      "sink_matches": 15,
       "sink_patterns": [
         {
-          "property": "null-dereference",
-          "symbol": "strcmp"
-        },
-        {
-          "property": "null-dereference",
-          "symbol": "strcasecmp"
-        },
-        {
-          "property": "null-dereference",
-          "symbol": "strlen"
-        },
-        {
-          "property": "null-dereference",
+          "property": "uncontrolled-format-string",
           "symbol": "printf"
         }
       ],
-      "source_matches": 21,
+      "source_matches": 1,
       "source_patterns": [
         {
-          "kind": "command-line-argument",
-          "symbol": "argv"
-        },
-        {
-          "kind": "command-line-argument",
-          "symbol": "arguments"
+          "kind": "argv",
+          "symbol": "main"
         }
       ],
-      "unmatched_sink_observations": 85
+      "unmatched_sink_observations": 14
     },
     "token_counting_method": "per-role exact provider/session usage, replay fixture, or estimated chars/4",
     "tools": {
@@ -79757,23 +78099,23 @@
       }
     },
     "totals": {
-      "agent_cache_hits": 3,
-      "agent_calls": 2,
-      "agent_requests": 5,
-      "calls": 6,
-      "input_tokens": 39364,
-      "output_tokens": 619,
-      "reasoning_output_tokens": 230,
-      "requests": 9,
-      "saved_tokens": 57760,
-      "tokens": 39983
+      "agent_cache_hits": 2,
+      "agent_calls": 1,
+      "agent_requests": 3,
+      "calls": 5,
+      "input_tokens": 19017,
+      "output_tokens": 246,
+      "reasoning_output_tokens": 88,
+      "requests": 7,
+      "saved_tokens": 34434,
+      "tokens": 19263
     },
     "validator": {
       "backend": "codex-cli",
       "mocked": false,
       "model": "gpt-5.6-luna",
       "routing_reasons": {
-        "dangerous_sink_reached": 2
+        "dangerous_sink_reached": 1
       }
     }
   },

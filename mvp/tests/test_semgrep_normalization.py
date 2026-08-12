@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from token_sast.normalizers import normalize_semgrep
+from token_sast.normalizers import normalize_semgrep, semgrep_successful_paths
 
 
 class SemgrepNormalizationTests(unittest.TestCase):
@@ -66,6 +67,31 @@ class SemgrepNormalizationTests(unittest.TestCase):
             self.assertEqual(filtered, 0)
             self.assertEqual(findings[0]["location"]["path"], "fixtures/sample.c")
             self.assertEqual(findings[0]["metadata"]["tracked_value"], "src")
+
+    def test_successful_paths_exclude_scanner_errors(self) -> None:
+        with tempfile.TemporaryDirectory() as directory_name:
+            root = Path(directory_name)
+            (root / "ok.c").write_text("void ok(void) {}\n", encoding="utf-8")
+            (root / "partial.c").write_text("void partial(void) {}\n", encoding="utf-8")
+            artifact = root / "semgrep.json"
+            artifact.write_text(
+                json.dumps(
+                    {
+                        "results": [],
+                        "paths": {
+                            "scanned": [str(root / "ok.c"), str(root / "partial.c")]
+                        },
+                        "errors": [
+                            {"path": "partial.c", "type": "PartialParsing"}
+                        ],
+                        "skipped_rules": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                semgrep_successful_paths(artifact, root), frozenset({"ok.c"})
+            )
 
 
 if __name__ == "__main__":

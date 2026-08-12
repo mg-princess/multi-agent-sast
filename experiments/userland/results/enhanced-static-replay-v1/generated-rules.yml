@@ -1,0 +1,79 @@
+{
+  "rules": [
+    {
+      "id": "ai-model-run-cmd-69c2f4ba.sast-lab.shell-command",
+      "languages": [
+        "c"
+      ],
+      "message": "AI-generated project model: run_cmd forwards security-relevant arguments to system.",
+      "metadata": {
+        "ai_generated_static_rule": true,
+        "argument_authority": "deterministic-wrapper-flow",
+        "canonical_rule_id": "ai-model-run-cmd-69c2f4ba.sast-lab.shell-command",
+        "property": "shell-command-injection",
+        "rule_mode": "wrapper-call-shape",
+        "security_model_version": "security-model-ir-v2",
+        "tracked_argument_indices": [
+          0
+        ],
+        "variadic_start_index": 1,
+        "wrapped_sink_symbol": "system",
+        "wrapper_symbol": "run_cmd"
+      },
+      "patterns": [
+        {
+          "pattern": "run_cmd(...)"
+        }
+      ],
+      "severity": "WARNING"
+    },
+    {
+      "id": "ai-taint-run-cmd-0fb089df.sast-lab.shell-command",
+      "languages": [
+        "c"
+      ],
+      "message": "Verified project taint model: an entrypoint value reaches run_cmd, which forwards to system.",
+      "metadata": {
+        "ai_generated_static_rule": true,
+        "argument_authority": "deterministic-wrapper-flow",
+        "canonical_rule_id": "ai-taint-run-cmd-0fb089df.sast-lab.shell-command",
+        "propagator_count": 1,
+        "property": "shell-command-injection",
+        "rule_mode": "taint",
+        "sanitizer_count": 0,
+        "security_model_version": "security-model-ir-v2",
+        "source_count": 1,
+        "tracked_argument_indices": [
+          0
+        ],
+        "variadic_start_index": 1,
+        "wrapped_sink_symbol": "system",
+        "wrapper_symbol": "run_cmd"
+      },
+      "mode": "taint",
+      "pattern-propagators": [
+        {
+          "from": "$FROM",
+          "pattern": "$TO = sprintf_dup($FROM, ...)",
+          "to": "$TO"
+        },
+        {
+          "from": "$FROM",
+          "pattern": "$TO = sprintf_dup(..., $FROM, ...)",
+          "to": "$TO"
+        }
+      ],
+      "pattern-sinks": [
+        {
+          "pattern": "run_cmd(...)"
+        }
+      ],
+      "pattern-sources": [
+        {
+          "pattern": "argv[$INDEX]"
+        }
+      ],
+      "severity": "WARNING"
+    }
+  ]
+}

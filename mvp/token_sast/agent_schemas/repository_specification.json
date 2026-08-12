@@ -43,7 +43,58 @@
         "required": ["symbol_pattern", "property", "rationale"]
       }
     },
+    "wrapper_sinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "wrapper_symbol": {"type": "string"},
+          "wrapped_sink_symbol": {"type": "string"},
+          "property": {"type": "string"},
+          "argument_index": {"type": "integer", "minimum": 0, "maximum": 7},
+          "rationale": {"type": "string"}
+        },
+        "required": [
+          "wrapper_symbol",
+          "wrapped_sink_symbol",
+          "property",
+          "argument_index",
+          "rationale"
+        ]
+      }
+    },
+    "variant_queries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "seed_finding_id": {"type": "string"},
+          "sink_symbol": {"type": "string"},
+          "property": {"type": "string"},
+          "argument_index": {"type": "integer", "minimum": 0, "maximum": 7},
+          "rationale": {"type": "string"}
+        },
+        "required": [
+          "seed_finding_id",
+          "sink_symbol",
+          "property",
+          "argument_index",
+          "rationale"
+        ]
+      }
+    },
     "notes": {"type": "array", "items": {"type": "string"}}
   },
-  "required": ["model_version", "focus_kinds", "sources", "sinks", "barriers", "notes"]
+  "required": [
+    "model_version",
+    "focus_kinds",
+    "sources",
+    "sinks",
+    "barriers",
+    "wrapper_sinks",
+    "variant_queries",
+    "notes"
+  ]
 }

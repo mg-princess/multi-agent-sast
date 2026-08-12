@@ -8,7 +8,16 @@
 | 대상 커밋 | `a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976` |
 | 프로젝트 저장소 | [mg-princess/multi-agent-sast](https://github.com/mg-princess/multi-agent-sast) |
 
-이 프로젝트는 대규모 C/C++ 저장소를 의미 단위로 나눈 뒤, 정적 분석과 역할별 AI 검증을 연결하는 실행형 SAST MVP다. Cppcheck·Semgrep CE·`rg`가 후보를 수집하고, Orchestrator가 필요한 함수와 경로만 Explorer, Validator, Judge에 전달한다. 실제 구현과 실험에 관한 설명은 [REPORT.md](REPORT.md)에 정리했다.
+이 프로젝트는 대규모 C/C++ 저장소를 의미 배치로 나누고, AI가 만든 프로젝트 보안 모델을 정적 분석 규칙으로 컴파일해 baseline보다 새로운 후보를 찾는 SAST MVP다. 기본 실행은 비용이 없는 Cppcheck·Semgrep baseline과 의미 배치 생성까지 수행한다. 명시적인 `--enhance`에서는 Security Model Agent를 최대 한 번 호출하고, 결정적으로 검증한 wrapper·source·propagator·sanitizer IR을 Semgrep call-shape·taint 규칙으로 컴파일해 재스캔한다. Baseline 밖 후보만 추가 AI 호출 없이 제한적으로 Validation한다.
+
+| 최종 해석 | 결과 |
+|---|---|
+| 기존 세 의미 배치 | report 3건, drop 3건 |
+| 증강 정적 분석 | baseline 밖 wrapper call-site 후보 4건 추가 |
+| 제한 Validation | reportable 0건, suppressed 4건, deferred 0건 |
+| 결론 | 후보 커버리지는 넓어졌지만 추가로 검증된 취약점은 없음 |
+
+두 결과는 평가 범위가 다르므로 후보 수를 합쳐 취약점 수로 해석하지 않는다. 또한 ground truth가 없으므로 이번 결과만으로 false negative·false positive나 precision·recall이 개선됐다고 주장하지 않는다.
 
 ## 핵심 차별점
 
@@ -16,32 +25,28 @@
 |---|---|
 | 파일 수나 디렉터리 크기로 코드를 분할 | `(Entry Point, 보안 속성)`별 EP→Critical Operation 부분 호출 그래프로 분할 |
 | 정적 도구 경고를 그대로 나열 | 공통 finding 스키마로 정규화하고 같은 원인의 반복 위치를 한 family로 묶음 |
-| 저장소나 파일 전체를 LLM에 전달 | 후보와 관련된 함수만 차례로 공개하고 함수 요약을 재사용 |
-| 한 모델이 탐색과 판정을 함께 수행 | Specification, Explorer, Validator, Judge를 독립 역할과 JSON 계약으로 분리 |
-| 모든 후보에 같은 검증 비용 사용 | 위험도와 미확인 조건에 따라 Validator, Judge, Clang Analyzer 호출을 결정 |
+| AI가 경고 문장만 후처리 | AI가 프로젝트 보안 모델을 제안하고 정적 엔진이 후보를 생성하도록 설계 |
+| AI가 임의의 finding을 직접 추가 | symbol·인자·전달 관계를 검증한 모델만 규칙으로 컴파일 |
+| 모든 정적 후보에 AI 비용 사용 | baseline에 없던 증강 후보만 후속 검증하도록 설계 |
 
-AI의 역할은 도구 경고의 문장 정리에 머물지 않는다. Repository Specification Agent가 프로젝트별 source·sink·barrier 규격을 제안하면 결정적 수집기가 해당 symbol을 다시 찾아 새 후보를 만들 수 있다. 다만 파일·함수·행 번호와 속성별 생성 조건을 만족한 관찰만 finding이 된다. 이 경계로 정적 도구의 탐지 공백을 일부 보완하면서 근거 없는 AI 후보의 유입을 막았다.
+최종 목표와 정리 기준은 [최종 구조](docs/architecture.md)와 [정리 기준](docs/cleanup-plan.md)에 고정했다.
 
 ## 동작 구조
 
 ```mermaid
 flowchart LR
-    R["C/C++ 저장소"] --> M["Repository Mapper"]
-    R --> T["rg · Cppcheck · Semgrep"]
-    M --> B["EP→CO 의미 배치"]
-    T --> N["정규화 · 중복 제거"]
-    S["Specification Agent"] --> D["결정적 추가 수집"]
-    D --> N
-    B --> Q["위험도 작업 큐"]
-    N --> Q
-    Q --> E["Explorer"]
-    E --> V["Path Validator"]
-    V --> J["Judge / Reporter"]
-    V -. 선택 검증 .-> C["Clang Analyzer"]
-    E <--> K["함수 요약 · 응답 캐시"]
+    R["C/C++ 저장소"] --> T["Baseline 정적 분석"]
+    R --> M["Repository Map"]
+    T --> B["후보 정규화"]
+    M --> P["의미 배치 최대 3개"]
+    B --> P
+    P --> S["AI Security Model IR"]
+    S --> C["결정적 규칙 Compiler"]
+    C --> E["증강 정적 분석"]
+    E --> V["신규 후보만 제한 Validation"]
 ```
 
-논리적 역할은 Orchestrator, Repository Mapper, Repository Specification, Candidate/Explorer, Path Validator, Judge/Reporter로 나뉜다. 실제 모델 실행에서는 Codex CLI의 독립된 임시 세션을 역할별로 호출한다. 상주 프로세스를 여럿 띄우지 않아도 역할의 입력, 출력, 캐시와 판정 권한은 분리된다.
+기본 `scan`은 배치 생성에서 끝나고 `--enhance`가 Security Model IR부터 증강 재스캔과 delta-only Validation까지 실행한다. AI가 직접 후보를 삽입하지 않고 검증된 정적 규칙이 후보를 만들며, 해석되지 않는 Validation 경로는 안전으로 단정하지 않고 `deferred`로 남긴다.
 
 ## 빠른 실행
 
@@ -60,12 +65,7 @@ macOS Homebrew 환경에서는 다음 도구를 설치한다.
 brew install ripgrep cppcheck semgrep llvm
 ```
 
-실제 Multi-Agent 분석에는 Codex CLI의 ChatGPT 로그인을 사용한다. API 키는 선택 사항이며 기본 실행에는 필요하지 않다.
-
-```bash
-codex
-# 첫 실행 화면에서 Sign in with ChatGPT 선택
-```
+현재 기본 실행에는 Codex 로그인과 AI token이 필요하지 않다.
 
 ### 2. 메뉴 실행
 
@@ -76,17 +76,20 @@ codex
 메뉴는 세 항목으로 구성된다.
 
 1. 실행 전 점검
-2. C/C++ 폴더 분석
+2. 기본 정적 분석과 의미 배치 생성
 3. 종료
 
-`C/C++ 폴더 분석`에서 대상 경로를 입력하면 정적 도구 실행, 의미 배치 최대 3개 선정, 배치별 Multi-Agent 분석, 결과 요약까지 이어서 진행한다. 결과는 입력 저장소 밖의 `analysis-results/<폴더명>-<실행시간>/`에 저장된다.
+두 번째 메뉴는 정적 도구 실행과 의미 배치 최대 3개 선정을 수행한다. AI 검증은 실행하지 않으며 결과는 `analysis-results/<폴더명>-<실행시간>/`에 저장된다.
 
 메뉴 없이 실행할 수도 있다.
 
 ```bash
 ./sast test
 ./sast scan --target /path/to/c-or-cpp-repository
+./sast scan --target /path/to/c-or-cpp-repository --enhance
 ```
+
+live 모델 호출 없이 저장된 모델을 재생하려면 `--enhance --security-model <model.json>`을 사용한다.
 
 상세 재현 명령과 결과 파일 설명은 [Userland 실행 가이드](docs/userland-sast-runbook.md)에서 확인할 수 있다.
 
@@ -100,7 +103,7 @@ codex
 | `batch-820562ea1ac71695` | `vchiq_test.c:main` | null-dereference | 5 | 2 families |
 | `batch-27ab9421ac1029c8` | `hello_fft.c:main` | uncontrolled-format-string | 4 | 1 |
 
-첫 분석에서는 confirmed 2건, needs-review 3건, rejected 1건이 나왔다. 이후 unbounded-copy 3건을 Clang AST 타입 정보와 caller 역추적으로 다시 확인했다. 한 건은 길이 검사로 기각했고, 한 건은 목적지 크기가 충분해 보고 대상에서 제외했다. 남은 `dtoverlay.c:1859` 후보는 `char target_value[256]`과 길이 제한 없는 `strcpy` 경로가 있어 `needs-review/report`로 유지했다. 256바이트를 넘는 값이 해당 경로를 실제로 통과할 수 있는지, 신뢰 경계 밖 입력인지가 추가 검증 항목이다.
+첫 분석에서는 confirmed 2건, needs-review 3건, rejected 1건이 나왔다. 이후 unbounded-copy 3건을 Clang AST 타입 정보와 caller 역추적으로 다시 확인했다. 최종 통합 결과는 confirmed 2건, needs-review 2건, rejected 2건이며 report 3건, drop 3건이다. 한 건은 길이 검사로 기각했고, 한 건은 목적지 크기가 충분해 보고 대상에서 제외했다. 남은 `dtoverlay.c:1859` 후보는 `char target_value[256]`과 길이 제한 없는 `strcpy` 경로가 있어 `needs-review/report`로 유지했다. 256바이트를 넘는 값이 해당 경로를 실제로 통과할 수 있는지, 신뢰 경계 밖 입력인지가 추가 검증 항목이다. 단계별 변경 이력은 [탐지 리포트](DETECTION_REPORT.md)에 모았다.
 
 ## 토큰 절감 실험
 
@@ -115,19 +118,40 @@ null-dereference 배치에서 fresh cache를 각각 사용해 site 단위 기준
 
 두 root cause는 양쪽 실행에 모두 남았다. 최적화 실행은 판정을 더 보수적으로 내렸으므로 이 수치는 비용과 root-cause 보존에 대한 비교다. 전체 저장소의 precision·recall이나 두 방식의 판정 품질 동등성을 뜻하지 않는다. 같은 입력을 다시 실행한 warm 결과에서는 신규 모델 호출이 0회였다.
 
+개선한 AI 후보 발굴은 `unbounded-copy` 배치에서 별도의 1-call cold canary로 확인했다. Specification 1회에 exact session token 20,038을 사용했지만 신규 finding ID는 0건이었다. 동일 sink 반복 검색은 비용 대비 가치가 낮다는 근거가 됐다.
+
+다른 `shell-command-injection` 배치에서는 18,727 token으로 `run_cmd → system` wrapper call site 후보 3건을 추가했지만 검증된 취약점은 아니었다. 이 한계를 근거로 AI의 직접 후보 삽입 대신 보안 모델을 규칙으로 컴파일해 정적 엔진을 재실행하는 방향으로 구조를 정리했다. 상세 canary 자료는 [archive](docs/archive/legacy/)에 있다.
+
+이 모델을 새 증강 파이프라인으로 재생하자 `run_cmd → system` wrapper, `argv` source와 `sprintf_dup` propagator가 검증됐고 call-shape·taint 규칙 두 개가 생성됐다. Property-specific shell sanitizer는 근거가 없어 0개로 유지했다. Call-shape 규칙은 기존 canary가 놓친 다중 행 호출 `dtoverlay_main.c:482`까지 찾아 후보 4건을 만들었지만 taint 규칙 match는 0건이었다.
+
+각 후보를 추적한 결과 format과 variadic 값은 literal 또는 정적 초기화 값으로 닫혔다. 최종 판정은 reportable 0, suppressed 4, deferred 0이다. 후보 coverage는 넓어졌지만 검증된 취약점은 늘지 않았다. 저장 응답 재생 단계의 신규 AI 호출과 token은 0이었으며, live IR v2 prompt 비용은 측정하지 않았다.
+
 ## 주요 산출물
 
 | 항목 | 위치 |
 |---|---|
 | 제출 보고서 | [REPORT.md](REPORT.md) |
+| 탐지 리포트 | [DETECTION_REPORT.md](DETECTION_REPORT.md) |
 | 토큰 절약 Skill | [`skills/token-efficient-sast/`](skills/token-efficient-sast/) |
 | 오케스트레이터와 역할 구현 | [`mvp/token_sast/`](mvp/token_sast/) |
 | 공통 finding 스키마 | [`mvp/schemas/finding.schema.json`](mvp/schemas/finding.schema.json) |
 | 배치 선정 결과 | [`experiments/userland/results/batch-selection.json`](experiments/userland/results/batch-selection.json) |
 | 세 배치 결과 요약 | [`experiments/userland/results/three-batch-summary.json`](experiments/userland/results/three-batch-summary.json) |
-| 실제 cold 비교 | [`experiments/userland/results/live-cold-ablation-null-v3/comparison.json`](experiments/userland/results/live-cold-ablation-null-v3/comparison.json) |
+| 후속 검증까지 합친 최종 finding | [`experiments/userland/results/final-findings.json`](experiments/userland/results/final-findings.json) |
+| 증강 정적 분석 재생 요약 | [`experiments/userland/results/enhanced-static-replay-v1/summary.md`](experiments/userland/results/enhanced-static-replay-v1/summary.md) |
+| 검증된 Security Model | [`experiments/userland/results/enhanced-static-replay-v1/validated-security-model.json`](experiments/userland/results/enhanced-static-replay-v1/validated-security-model.json) |
+| 생성된 Semgrep 규칙 | [`experiments/userland/results/enhanced-static-replay-v1/generated-rules.yml`](experiments/userland/results/enhanced-static-replay-v1/generated-rules.yml) |
+| 신규 후보 Validation 요약 | [`experiments/userland/results/enhanced-static-replay-v1/validation-summary.md`](experiments/userland/results/enhanced-static-replay-v1/validation-summary.md) |
+| 후보별 Validation receipt | [`experiments/userland/results/enhanced-static-replay-v1/validation-results.json`](experiments/userland/results/enhanced-static-replay-v1/validation-results.json) |
+| IR v2 Security Model prompt | [`mvp/token_sast/prompts/security_model_generation.md`](mvp/token_sast/prompts/security_model_generation.md) |
+| IR v2 출력 스키마 | [`mvp/token_sast/agent_schemas/security_model_generation.json`](mvp/token_sast/agent_schemas/security_model_generation.json) |
+| 최종 MVP 구조 | [`docs/architecture.md`](docs/architecture.md) |
+| 유지·통합·보관 분류 | [`docs/cleanup-plan.md`](docs/cleanup-plan.md) |
+| 과거 실험 원본 | [`experiments/archive/`](experiments/archive/) |
 | 실행 가이드 | [`docs/userland-sast-runbook.md`](docs/userland-sast-runbook.md) |
 
 ## 검증 범위
 
-오프라인 테스트 115개가 통과했으며, 합성 C 저장소를 사용한 one-click release smoke에서 의미 배치 3개와 실제 Luna 역할 호출 11회를 끝까지 실행했다. Userland 분석은 선택한 세 의미 배치와 일부 translation unit에 대한 결과다. 복잡한 함수 포인터·vtable·전처리기 분기, 전체 build profile별 AST coverage, 저장소 전체 ground truth와 다중 머신 분산 실행은 후속 범위로 남아 있다.
+오프라인 회귀 테스트 133개는 Security Model IR v2 검증, 로컬 parameter·variadic·return 전달 추론, taint 규칙 컴파일, origin 분리, delta instance 전수 closure와 CLI opt-in 동작을 포함한다. 기존 wrapper·variant 경계도 함께 검사한다. Userland 분석은 과제 조건에 맞춰 선택한 세 의미 배치와 일부 translation unit으로 범위를 제한한 MVP 결과다.
+
+저장 모델 기반 증강 재스캔과 Validation은 새 모델 호출 없이 후보 4건을 모두 suppressed로 판정했다. 저장 모델 재생 비용이 0이라는 뜻이며 live IR v2 prompt 비용까지 0이라는 의미는 아니다. 저장소 전체 precision·recall, false negative·false positive 변화와 반복 실행 분산은 입증하지 않았다. Semgrep CE의 per-file taint 한계와 parse error 1건도 결과에 기록했다.

@@ -1,0 +1,396 @@
+{
+  "candidate_count": 4,
+  "counts": {
+    "deferred": 0,
+    "not_applicable": 0,
+    "reportable": 0,
+    "suppressed": 4
+  },
+  "coverage_complete": true,
+  "mode": "delta-only-static-validation",
+  "receipts": [
+    {
+      "affected_location": {
+        "column": 14,
+        "function": "main",
+        "line": 273,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      "artifact_paths": [],
+      "candidate_id": "SAST-4A8DF7E976D1",
+      "confidence": 0.84,
+      "confidence_level": "high",
+      "control": {
+        "modeled_sanitizers": [],
+        "note": "Absence of an external source is counterevidence, not a sanitizer claim."
+      },
+      "counterevidence_or_proof_gap": "No external source reaches any tracked argument in the bounded trace.",
+      "disposition": "suppressed",
+      "evidence": [
+        "generated taint-rule match at candidate: no",
+        "expression",
+        "local-definition:cfg_dir",
+        "macro-definition:CFG_DIR_2",
+        "macro-definition:DT_SUBDIR"
+      ],
+      "instance_key": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c:273:shell-command-injection",
+      "ledger_row_id": "SAST-4A8DF7E976D1",
+      "method": "generated-taint-rule-and-bounded-static-code-trace",
+      "minimal_next_step": "No command-injection follow-up for this instance; assess PATH hardening separately if privileged execution is in scope.",
+      "rationale": "Every security-relevant wrapper argument resolves to a literal or statically initialized value; no modeled external source reaches this call.",
+      "remaining_uncertainty": "Environment-controlled executable lookup is a separate hardening concern, not evidence of argument injection.",
+      "root_control": {
+        "line": 273,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      "rubric": [
+        {
+          "checked": true,
+          "criterion": "realistic CLI or external source identified"
+        },
+        {
+          "checked": false,
+          "criterion": "source reaches this exact wrapper call"
+        },
+        {
+          "checked": true,
+          "criterion": "propagation path has no unresolved value"
+        },
+        {
+          "checked": false,
+          "criterion": "property-specific sanitizer defeats taint"
+        },
+        {
+          "checked": true,
+          "criterion": "wrapper reaches the lower system sink"
+        }
+      ],
+      "sink": {
+        "reachable": true,
+        "wrapped_sink_symbol": "system",
+        "wrapper_symbol": "run_cmd"
+      },
+      "source": {
+        "modeled": [
+          {
+            "authority": "deterministic-taint-opportunity",
+            "function_symbol": "main",
+            "kind": "entrypoint-parameter",
+            "line": 110,
+            "parameter_index": 1,
+            "parameter_name": "argv",
+            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+            "property": "shell-command-injection",
+            "rationale": "CLI argument values are the realistic external source for this command wrapper."
+          }
+        ],
+        "reaches_candidate": false
+      },
+      "survives": "no",
+      "title": "Shell command injection candidate",
+      "tracked_arguments": [
+        {
+          "argument_index": 0,
+          "evidence": [
+            "literal-expression"
+          ],
+          "expression": "\"mount -t configfs none '%s'\"",
+          "state": "static-safe"
+        },
+        {
+          "argument_index": 1,
+          "evidence": [
+            "expression",
+            "local-definition:cfg_dir",
+            "macro-definition:CFG_DIR_2",
+            "literal-expression",
+            "macro-definition:DT_SUBDIR"
+          ],
+          "expression": "cfg_dir",
+          "state": "static-safe"
+        }
+      ]
+    },
+    {
+      "affected_location": {
+        "column": 13,
+        "function": "main",
+        "line": 303,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      "artifact_paths": [],
+      "candidate_id": "SAST-5B260DE0CFF4",
+      "confidence": 0.9,
+      "confidence_level": "high",
+      "control": {
+        "modeled_sanitizers": [],
+        "note": "Absence of an external source is counterevidence, not a sanitizer claim."
+      },
+      "counterevidence_or_proof_gap": "No external source reaches any tracked argument in the bounded trace.",
+      "disposition": "suppressed",
+      "evidence": [
+        "generated taint-rule match at candidate: no"
+      ],
+      "instance_key": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c:303:shell-command-injection",
+      "ledger_row_id": "SAST-5B260DE0CFF4",
+      "method": "generated-taint-rule-and-bounded-static-code-trace",
+      "minimal_next_step": "No command-injection follow-up for this instance; assess PATH hardening separately if privileged execution is in scope.",
+      "rationale": "Every security-relevant wrapper argument resolves to a literal or statically initialized value; no modeled external source reaches this call.",
+      "remaining_uncertainty": "Environment-controlled executable lookup is a separate hardening concern, not evidence of argument injection.",
+      "root_control": {
+        "line": 303,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      "rubric": [
+        {
+          "checked": true,
+          "criterion": "realistic CLI or external source identified"
+        },
+        {
+          "checked": false,
+          "criterion": "source reaches this exact wrapper call"
+        },
+        {
+          "checked": true,
+          "criterion": "propagation path has no unresolved value"
+        },
+        {
+          "checked": false,
+          "criterion": "property-specific sanitizer defeats taint"
+        },
+        {
+          "checked": true,
+          "criterion": "wrapper reaches the lower system sink"
+        }
+      ],
+      "sink": {
+        "reachable": true,
+        "wrapped_sink_symbol": "system",
+        "wrapper_symbol": "run_cmd"
+      },
+      "source": {
+        "modeled": [
+          {
+            "authority": "deterministic-taint-opportunity",
+            "function_symbol": "main",
+            "kind": "entrypoint-parameter",
+            "line": 110,
+            "parameter_index": 1,
+            "parameter_name": "argv",
+            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+            "property": "shell-command-injection",
+            "rationale": "CLI argument values are the realistic external source for this command wrapper."
+          }
+        ],
+        "reaches_candidate": false
+      },
+      "survives": "no",
+      "title": "Shell command injection candidate",
+      "tracked_arguments": [
+        {
+          "argument_index": 0,
+          "evidence": [
+            "literal-expression"
+          ],
+          "expression": "\"which dtoverlay-pre >/dev/null 2>&1 && dtoverlay-pre\"",
+          "state": "static-safe"
+        }
+      ]
+    },
+    {
+      "affected_location": {
+        "column": 13,
+        "function": "dtoverlay_add",
+        "line": 482,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      "artifact_paths": [],
+      "candidate_id": "SAST-B7E765FE37DF",
+      "confidence": 0.84,
+      "confidence_level": "high",
+      "control": {
+        "modeled_sanitizers": [],
+        "note": "Absence of an external source is counterevidence, not a sanitizer claim."
+      },
+      "counterevidence_or_proof_gap": "No external source reaches any tracked argument in the bounded trace.",
+      "disposition": "suppressed",
+      "evidence": [
+        "generated taint-rule match at candidate: no",
+        "expression",
+        "local-definition:overlay_file",
+        "modeled-propagator:sprintf_dup",
+        "all-file-writes:work_dir",
+        "file-write:work_dir:102",
+        "macro-definition:WORK_DIR",
+        "file-write:work_dir:146"
+      ],
+      "instance_key": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c:482:shell-command-injection",
+      "ledger_row_id": "SAST-B7E765FE37DF",
+      "method": "generated-taint-rule-and-bounded-static-code-trace",
+      "minimal_next_step": "No command-injection follow-up for this instance; assess PATH hardening separately if privileged execution is in scope.",
+      "rationale": "Every security-relevant wrapper argument resolves to a literal or statically initialized value; no modeled external source reaches this call.",
+      "remaining_uncertainty": "Environment-controlled executable lookup is a separate hardening concern, not evidence of argument injection.",
+      "root_control": {
+        "line": 482,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      "rubric": [
+        {
+          "checked": true,
+          "criterion": "realistic CLI or external source identified"
+        },
+        {
+          "checked": false,
+          "criterion": "source reaches this exact wrapper call"
+        },
+        {
+          "checked": true,
+          "criterion": "propagation path has no unresolved value"
+        },
+        {
+          "checked": false,
+          "criterion": "property-specific sanitizer defeats taint"
+        },
+        {
+          "checked": true,
+          "criterion": "wrapper reaches the lower system sink"
+        }
+      ],
+      "sink": {
+        "reachable": true,
+        "wrapped_sink_symbol": "system",
+        "wrapper_symbol": "run_cmd"
+      },
+      "source": {
+        "modeled": [
+          {
+            "authority": "deterministic-taint-opportunity",
+            "function_symbol": "main",
+            "kind": "entrypoint-parameter",
+            "line": 110,
+            "parameter_index": 1,
+            "parameter_name": "argv",
+            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+            "property": "shell-command-injection",
+            "rationale": "CLI argument values are the realistic external source for this command wrapper."
+          }
+        ],
+        "reaches_candidate": false
+      },
+      "survives": "no",
+      "title": "Shell command injection candidate",
+      "tracked_arguments": [
+        {
+          "argument_index": 0,
+          "evidence": [
+            "literal-expression"
+          ],
+          "expression": "\"dtc -I fs -O dtb -o '%s' /proc/device-tree 1>/dev/null 2>&1\"",
+          "state": "static-safe"
+        },
+        {
+          "argument_index": 1,
+          "evidence": [
+            "expression",
+            "local-definition:overlay_file",
+            "modeled-propagator:sprintf_dup",
+            "literal-expression",
+            "all-file-writes:work_dir",
+            "file-write:work_dir:102",
+            "macro-definition:WORK_DIR",
+            "file-write:work_dir:146"
+          ],
+          "expression": "overlay_file",
+          "state": "static-safe"
+        }
+      ]
+    },
+    {
+      "affected_location": {
+        "column": 13,
+        "function": "main",
+        "line": 338,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      "artifact_paths": [],
+      "candidate_id": "SAST-FFA36BB76986",
+      "confidence": 0.9,
+      "confidence_level": "high",
+      "control": {
+        "modeled_sanitizers": [],
+        "note": "Absence of an external source is counterevidence, not a sanitizer claim."
+      },
+      "counterevidence_or_proof_gap": "No external source reaches any tracked argument in the bounded trace.",
+      "disposition": "suppressed",
+      "evidence": [
+        "generated taint-rule match at candidate: no"
+      ],
+      "instance_key": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c:338:shell-command-injection",
+      "ledger_row_id": "SAST-FFA36BB76986",
+      "method": "generated-taint-rule-and-bounded-static-code-trace",
+      "minimal_next_step": "No command-injection follow-up for this instance; assess PATH hardening separately if privileged execution is in scope.",
+      "rationale": "Every security-relevant wrapper argument resolves to a literal or statically initialized value; no modeled external source reaches this call.",
+      "remaining_uncertainty": "Environment-controlled executable lookup is a separate hardening concern, not evidence of argument injection.",
+      "root_control": {
+        "line": 338,
+        "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      },
+      "rubric": [
+        {
+          "checked": true,
+          "criterion": "realistic CLI or external source identified"
+        },
+        {
+          "checked": false,
+          "criterion": "source reaches this exact wrapper call"
+        },
+        {
+          "checked": true,
+          "criterion": "propagation path has no unresolved value"
+        },
+        {
+          "checked": false,
+          "criterion": "property-specific sanitizer defeats taint"
+        },
+        {
+          "checked": true,
+          "criterion": "wrapper reaches the lower system sink"
+        }
+      ],
+      "sink": {
+        "reachable": true,
+        "wrapped_sink_symbol": "system",
+        "wrapper_symbol": "run_cmd"
+      },
+      "source": {
+        "modeled": [
+          {
+            "authority": "deterministic-taint-opportunity",
+            "function_symbol": "main",
+            "kind": "entrypoint-parameter",
+            "line": 110,
+            "parameter_index": 1,
+            "parameter_name": "argv",
+            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+            "property": "shell-command-injection",
+            "rationale": "CLI argument values are the realistic external source for this command wrapper."
+          }
+        ],
+        "reaches_candidate": false
+      },
+      "survives": "no",
+      "title": "Shell command injection candidate",
+      "tracked_arguments": [
+        {
+          "argument_index": 0,
+          "evidence": [
+            "literal-expression"
+          ],
+          "expression": "\"which dtoverlay-post >/dev/null 2>&1 && dtoverlay-post\"",
+          "state": "static-safe"
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
+}

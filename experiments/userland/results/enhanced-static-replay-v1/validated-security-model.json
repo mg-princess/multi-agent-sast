@@ -1,0 +1,74 @@
+{
+  "model_version": "security-model-ir-v2",
+  "notes": [
+    "Stored replay extended to taint IR v2; no property-specific shell sanitizer was deterministically evidenced."
+  ],
+  "propagators": [
+    {
+      "authority": "deterministic-taint-opportunity",
+      "from_argument_indices": [
+        0
+      ],
+      "function_symbol": "sprintf_dup",
+      "line": 313,
+      "path": "host_applications/linux/apps/dtoverlay/utils.c",
+      "property": "shell-command-injection",
+      "rationale": "The returned allocation is formatted from the fixed and variadic arguments.",
+      "to_return": true,
+      "variadic_start_index": 1
+    }
+  ],
+  "repository_id": "e28b74bda4a6531f",
+  "sanitizers": [],
+  "sources": [
+    {
+      "authority": "deterministic-taint-opportunity",
+      "function_symbol": "main",
+      "kind": "entrypoint-parameter",
+      "line": 110,
+      "parameter_index": 1,
+      "parameter_name": "argv",
+      "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+      "property": "shell-command-injection",
+      "rationale": "CLI argument values are the realistic external source for this command wrapper."
+    }
+  ],
+  "validation": {
+    "accepted": 3,
+    "authority": "repository-map-and-local-def-use",
+    "rejected": 0
+  },
+  "wrappers": [
+    {
+      "argument_authority": "deterministic-wrapper-flow",
+      "definition": {
+        "line": 256,
+        "path": "host_applications/linux/apps/dtoverlay/utils.c",
+        "signature": "int run_cmd(const char *fmt, ...)"
+      },
+      "flow_evidence": {
+        "influencing_identifiers": [
+          "ap",
+          "cmd",
+          "fmt",
+          "vsprintf_dup"
+        ],
+        "sink_calls": [
+          "system(cmd)"
+        ]
+      },
+      "property": "shell-command-injection",
+      "proposed_tracked_argument_indices": [
+        0
+      ],
+      "proposed_variadic_start_index": 1,
+      "rationale": "Stored AI canary identified run_cmd as a project wrapper around system; this replay exercises the new rule-compiler path without another model call.",
+      "tracked_argument_indices": [
+        0
+      ],
+      "variadic_start_index": 1,
+      "wrapped_sink_symbol": "system",
+      "wrapper_symbol": "run_cmd"
+    }
+  ]
+}

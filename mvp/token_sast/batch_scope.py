@@ -96,6 +96,26 @@ class SelectedBatchScope:
         )
 
     @property
+    def tool_finding_ids(self) -> frozenset[str]:
+        return frozenset(
+            finding_id
+            for batch in self.batches
+            for finding_id in batch.get("tool_finding_ids", [])
+            if isinstance(finding_id, str) and finding_id
+        )
+
+    def contains_location(self, location: dict[str, Any]) -> bool:
+        path = location.get("path")
+        try:
+            line = int(location.get("line", 0))
+        except (TypeError, ValueError):
+            return False
+        return any(
+            path == function_path and start_line <= line <= end_line
+            for function_path, _, start_line, end_line in self.function_keys
+        )
+
+    @property
     def allowed_paths(self) -> frozenset[str]:
         return frozenset(
             function["path"]

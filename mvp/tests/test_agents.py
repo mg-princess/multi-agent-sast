@@ -66,12 +66,20 @@ class MultiAgentTests(unittest.TestCase):
             self.assertEqual(
                 len(first["statistics"]["specification_collection"]["sink_patterns"]), 4
             )
+            self.assertEqual(
+                len(
+                    first["statistics"]["specification_collection"][
+                        "skipped_covered_sink_patterns"
+                    ]
+                ),
+                0,
+            )
             self.assertGreater(
                 first["statistics"]["specification_collection"]["attached_evidence"], 0
             )
             self.assertTrue(
                 all(
-                    "rg-specification" in finding["origins"]
+                    "ai-specification" in finding["origins"]
                     for finding in first["findings"]
                     if finding["kind"]
                     in {

@@ -1,20 +1,19 @@
 {
   "batch_scope": {
-    "allowed_function_count": 11,
+    "allowed_function_count": 5,
     "allowed_paths": [
-      "helpers/dtoverlay/dtoverlay.c",
-      "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+      "interface/vchiq_arm/vchiq_test.c"
     ],
-    "candidates_after_family_coalescing": 3,
-    "candidates_after_scope": 3,
-    "candidates_before_scope": 73,
+    "candidates_after_family_coalescing": 9,
+    "candidates_after_scope": 9,
+    "candidates_before_scope": 70,
     "candidates_coalesced": 0,
-    "candidates_excluded": 70,
+    "candidates_excluded": 61,
     "enabled": true,
     "selected_batch_ids": [
-      "batch-ddd3637cda8ec0c7"
+      "batch-820562ea1ac71695"
     ],
-    "selection_path": "/Users/mgprincess/Documents/SAST agent/experiments/userland/results/batch-selection.json",
+    "selection_path": "experiments/userland/results/batch-selection.json",
     "selection_policy_version": "ep-co-tool-evidence-v2"
   },
   "coalesced_candidates": [],
@@ -27,615 +26,386 @@
   "deferred_findings": [
     {
       "barriers": [],
-      "confidence": 0.96,
+      "confidence": 0.94,
       "evidence": [
         {
           "locations": [
             {
-              "column": 7,
-              "function": "dtoverlay_apply_overlay_paths",
-              "line": 1113,
-              "path": "helpers/dtoverlay/dtoverlay.c"
+              "column": 5,
+              "function": "do_ping_test",
+              "line": 953,
+              "path": "interface/vchiq_arm/vchiq_test.c"
             },
             {
-              "column": 47,
-              "line": 1113,
-              "path": "helpers/dtoverlay/dtoverlay.c"
-            }
-          ],
-          "message": "Unbounded strcpy call requires destination-size validation.",
-          "producer": "semgrep-ce",
-          "rule_id": "Users.mgprincess.Documents.SASTagent.experiments.sast-tools.rules.sast-lab.unbounded-strcpy"
-        },
-        {
-          "line": "strcpy(target_path + target_path_len, p);",
-          "locations": [
-            {
-              "line": 1113,
-              "path": "helpers/dtoverlay/dtoverlay.c"
-            }
-          ],
-          "message": "AI repository specification selected this sink; a deterministic property-specific collector matched it to an independent candidate.",
-          "producer": "rg-specification",
-          "rule_id": "spec-sink:strcpy"
-        },
-        {
-          "line": "strcpy(target_path + target_path_len, p);",
-          "locations": [
-            {
-              "line": 1113,
-              "path": "helpers/dtoverlay/dtoverlay.c"
-            }
-          ],
-          "message": "AI repository specification selected this sink; a deterministic property-specific collector created a candidate.",
-          "producer": "rg-specification",
-          "rule_id": "spec-sink:strcpy"
-        }
-      ],
-      "fingerprint": "7f76c9faeb482d97fbd1c7c62c1b46ee47d2abe41e2ab113f378f31be1255daf",
-      "id": "SAST-7F76C9FAEB48",
-      "kind": "unbounded-copy",
-      "location": {
-        "column": 7,
-        "function": "dtoverlay_apply_overlay_paths",
-        "line": 1113,
-        "path": "helpers/dtoverlay/dtoverlay.c"
-      },
-      "metadata": {
-        "call_arguments": {
-          "first": "target_path + target_path_len",
-          "second": "p"
-        },
-        "candidate_explorer": {
-          "analysis": {
-            "barrier_effective": true,
-            "confidence": 0.82,
-            "evidence": [
-              "The sink is strcpy(target_path + target_path_len, p) at helpers/dtoverlay/dtoverlay.c:1113.",
-              "target_path is a fixed-size DTOVERLAY_MAX_PATH array.",
-              "Immediately before the sink, new_path_len is computed from target_path_len and the remaining sym_path segment, then rejected when it is >= sizeof(target_path).",
-              "The supplied summary does not establish the provenance or attacker control of sym_path, sym_len, or p."
-            ],
-            "hypothesis": "The apparent unbounded copy is preceded by a length check intended to ensure the composed path fits in target_path; an overflow path is not established from the bounded summary, though the check's exact correspondence to strcpy's NUL-terminated length requires code-aware validation.",
-            "path_complete": false,
-            "security_facts": [
-              "The strcpy sink is reached syntactically.",
-              "A direct size-related barrier exists on the same path before the copy.",
-              "The candidate source is not identified in the finding or summary.",
-              "The function summary is partial and omits the complete control-flow body."
-            ],
-            "sink_reached": true,
-            "source_control": "external-unproven",
-            "tracked_value": "p",
-            "unresolved_edges": [
-              "Provenance and trust of sym_path and sym_len are unresolved.",
-              "The validity and NUL-termination relationship between p, sym_path, and sym_len is unresolved.",
-              "The complete branch containing the length check and copy is not disclosed.",
-              "The unresolved strncmp edge may affect path feasibility and input constraints."
-            ]
-          },
-          "backend": "codex-cli",
-          "cached": true,
-          "mocked": false,
-          "model": "gpt-5.6-luna",
-          "response_id": "019feb71-5530-7293-8806-b8d90f532e49"
-        },
-        "independent_origin_count": 2,
-        "judge_reporter": {
-          "backend": "codex-cli",
-          "cached": false,
-          "decision": {
-            "confidence": 0.96,
-            "disposition": "defer",
-            "finding_id": "SAST-7F76C9FAEB48",
-            "rationale": "The strcpy sink is reached, but the effective remaining destination capacity, source length/NUL termination, attacker control, and complete path feasibility are unresolved. The size check may be a barrier, so evidence is insufficient to report or drop.",
-            "severity": "high",
-            "summary": "Defer pending proof of source length and destination-capacity safety."
-          },
-          "mocked": false,
-          "model": "gpt-5.6-luna",
-          "response_id": "019feb7d-f30d-7553-9fbf-0f38f7a53fa4"
-        },
-        "judge_routing": {
-          "ai_available": true,
-          "high_uncertainty_threshold": 0.35,
-          "mode": "conditional",
-          "reasons": [
-            "validator_needs_review"
-          ],
-          "route": true
-        },
-        "producer_severity": "ERROR",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": true
-        },
-        "selected_batch_refs": [
-          "batch-ddd3637cda8ec0c7"
-        ],
-        "tracked_value": "p"
-      },
-      "origins": [
-        "semgrep-ce",
-        "rg-specification"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 7,
-            "function": "dtoverlay_apply_overlay_paths",
-            "line": 1113,
-            "path": "helpers/dtoverlay/dtoverlay.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 47,
-            "line": 1113,
-            "path": "helpers/dtoverlay/dtoverlay.c"
-          },
-          "step": 2
-        }
-      ],
-      "required_conditions": [
-        "the source exceeds the destination capacity"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "high",
-      "sink": {
-        "location": {
-          "column": 7,
-          "function": "dtoverlay_apply_overlay_paths",
-          "line": 1113,
-          "path": "helpers/dtoverlay/dtoverlay.c"
-        },
-        "reached": true,
-        "symbol": "strcpy"
-      },
-      "source": null,
-      "status": "needs-review",
-      "title": "Unbounded copy",
-      "uncertainty": 0.04,
-      "validation": {
-        "agent_role": "path_validator",
-        "assumptions": [
-          "Only the supplied bounded evidence is considered; no attacker control is inferred from external provenance alone."
-        ],
-        "backend": "codex-cli",
-        "barrier_effective": true,
-        "cached": false,
-        "checked_conditions": [
-          {
-            "condition": "the source exceeds the destination capacity",
-            "evidence": "The composed length is checked against sizeof(target_path) before strcpy, but the relationship between that length, p's NUL-terminated content, and the actual remaining destination capacity is unresolved.",
-            "state": "unknown"
-          }
-        ],
-        "high_uncertainty_threshold": 0.65,
-        "mocked": false,
-        "model": "gpt-5.6-luna",
-        "model_verdict": "needs-review",
-        "path_complete": false,
-        "rationale": "The strcpy sink is syntactically reached and target_path has fixed capacity. A preceding check rejects new_path_len at or above sizeof(target_path), indicating a relevant size barrier. However, the summary is partial and does not establish attacker control, exact NUL-termination and length correspondence between p, sym_path, and sym_len, or complete path feasibility. Therefore the candidate cannot be confirmed or rejected.",
-        "reasons": [
-          "dangerous_sink_reached"
-        ],
-        "response_id": "019feb7d-74a2-79a0-b5c7-3a75109b53ff",
-        "route": true,
-        "semantic_gate": {
-          "passed": true,
-          "reasons": []
-        },
-        "sink_reachable": true,
-        "source_control": "external-unproven",
-        "usage": {
-          "cached_input_tokens": 12032,
-          "input_tokens": 17587,
-          "output_tokens": 554,
-          "reasoning_output_tokens": 339,
-          "total_tokens": 18141
-        },
-        "verdict": "needs-review"
-      }
-    },
-    {
-      "barriers": [],
-      "confidence": 0.95,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 7,
-              "function": "dtoverlay_filter_symbols",
-              "line": 1402,
-              "path": "helpers/dtoverlay/dtoverlay.c"
+              "column": 31,
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c"
             },
             {
-              "column": 33,
-              "line": 1402,
-              "path": "helpers/dtoverlay/dtoverlay.c"
-            }
-          ],
-          "message": "Unbounded strcpy call requires destination-size validation.",
-          "producer": "semgrep-ce",
-          "rule_id": "Users.mgprincess.Documents.SASTagent.experiments.sast-tools.rules.sast-lab.unbounded-strcpy"
-        },
-        {
-          "line": "strcpy(new_str->str, name);",
-          "locations": [
-            {
-              "line": 1402,
-              "path": "helpers/dtoverlay/dtoverlay.c"
-            }
-          ],
-          "message": "AI repository specification selected this sink; a deterministic property-specific collector matched it to an independent candidate.",
-          "producer": "rg-specification",
-          "rule_id": "spec-sink:strcpy"
-        },
-        {
-          "line": "strcpy(new_str->str, name);",
-          "locations": [
-            {
-              "line": 1402,
-              "path": "helpers/dtoverlay/dtoverlay.c"
-            }
-          ],
-          "message": "AI repository specification selected this sink; a deterministic property-specific collector created a candidate.",
-          "producer": "rg-specification",
-          "rule_id": "spec-sink:strcpy"
-        }
-      ],
-      "fingerprint": "a15f70e1362eb2d5afe379087a0a49b9784b68263a0e34574019d84fe3de6ba5",
-      "id": "SAST-A15F70E1362E",
-      "kind": "unbounded-copy",
-      "location": {
-        "column": 7,
-        "function": "dtoverlay_filter_symbols",
-        "line": 1402,
-        "path": "helpers/dtoverlay/dtoverlay.c"
-      },
-      "metadata": {
-        "call_arguments": {
-          "first": "new_str->str",
-          "second": "name"
-        },
-        "candidate_explorer": {
-          "analysis": {
-            "barrier_effective": true,
-            "confidence": 0.91,
-            "evidence": [
-              "name is obtained from fdt_getprop_by_offset and checked non-null before use.",
-              "new_str is allocated with sizeof(*new_str) + strlen(name), providing space for the inline char str[1] plus the remaining string bytes and terminator.",
-              "strcpy(new_str->str, name) is reached after allocation success."
-            ],
-            "hypothesis": "The reported unbounded-copy issue is likely mitigated by the size-calculated allocation for the flexible trailing string storage; overflow requires inconsistent or invalid length semantics in the property data.",
-            "path_complete": true,
-            "security_facts": [
-              "The sink is strcpy at dtoverlay_filter_symbols line 1402.",
-              "The destination is an inline trailing buffer declared as char str[1].",
-              "Allocation failure is checked before the copy.",
-              "No explicit attacker-controlled source is established in the supplied summary."
-            ],
-            "sink_reached": true,
-            "source_control": "external-unproven",
-            "tracked_value": "name",
-            "unresolved_edges": [
-              "The exact length and termination guarantees of fdt_getprop_by_offset are not disclosed.",
-              "The implementation and integer-overflow behavior of strlen(name) and the allocation-size expression are unresolved.",
-              "The trust boundary for DTB property content is not established."
-            ]
-          },
-          "backend": "codex-cli",
-          "cached": true,
-          "mocked": false,
-          "model": "gpt-5.6-luna",
-          "response_id": "019feb71-f4ee-75c0-99f8-ed4a8a5e29b1"
-        },
-        "independent_origin_count": 2,
-        "judge_reporter": {
-          "backend": "codex-cli",
-          "cached": false,
-          "decision": {
-            "confidence": 0.95,
-            "disposition": "defer",
-            "finding_id": "SAST-A15F70E1362E",
-            "rationale": "The destination is normally allocated from strlen(name), suggesting sufficient space, but length/termination guarantees, integer-overflow behavior, DTB control, and source provenance remain unresolved. The overflow condition is neither established nor refuted.",
-            "severity": "high",
-            "summary": "Defer pending validation of allocation arithmetic and input guarantees."
-          },
-          "mocked": false,
-          "model": "gpt-5.6-luna",
-          "response_id": "019feb7d-f30d-7553-9fbf-0f38f7a53fa4"
-        },
-        "judge_routing": {
-          "ai_available": true,
-          "high_uncertainty_threshold": 0.35,
-          "mode": "conditional",
-          "reasons": [
-            "validator_needs_review"
-          ],
-          "route": true
-        },
-        "producer_severity": "ERROR",
-        "repository_specification": {
-          "candidate_generated": false,
-          "focus_kind": true,
-          "matched_sink_evidence": true
-        },
-        "selected_batch_refs": [
-          "batch-ddd3637cda8ec0c7"
-        ],
-        "tracked_value": "name"
-      },
-      "origins": [
-        "semgrep-ce",
-        "rg-specification"
-      ],
-      "path": [
-        {
-          "location": {
-            "column": 7,
-            "function": "dtoverlay_filter_symbols",
-            "line": 1402,
-            "path": "helpers/dtoverlay/dtoverlay.c"
-          },
-          "step": 1
-        },
-        {
-          "location": {
-            "column": 33,
-            "line": 1402,
-            "path": "helpers/dtoverlay/dtoverlay.c"
-          },
-          "step": 2
-        }
-      ],
-      "required_conditions": [
-        "the source exceeds the destination capacity"
-      ],
-      "schema_version": "1.0.0",
-      "severity": "high",
-      "sink": {
-        "location": {
-          "column": 7,
-          "function": "dtoverlay_filter_symbols",
-          "line": 1402,
-          "path": "helpers/dtoverlay/dtoverlay.c"
-        },
-        "reached": true,
-        "symbol": "strcpy"
-      },
-      "source": null,
-      "status": "needs-review",
-      "title": "Unbounded copy",
-      "uncertainty": 0.05,
-      "validation": {
-        "agent_role": "path_validator",
-        "assumptions": [
-          "The allocation expression is intended to provide storage for the inline string and its null terminator.",
-          "No additional constraints on DTB property length or trust boundary are supplied."
-        ],
-        "backend": "codex-cli",
-        "barrier_effective": true,
-        "cached": false,
-        "checked_conditions": [
-          {
-            "condition": "the source exceeds the destination capacity",
-            "evidence": "Normally false because the allocation size is derived from strlen(name), but unresolved length, termination, and integer-overflow semantics prevent conclusive validation.",
-            "state": "unknown"
-          }
-        ],
-        "high_uncertainty_threshold": 0.65,
-        "mocked": false,
-        "model": "gpt-5.6-luna",
-        "model_verdict": "needs-review",
-        "path_complete": true,
-        "rationale": "The strcpy sink is reached, but the destination allocation is calculated as sizeof(*new_str) + strlen(name), which normally provides capacity for the copied string and terminator. However, the length and termination guarantees of fdt_getprop_by_offset, integer-overflow behavior, and attacker control of DTB content are unresolved, so the required overflow condition cannot be established or refuted conclusively.",
-        "reasons": [
-          "dangerous_sink_reached"
-        ],
-        "response_id": "019feb7d-b342-73b2-a943-90137a41ba33",
-        "route": true,
-        "semantic_gate": {
-          "passed": true,
-          "reasons": []
-        },
-        "sink_reachable": true,
-        "source_control": "external-unproven",
-        "usage": {
-          "cached_input_tokens": 0,
-          "input_tokens": 19315,
-          "output_tokens": 548,
-          "reasoning_output_tokens": 330,
-          "total_tokens": 19863
-        },
-        "verdict": "needs-review"
-      }
-    },
-    {
-      "barriers": [],
-      "confidence": 0.97,
-      "evidence": [
-        {
-          "locations": [
-            {
-              "column": 7,
-              "function": "dtoverlay_foreach_override_target",
-              "line": 1859,
-              "path": "helpers/dtoverlay/dtoverlay.c"
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
             },
             {
-              "column": 43,
-              "line": 1859,
-              "path": "helpers/dtoverlay/dtoverlay.c"
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
             }
           ],
-          "message": "Unbounded strcpy call requires destination-size validation.",
-          "producer": "semgrep-ce",
-          "rule_id": "Users.mgprincess.Documents.SASTagent.experiments.sast-tools.rules.sast-lab.unbounded-strcpy"
-        },
-        {
-          "line": "strcpy(target_value, override_value);",
-          "locations": [
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
+          "producer": "cppcheck",
+          "rule_id": "nullPointerOutOfMemory",
+          "trace": [
             {
-              "line": 1859,
-              "path": "helpers/dtoverlay/dtoverlay.c"
-            }
-          ],
-          "message": "AI repository specification selected this sink; a deterministic property-specific collector matched it to an independent candidate.",
-          "producer": "rg-specification",
-          "rule_id": "spec-sink:strcpy"
-        },
-        {
-          "line": "strcpy(target_value, override_value);",
-          "locations": [
+              "location": {
+                "column": 5,
+                "line": 953,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Null pointer dereference"
+            },
             {
-              "line": 1859,
-              "path": "helpers/dtoverlay/dtoverlay.c"
+              "location": {
+                "column": 31,
+                "line": 946,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "params is assigned '(struct test_params*)ping_buf' here."
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assuming allocation function fails"
             }
-          ],
-          "message": "AI repository specification selected this sink; a deterministic property-specific collector created a candidate.",
-          "producer": "rg-specification",
-          "rule_id": "spec-sink:strcpy"
+          ]
         }
       ],
-      "fingerprint": "2b3fa41404547dc80c4402374432f6a934b04c1d76bc1793415a3be9f6bff27e",
-      "id": "SAST-2B3FA4140454",
-      "kind": "unbounded-copy",
+      "fingerprint": "90c3be5c4a36aa047fadba32f53362ccbe5487da525efa341ffab5fc4b4949a5",
+      "id": "SAST-90C3BE5C4A36",
+      "kind": "null-dereference",
       "location": {
-        "column": 7,
-        "function": "dtoverlay_foreach_override_target",
-        "line": 1859,
-        "path": "helpers/dtoverlay/dtoverlay.c"
+        "column": 5,
+        "function": "do_ping_test",
+        "line": 953,
+        "path": "interface/vchiq_arm/vchiq_test.c"
       },
       "metadata": {
-        "call_arguments": {
-          "first": "target_value",
-          "second": "override_value"
-        },
         "candidate_explorer": {
           "analysis": {
             "barrier_effective": false,
-            "confidence": 0.9,
+            "confidence": 0.98,
             "evidence": [
-              "At line 1859, strcpy(target_value, override_value) copies into static char target_value[256] without a destination-size argument.",
-              "override_value is a function parameter and is the tracked value reaching the sink.",
-              "The supplied summary shows no length check or other barrier constraining override_value before the copy."
+              "malloc(size + sizeof(struct test_params)) may return NULL at line 945.",
+              "params is assigned directly from ping_buf at line 946 without a null check.",
+              "*params = g_params at line 953 dereferences params immediately."
             ],
-            "hypothesis": "If override_value exceeds 255 bytes before its null terminator, strcpy can overflow target_value.",
+            "hypothesis": "If malloc fails, params remains NULL and is dereferenced at line 953, causing a null-pointer dereference.",
             "path_complete": false,
             "security_facts": [
-              "The sink is reached within dtoverlay_foreach_override_target.",
-              "target_value has fixed capacity 256 bytes.",
-              "No source definition, caller, or attacker-controlled origin is provided."
+              "The source state is allocation failure, not attacker-controlled input.",
+              "No null-check, demand, exit, or other effective barrier appears before the first dereference.",
+              "The bounded function body contains multiple later dereferences of params on the same unchecked path."
             ],
             "sink_reached": true,
-            "source_control": "external-unproven",
-            "tracked_value": "override_value",
+            "source_control": "not-external",
+            "tracked_value": "params",
             "unresolved_edges": [
-              "Caller and origin of override_value are unavailable.",
-              "Whether override_value can exceed target_value capacity in deployment is unverified."
+              "Caller context is unresolved because parameter bindings were not available; invocation reachability and input constraints are not established."
             ]
           },
           "backend": "codex-cli",
-          "cached": true,
+          "cached": false,
           "mocked": false,
           "model": "gpt-5.6-luna",
-          "response_id": "019feb70-fa55-78a3-9d5f-15d18688a894"
+          "response_id": "019fec75-3935-7882-b899-5fb1b03aed31"
         },
-        "independent_origin_count": 2,
+        "deterministic_graph_evidence": {
+          "analysis_context_id": "e28b74bda4a6531f",
+          "bounded": true,
+          "caller_trace": {
+            "max_depth": 4,
+            "seed_function_id": "fn-086ccf1d6fcd28cc",
+            "seed_tracked_value": "params",
+            "traces": [],
+            "unresolved": [
+              {
+                "edge_id": "edge-0529f098ea5235ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-0bb75a7b50c87df8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-106dcb60c6550cf5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-38e76f619cf091d8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-3a65d9d148c47c1b",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-49127a60b47303b2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5a414eb99f4acd34",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-6090d724dbefb801",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-678c7336a3e8ddbf",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-88638a9ebdcf5104",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-9738abca84a0f93c",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a70710e51100bb3e",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-abb414b6a64443ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-b295430de159e45d",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-bac3b3ccf2691029",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-be0becbf80071b00",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-c95387e5fb42b900",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e74d4b1294738809",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e89eabac052e98b5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed11c60aa648fe6f",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed994f841dc97df2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              }
+            ],
+            "visited_states": 1
+          },
+          "mapper": "regex-repository-map",
+          "value_facts": [
+            {
+              "capacity_elements": null,
+              "initializer": "(struct test_params *)ping_buf",
+              "kind": "declaration",
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "params",
+              "type": "struct test_params *"
+            },
+            {
+              "allocator": "malloc",
+              "expression": "size + sizeof(struct test_params)",
+              "kind": "allocation",
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-allocation",
+              "symbol": "ping_buf"
+            }
+          ]
+        },
+        "independent_origin_count": 1,
         "judge_reporter": {
           "backend": "codex-cli",
           "cached": false,
           "decision": {
-            "confidence": 0.97,
+            "confidence": 0.94,
             "disposition": "defer",
-            "finding_id": "SAST-2B3FA4140454",
-            "rationale": "The sink copies into a fixed 256-byte destination with no shown length barrier, but the source length and attacker control are unverified. The required overflow condition therefore remains incomplete.",
-            "severity": "high",
-            "summary": "Defer pending proof that override_value can exceed 255 bytes."
+            "finding_id": "SAST-90C3BE5C4A36",
+            "rationale": "The local allocation-failure path is supported, but validation marks the path incomplete because caller invocation reachability and parameter bindings are unresolved.",
+            "severity": "medium",
+            "summary": "Potential null dereference after unchecked allocation failure."
           },
           "mocked": false,
           "model": "gpt-5.6-luna",
-          "response_id": "019feb7d-f30d-7553-9fbf-0f38f7a53fa4"
+          "response_id": "019fec77-5f32-7550-9f84-65a2716156e0"
         },
         "judge_routing": {
           "ai_available": true,
           "high_uncertainty_threshold": 0.35,
-          "mode": "conditional",
+          "mode": "always",
           "reasons": [
-            "validator_needs_review"
+            "always_judge_baseline"
           ],
           "route": true
         },
-        "producer_severity": "ERROR",
+        "producer_severity": "warning",
         "repository_specification": {
           "candidate_generated": false,
           "focus_kind": true,
-          "matched_sink_evidence": true
+          "matched_sink_evidence": false
         },
         "selected_batch_refs": [
-          "batch-ddd3637cda8ec0c7"
-        ],
-        "tracked_value": "override_value"
+          "batch-820562ea1ac71695"
+        ]
       },
       "origins": [
-        "semgrep-ce",
-        "rg-specification"
+        "cppcheck"
       ],
       "path": [
         {
           "location": {
-            "column": 7,
-            "function": "dtoverlay_foreach_override_target",
-            "line": 1859,
-            "path": "helpers/dtoverlay/dtoverlay.c"
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
           },
           "step": 1
         },
         {
           "location": {
-            "column": 43,
-            "line": 1859,
-            "path": "helpers/dtoverlay/dtoverlay.c"
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
           },
           "step": 2
+        },
+        {
+          "location": {
+            "column": 31,
+            "line": 946,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 3
+        },
+        {
+          "location": {
+            "column": 5,
+            "function": "do_ping_test",
+            "line": 953,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 4
         }
       ],
       "required_conditions": [
-        "the source exceeds the destination capacity"
+        "the pointer remains null on the dereference path"
       ],
       "schema_version": "1.0.0",
-      "severity": "high",
+      "severity": "medium",
       "sink": {
         "location": {
-          "column": 7,
-          "function": "dtoverlay_foreach_override_target",
-          "line": 1859,
-          "path": "helpers/dtoverlay/dtoverlay.c"
+          "column": 5,
+          "function": "do_ping_test",
+          "line": 953,
+          "path": "interface/vchiq_arm/vchiq_test.c"
         },
         "reached": true,
-        "symbol": "strcpy"
+        "symbol": "pointer-dereference"
       },
-      "source": null,
+      "source": {
+        "external": false,
+        "kind": "null-state",
+        "location": {
+          "column": 27,
+          "line": 945,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "symbol": "params"
+      },
       "status": "needs-review",
-      "title": "Unbounded copy",
-      "uncertainty": 0.03,
+      "title": "Possible null dereference",
+      "uncertainty": 0.06,
       "validation": {
         "agent_role": "path_validator",
         "assumptions": [
-          "Validation is limited to the supplied bounded evidence."
+          "Validation is limited to the supplied bounded function summary and Explorer output.",
+          "Caller invocation reachability is unresolved due missing parameter bindings."
         ],
         "backend": "codex-cli",
         "barrier_effective": false,
         "cached": false,
         "checked_conditions": [
           {
-            "condition": "the source exceeds the destination capacity",
-            "evidence": "The source length is not constrained in the supplied summary, but whether override_value exceeds 255 bytes is explicitly unresolved.",
-            "state": "unknown"
+            "condition": "the pointer remains null on the dereference path",
+            "evidence": "If malloc fails at line 945, ping_buf and params remain NULL through line 953; no null check, demand, exit, or equivalent barrier intervenes.",
+            "state": "satisfied"
           }
         ],
         "high_uncertainty_threshold": 0.65,
@@ -643,50 +413,3381 @@
         "model": "gpt-5.6-luna",
         "model_verdict": "needs-review",
         "path_complete": false,
-        "rationale": "The strcpy sink is reached with override_value into a fixed 256-byte destination, and no length barrier is shown. However, attacker control and whether the value exceeds destination capacity are unverified, so the finding requires review.",
+        "rationale": "The bounded body shows malloc may return NULL, params is assigned from that result, and *params is dereferenced at line 953 without an intervening null check or terminating barrier. The local path is therefore reachable under allocation failure, but caller reachability is unresolved, so the overall verdict needs review.",
         "reasons": [
           "dangerous_sink_reached"
         ],
-        "response_id": "019feb7d-23f9-7750-989d-346634fe29eb",
+        "response_id": "019fec75-654a-7a50-b206-e4d2d9f07a9f",
         "route": true,
         "semantic_gate": {
           "passed": true,
           "reasons": []
         },
         "sink_reachable": true,
-        "source_control": "external-unproven",
+        "source_control": "not-external",
         "usage": {
           "cached_input_tokens": 0,
-          "input_tokens": 18991,
-          "output_tokens": 297,
-          "reasoning_output_tokens": 141,
-          "total_tokens": 19288
+          "input_tokens": 19235,
+          "output_tokens": 420,
+          "reasoning_output_tokens": 220,
+          "total_tokens": 19655
+        },
+        "verdict": "needs-review"
+      }
+    },
+    {
+      "barriers": [],
+      "confidence": 0.88,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 4,
+              "function": "do_ping_test",
+              "line": 955,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 31,
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            }
+          ],
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
+          "producer": "cppcheck",
+          "rule_id": "nullPointerOutOfMemory",
+          "trace": [
+            {
+              "location": {
+                "column": 4,
+                "line": 955,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Null pointer dereference"
+            },
+            {
+              "location": {
+                "column": 31,
+                "line": 946,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "params is assigned '(struct test_params*)ping_buf' here."
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assuming allocation function fails"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "2571ac645029006cf31fae0db03ea03fbab26a484ebb07d8e42c8371f2adda27",
+      "id": "SAST-2571AC645029",
+      "kind": "null-dereference",
+      "location": {
+        "column": 4,
+        "function": "do_ping_test",
+        "line": 955,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "metadata": {
+        "candidate_explorer": {
+          "analysis": {
+            "barrier_effective": false,
+            "confidence": 0.95,
+            "evidence": [
+              "malloc(size + sizeof(struct test_params)) may return NULL at line 945.",
+              "params is directly cast from ping_buf at line 946 without a null check.",
+              "params is dereferenced at lines 953-955 and subsequently throughout the function.",
+              "No effective null-check, demand, exit, or other barrier appears before the first dereference."
+            ],
+            "hypothesis": "If malloc fails, ping_buf and params are NULL, and the first write through params at line 953 causes a null-pointer dereference; the reported line 955 is on the same unchecked path.",
+            "path_complete": false,
+            "security_facts": [
+              "The null state originates from possible malloc failure, not directly from attacker-controlled data.",
+              "The bounded function body provides a complete local path to the dereference, but caller context and invocation conditions are unresolved.",
+              "size may affect allocation size, but external or attacker control of it is not established."
+            ],
+            "sink_reached": true,
+            "source_control": "external-unproven",
+            "tracked_value": "params",
+            "unresolved_edges": [
+              "Caller context is bounded and does not establish how do_ping_test is invoked.",
+              "No caller parameter binding is available for the tracked value."
+            ]
+          },
+          "backend": "codex-cli",
+          "cached": false,
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec74-02bb-7112-9996-965d40f2d3f4"
+        },
+        "deterministic_graph_evidence": {
+          "analysis_context_id": "e28b74bda4a6531f",
+          "bounded": true,
+          "caller_trace": {
+            "max_depth": 4,
+            "seed_function_id": "fn-086ccf1d6fcd28cc",
+            "seed_tracked_value": "params",
+            "traces": [],
+            "unresolved": [
+              {
+                "edge_id": "edge-0529f098ea5235ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-0bb75a7b50c87df8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-106dcb60c6550cf5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-38e76f619cf091d8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-3a65d9d148c47c1b",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-49127a60b47303b2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5a414eb99f4acd34",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-6090d724dbefb801",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-678c7336a3e8ddbf",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-88638a9ebdcf5104",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-9738abca84a0f93c",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a70710e51100bb3e",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-abb414b6a64443ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-b295430de159e45d",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-bac3b3ccf2691029",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-be0becbf80071b00",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-c95387e5fb42b900",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e74d4b1294738809",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e89eabac052e98b5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed11c60aa648fe6f",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed994f841dc97df2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              }
+            ],
+            "visited_states": 1
+          },
+          "mapper": "regex-repository-map",
+          "value_facts": [
+            {
+              "capacity_elements": null,
+              "initializer": "(struct test_params *)ping_buf",
+              "kind": "declaration",
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "params",
+              "type": "struct test_params *"
+            },
+            {
+              "allocator": "malloc",
+              "expression": "size + sizeof(struct test_params)",
+              "kind": "allocation",
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-allocation",
+              "symbol": "ping_buf"
+            }
+          ]
+        },
+        "independent_origin_count": 1,
+        "judge_reporter": {
+          "backend": "codex-cli",
+          "cached": false,
+          "decision": {
+            "confidence": 0.88,
+            "disposition": "defer",
+            "finding_id": "SAST-2571AC645029",
+            "rationale": "The local null state and missing barrier are established, but validation marks the overall path incomplete because caller reachability is unresolved.",
+            "severity": "medium",
+            "summary": "Potential null dereference after unchecked allocation failure."
+          },
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec77-5f32-7550-9f84-65a2716156e0"
+        },
+        "judge_routing": {
+          "ai_available": true,
+          "high_uncertainty_threshold": 0.35,
+          "mode": "always",
+          "reasons": [
+            "always_judge_baseline"
+          ],
+          "route": true
+        },
+        "producer_severity": "warning",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": false
+        },
+        "selected_batch_refs": [
+          "batch-820562ea1ac71695"
+        ]
+      },
+      "origins": [
+        "cppcheck"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 2
+        },
+        {
+          "location": {
+            "column": 31,
+            "line": 946,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 3
+        },
+        {
+          "location": {
+            "column": 4,
+            "function": "do_ping_test",
+            "line": 955,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 4
+        }
+      ],
+      "required_conditions": [
+        "the pointer remains null on the dereference path"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "medium",
+      "sink": {
+        "location": {
+          "column": 4,
+          "function": "do_ping_test",
+          "line": 955,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "reached": true,
+        "symbol": "pointer-dereference"
+      },
+      "source": {
+        "external": false,
+        "kind": "null-state",
+        "location": {
+          "column": 27,
+          "line": 945,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "symbol": "params"
+      },
+      "status": "needs-review",
+      "title": "Possible null dereference",
+      "uncertainty": 0.12,
+      "validation": {
+        "agent_role": "path_validator",
+        "assumptions": [
+          "The function can be invoked and malloc failure is feasible."
+        ],
+        "backend": "codex-cli",
+        "barrier_effective": false,
+        "cached": false,
+        "checked_conditions": [
+          {
+            "condition": "the pointer remains null on the dereference path",
+            "evidence": "malloc failure leaves ping_buf and params NULL, and no effective barrier occurs before the first dereference at line 953.",
+            "state": "satisfied"
+          }
+        ],
+        "high_uncertainty_threshold": 0.65,
+        "mocked": false,
+        "model": "gpt-5.6-luna",
+        "model_verdict": "confirmed",
+        "path_complete": false,
+        "rationale": "malloc may return NULL at line 945, params receives that value at line 946, and params is dereferenced at line 953 before any null-check, demand, exit, or equivalent barrier. Caller binding is unresolved, so the routed path is not complete, but the local null-dereference path is established.",
+        "reasons": [
+          "dangerous_sink_reached"
+        ],
+        "response_id": "019fec74-3642-7121-8959-c8e55f3d686e",
+        "route": true,
+        "semantic_gate": {
+          "passed": false,
+          "reasons": [
+            "path_incomplete"
+          ]
+        },
+        "sink_reachable": true,
+        "source_control": "not-external",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 19432,
+          "output_tokens": 533,
+          "reasoning_output_tokens": 352,
+          "total_tokens": 19965
         },
         "verdict": "needs-review"
       }
     }
   ],
   "dropped_findings": [],
-  "findings": [],
+  "findings": [
+    {
+      "barriers": [],
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 4,
+              "function": "do_ping_test",
+              "line": 954,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 31,
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            }
+          ],
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
+          "producer": "cppcheck",
+          "rule_id": "nullPointerOutOfMemory",
+          "trace": [
+            {
+              "location": {
+                "column": 4,
+                "line": 954,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Null pointer dereference"
+            },
+            {
+              "location": {
+                "column": 31,
+                "line": 946,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "params is assigned '(struct test_params*)ping_buf' here."
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assuming allocation function fails"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "af34588bca42aff987402686142b69cd93796b2a9a1d1a1f8b185025c257a7f6",
+      "id": "SAST-AF34588BCA42",
+      "kind": "null-dereference",
+      "location": {
+        "column": 4,
+        "function": "do_ping_test",
+        "line": 954,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "metadata": {
+        "candidate_explorer": {
+          "analysis": {
+            "barrier_effective": false,
+            "confidence": 0.98,
+            "evidence": [
+              "malloc at line 945 may return NULL; no null check is present before params is initialized and dereferenced.",
+              "params is dereferenced at lines 953-955, with the reported sink at line 954.",
+              "The supplied bounded function body includes the allocation-to-dereference path completely."
+            ],
+            "hypothesis": "If malloc(size + sizeof(struct test_params)) returns NULL, params remains NULL and params->magic at line 954 causes a null-pointer dereference.",
+            "path_complete": true,
+            "security_facts": [
+              "The tracked value is params, initialized from ping_buf returned by malloc.",
+              "No explicit null-check, demand, exit, or other effective barrier protects the dereference.",
+              "The tracked null state is not attacker-controlled; external control of size and invocation context is unproven."
+            ],
+            "sink_reached": true,
+            "source_control": "not-external",
+            "tracked_value": "params",
+            "unresolved_edges": [
+              "Caller bindings and invocation conditions are unavailable; external control of size, async, oneway, and iters is unproven.",
+              "The allocator failure feasibility under runtime resource conditions is not established beyond the modeled malloc-failure path."
+            ]
+          },
+          "backend": "codex-cli",
+          "cached": false,
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec75-a326-78c3-9e12-a0a701d2622e"
+        },
+        "deterministic_graph_evidence": {
+          "analysis_context_id": "e28b74bda4a6531f",
+          "bounded": true,
+          "caller_trace": {
+            "max_depth": 4,
+            "seed_function_id": "fn-086ccf1d6fcd28cc",
+            "seed_tracked_value": "params",
+            "traces": [],
+            "unresolved": [
+              {
+                "edge_id": "edge-0529f098ea5235ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-0bb75a7b50c87df8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-106dcb60c6550cf5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-38e76f619cf091d8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-3a65d9d148c47c1b",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-49127a60b47303b2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5a414eb99f4acd34",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-6090d724dbefb801",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-678c7336a3e8ddbf",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-88638a9ebdcf5104",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-9738abca84a0f93c",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a70710e51100bb3e",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-abb414b6a64443ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-b295430de159e45d",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-bac3b3ccf2691029",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-be0becbf80071b00",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-c95387e5fb42b900",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e74d4b1294738809",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e89eabac052e98b5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed11c60aa648fe6f",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed994f841dc97df2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              }
+            ],
+            "visited_states": 1
+          },
+          "mapper": "regex-repository-map",
+          "value_facts": [
+            {
+              "capacity_elements": null,
+              "initializer": "(struct test_params *)ping_buf",
+              "kind": "declaration",
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "params",
+              "type": "struct test_params *"
+            },
+            {
+              "allocator": "malloc",
+              "expression": "size + sizeof(struct test_params)",
+              "kind": "allocation",
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-allocation",
+              "symbol": "ping_buf"
+            }
+          ]
+        },
+        "independent_origin_count": 1,
+        "judge_reporter": {
+          "backend": "codex-cli",
+          "cached": false,
+          "decision": {
+            "confidence": 0.98,
+            "disposition": "report",
+            "finding_id": "SAST-AF34588BCA42",
+            "rationale": "The supplied complete trace shows malloc can return NULL, params aliases it, and params is dereferenced without an effective null check or terminating barrier.",
+            "severity": "medium",
+            "summary": "Null dereference of unchecked malloc result."
+          },
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec77-5f32-7550-9f84-65a2716156e0"
+        },
+        "judge_routing": {
+          "ai_available": true,
+          "high_uncertainty_threshold": 0.35,
+          "mode": "always",
+          "reasons": [
+            "always_judge_baseline"
+          ],
+          "route": true
+        },
+        "producer_severity": "warning",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": false
+        },
+        "selected_batch_refs": [
+          "batch-820562ea1ac71695"
+        ]
+      },
+      "origins": [
+        "cppcheck"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 2
+        },
+        {
+          "location": {
+            "column": 31,
+            "line": 946,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 3
+        },
+        {
+          "location": {
+            "column": 4,
+            "function": "do_ping_test",
+            "line": 954,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 4
+        }
+      ],
+      "required_conditions": [
+        "the pointer remains null on the dereference path"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "medium",
+      "sink": {
+        "location": {
+          "column": 4,
+          "function": "do_ping_test",
+          "line": 954,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "reached": true,
+        "symbol": "pointer-dereference"
+      },
+      "source": {
+        "external": false,
+        "kind": "null-state",
+        "location": {
+          "column": 27,
+          "line": 945,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "symbol": "params"
+      },
+      "status": "confirmed",
+      "title": "Possible null dereference",
+      "uncertainty": 0.02,
+      "validation": {
+        "agent_role": "path_validator",
+        "assumptions": [
+          "Validation is limited to the supplied bounded function and explorer evidence.",
+          "Caller control and real-world allocator-failure feasibility are not established."
+        ],
+        "backend": "codex-cli",
+        "barrier_effective": false,
+        "cached": false,
+        "checked_conditions": [
+          {
+            "condition": "the pointer remains null on the dereference path",
+            "evidence": "The modeled malloc-failure path leaves ping_buf and params NULL, with no intervening null check before params->magic is evaluated.",
+            "state": "satisfied"
+          }
+        ],
+        "high_uncertainty_threshold": 0.65,
+        "mocked": false,
+        "model": "gpt-5.6-luna",
+        "model_verdict": "confirmed",
+        "path_complete": true,
+        "rationale": "malloc may return NULL at line 945; params is assigned that value and dereferenced at lines 953-955, including the reported sink at line 954. No effective null check, demand, exit, or other barrier intervenes. The null state is not attacker-controlled based on the supplied evidence.",
+        "reasons": [
+          "dangerous_sink_reached"
+        ],
+        "response_id": "019fec75-d673-7f20-a124-c26bbe2a899b",
+        "route": true,
+        "semantic_gate": {
+          "passed": true,
+          "reasons": []
+        },
+        "sink_reachable": true,
+        "source_control": "not-external",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 21525,
+          "output_tokens": 609,
+          "reasoning_output_tokens": 415,
+          "total_tokens": 22134
+        },
+        "verdict": "confirmed"
+      }
+    },
+    {
+      "barriers": [],
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 74,
+              "function": "do_ping_test",
+              "line": 959,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 31,
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            }
+          ],
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
+          "producer": "cppcheck",
+          "rule_id": "nullPointerOutOfMemory",
+          "trace": [
+            {
+              "location": {
+                "column": 74,
+                "line": 959,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Null pointer dereference"
+            },
+            {
+              "location": {
+                "column": 31,
+                "line": 946,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "params is assigned '(struct test_params*)ping_buf' here."
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assuming allocation function fails"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "17bf19e31f1fc7bb72800b11672c50cde465d1b45a40a9c962e7dd426569a685",
+      "id": "SAST-17BF19E31F1F",
+      "kind": "null-dereference",
+      "location": {
+        "column": 74,
+        "function": "do_ping_test",
+        "line": 959,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "metadata": {
+        "candidate_explorer": {
+          "analysis": {
+            "barrier_effective": false,
+            "confidence": 0.98,
+            "evidence": [
+              "malloc may return NULL at line 945 and params aliases ping_buf at line 946.",
+              "params is dereferenced at line 953 before the reported line 959, with no null check or terminating barrier.",
+              "The reported dereference of params->client_message_quota at line 959 is reachable on the supplied function path."
+            ],
+            "hypothesis": "Possible null pointer dereference of params when malloc fails.",
+            "path_complete": true,
+            "security_facts": [
+              "No explicit null check for ping_buf or params is present in the bounded function.",
+              "The same potentially null params value is dereferenced at multiple earlier and later statements.",
+              "The allocation size depends on size, but external control of size is not established by the supplied evidence."
+            ],
+            "sink_reached": true,
+            "source_control": "not-external",
+            "tracked_value": "params",
+            "unresolved_edges": [
+              "Caller bindings for do_ping_test are unresolved; external control of its inputs is not established.",
+              "The exact null-handling behavior of downstream VCHIQ APIs is not validated, though the local C dereferences are explicit."
+            ]
+          },
+          "backend": "codex-cli",
+          "cached": false,
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec73-a708-7581-b3fd-9768bf069b3f"
+        },
+        "deterministic_graph_evidence": {
+          "analysis_context_id": "e28b74bda4a6531f",
+          "bounded": true,
+          "caller_trace": {
+            "max_depth": 4,
+            "seed_function_id": "fn-086ccf1d6fcd28cc",
+            "seed_tracked_value": "params",
+            "traces": [],
+            "unresolved": [
+              {
+                "edge_id": "edge-0529f098ea5235ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-0bb75a7b50c87df8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-106dcb60c6550cf5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-38e76f619cf091d8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-3a65d9d148c47c1b",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-49127a60b47303b2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5a414eb99f4acd34",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-6090d724dbefb801",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-678c7336a3e8ddbf",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-88638a9ebdcf5104",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-9738abca84a0f93c",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a70710e51100bb3e",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-abb414b6a64443ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-b295430de159e45d",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-bac3b3ccf2691029",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-be0becbf80071b00",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-c95387e5fb42b900",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e74d4b1294738809",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e89eabac052e98b5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed11c60aa648fe6f",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed994f841dc97df2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              }
+            ],
+            "visited_states": 1
+          },
+          "mapper": "regex-repository-map",
+          "value_facts": [
+            {
+              "capacity_elements": null,
+              "initializer": "(struct test_params *)ping_buf",
+              "kind": "declaration",
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "params",
+              "type": "struct test_params *"
+            },
+            {
+              "allocator": "malloc",
+              "expression": "size + sizeof(struct test_params)",
+              "kind": "allocation",
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-allocation",
+              "symbol": "ping_buf"
+            }
+          ]
+        },
+        "independent_origin_count": 1,
+        "judge_reporter": {
+          "backend": "codex-cli",
+          "cached": false,
+          "decision": {
+            "confidence": 0.98,
+            "disposition": "report",
+            "finding_id": "SAST-17BF19E31F1F",
+            "rationale": "The complete trace establishes that params remains NULL after allocation failure and is dereferenced at the reported sink without a null check or terminating barrier.",
+            "severity": "medium",
+            "summary": "Null dereference of unchecked malloc result."
+          },
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec77-5f32-7550-9f84-65a2716156e0"
+        },
+        "judge_routing": {
+          "ai_available": true,
+          "high_uncertainty_threshold": 0.35,
+          "mode": "always",
+          "reasons": [
+            "always_judge_baseline"
+          ],
+          "route": true
+        },
+        "producer_severity": "warning",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": false
+        },
+        "selected_batch_refs": [
+          "batch-820562ea1ac71695"
+        ]
+      },
+      "origins": [
+        "cppcheck"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 2
+        },
+        {
+          "location": {
+            "column": 31,
+            "line": 946,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 3
+        },
+        {
+          "location": {
+            "column": 74,
+            "function": "do_ping_test",
+            "line": 959,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 4
+        }
+      ],
+      "required_conditions": [
+        "the pointer remains null on the dereference path"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "medium",
+      "sink": {
+        "location": {
+          "column": 74,
+          "function": "do_ping_test",
+          "line": 959,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "reached": true,
+        "symbol": "pointer-dereference"
+      },
+      "source": {
+        "external": false,
+        "kind": "null-state",
+        "location": {
+          "column": 27,
+          "line": 945,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "symbol": "params"
+      },
+      "status": "confirmed",
+      "title": "Possible null dereference",
+      "uncertainty": 0.02,
+      "validation": {
+        "agent_role": "path_validator",
+        "assumptions": [
+          "malloc may return NULL under allocation failure."
+        ],
+        "backend": "codex-cli",
+        "barrier_effective": false,
+        "cached": false,
+        "checked_conditions": [
+          {
+            "condition": "the pointer remains null on the dereference path",
+            "evidence": "If malloc returns NULL at line 945, params aliases NULL at line 946 and remains unchecked before dereferences at lines 953 and 959.",
+            "state": "satisfied"
+          }
+        ],
+        "high_uncertainty_threshold": 0.65,
+        "mocked": false,
+        "model": "gpt-5.6-luna",
+        "model_verdict": "confirmed",
+        "path_complete": true,
+        "rationale": "The bounded function assigns malloc's result to params without a null check or terminating barrier, then dereferences params at line 953 and again at the reported sink at line 959. Caller bindings and attacker control are unresolved, but they are not required to establish this local null-dereference path.",
+        "reasons": [
+          "dangerous_sink_reached"
+        ],
+        "response_id": "019fec73-d5b8-7943-941c-17edebecfaac",
+        "route": true,
+        "semantic_gate": {
+          "passed": true,
+          "reasons": []
+        },
+        "sink_reachable": true,
+        "source_control": "not-external",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 21510,
+          "output_tokens": 346,
+          "reasoning_output_tokens": 167,
+          "total_tokens": 21856
+        },
+        "verdict": "confirmed"
+      }
+    },
+    {
+      "barriers": [],
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 7,
+              "function": "do_ping_test",
+              "line": 983,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 31,
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            }
+          ],
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
+          "producer": "cppcheck",
+          "rule_id": "nullPointerOutOfMemory",
+          "trace": [
+            {
+              "location": {
+                "column": 7,
+                "line": 983,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Null pointer dereference"
+            },
+            {
+              "location": {
+                "column": 31,
+                "line": 946,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "params is assigned '(struct test_params*)ping_buf' here."
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 945,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assuming allocation function fails"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "73ea5c6011e0d5400a8d9b384861765deae592d994a5aeccdf495e00047b0da7",
+      "id": "SAST-73EA5C6011E0",
+      "kind": "null-dereference",
+      "location": {
+        "column": 7,
+        "function": "do_ping_test",
+        "line": 983,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "metadata": {
+        "candidate_explorer": {
+          "analysis": {
+            "barrier_effective": false,
+            "confidence": 0.98,
+            "evidence": [
+              "malloc result ping_buf is assigned to params without a null check at lines 945-946.",
+              "params is dereferenced at line 953, before the reported line 983, and again at line 983.",
+              "No vcos_demand, exit, or other barrier/check appears on the supplied path."
+            ],
+            "hypothesis": "If malloc returns NULL, params remains NULL and is dereferenced, causing a null-pointer dereference.",
+            "path_complete": true,
+            "security_facts": [
+              "The tracked value params is locally derived from malloc and is not itself proven attacker-controlled.",
+              "The supplied function body is complete for the analyzed local path.",
+              "The allocation expression depends on size, but external control of size is not established."
+            ],
+            "sink_reached": true,
+            "source_control": "not-external",
+            "tracked_value": "params",
+            "unresolved_edges": [
+              "Caller context is unresolved; no parameter binding was available.",
+              "Exact behavior of downstream VCHIQ APIs was not validated, though the direct dereferences are sufficient."
+            ]
+          },
+          "backend": "codex-cli",
+          "cached": false,
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec74-d005-7262-a74e-4a90677983df"
+        },
+        "deterministic_graph_evidence": {
+          "analysis_context_id": "e28b74bda4a6531f",
+          "bounded": true,
+          "caller_trace": {
+            "max_depth": 4,
+            "seed_function_id": "fn-086ccf1d6fcd28cc",
+            "seed_tracked_value": "params",
+            "traces": [],
+            "unresolved": [
+              {
+                "edge_id": "edge-0529f098ea5235ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-0bb75a7b50c87df8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-106dcb60c6550cf5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-38e76f619cf091d8",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-3a65d9d148c47c1b",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-49127a60b47303b2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5a414eb99f4acd34",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-6090d724dbefb801",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-678c7336a3e8ddbf",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-88638a9ebdcf5104",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-9738abca84a0f93c",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a70710e51100bb3e",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-abb414b6a64443ff",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-b295430de159e45d",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-bac3b3ccf2691029",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-be0becbf80071b00",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-c95387e5fb42b900",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e74d4b1294738809",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e89eabac052e98b5",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed11c60aa648fe6f",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ed994f841dc97df2",
+                "function_id": "fn-086ccf1d6fcd28cc",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              }
+            ],
+            "visited_states": 1
+          },
+          "mapper": "regex-repository-map",
+          "value_facts": [
+            {
+              "capacity_elements": null,
+              "initializer": "(struct test_params *)ping_buf",
+              "kind": "declaration",
+              "line": 946,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "params",
+              "type": "struct test_params *"
+            },
+            {
+              "allocator": "malloc",
+              "expression": "size + sizeof(struct test_params)",
+              "kind": "allocation",
+              "line": 945,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-allocation",
+              "symbol": "ping_buf"
+            }
+          ]
+        },
+        "independent_origin_count": 1,
+        "judge_reporter": {
+          "backend": "codex-cli",
+          "cached": false,
+          "decision": {
+            "confidence": 0.98,
+            "disposition": "report",
+            "finding_id": "SAST-73EA5C6011E0",
+            "rationale": "The complete intra-function path shows malloc failure leaves params NULL and no effective barrier precedes the dereference at line 983.",
+            "severity": "medium",
+            "summary": "Null dereference of unchecked malloc result."
+          },
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec77-5f32-7550-9f84-65a2716156e0"
+        },
+        "judge_routing": {
+          "ai_available": true,
+          "high_uncertainty_threshold": 0.35,
+          "mode": "always",
+          "reasons": [
+            "always_judge_baseline"
+          ],
+          "route": true
+        },
+        "producer_severity": "warning",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": false
+        },
+        "selected_batch_refs": [
+          "batch-820562ea1ac71695"
+        ]
+      },
+      "origins": [
+        "cppcheck"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 27,
+            "line": 945,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 2
+        },
+        {
+          "location": {
+            "column": 31,
+            "line": 946,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 3
+        },
+        {
+          "location": {
+            "column": 7,
+            "function": "do_ping_test",
+            "line": 983,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 4
+        }
+      ],
+      "required_conditions": [
+        "the pointer remains null on the dereference path"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "medium",
+      "sink": {
+        "location": {
+          "column": 7,
+          "function": "do_ping_test",
+          "line": 983,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "reached": true,
+        "symbol": "pointer-dereference"
+      },
+      "source": {
+        "external": false,
+        "kind": "null-state",
+        "location": {
+          "column": 27,
+          "line": 945,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "symbol": "params"
+      },
+      "status": "confirmed",
+      "title": "Possible null dereference",
+      "uncertainty": 0.02,
+      "validation": {
+        "agent_role": "path_validator",
+        "assumptions": [
+          "malloc may return NULL on allocation failure."
+        ],
+        "backend": "codex-cli",
+        "barrier_effective": false,
+        "cached": false,
+        "checked_conditions": [
+          {
+            "condition": "the pointer remains null on the dereference path",
+            "evidence": "If malloc returns NULL, ping_buf and params remain NULL; no null check or terminating barrier occurs before the direct dereference at line 983.",
+            "state": "satisfied"
+          }
+        ],
+        "high_uncertainty_threshold": 0.65,
+        "mocked": false,
+        "model": "gpt-5.6-luna",
+        "model_verdict": "confirmed",
+        "path_complete": true,
+        "rationale": "The malloc result is cast to params without a null check, and params is directly dereferenced at lines 953 and 983. No supplied barrier prevents execution when allocation fails. The issue is not dependent on attacker control.",
+        "reasons": [
+          "dangerous_sink_reached"
+        ],
+        "response_id": "019fec75-058e-7660-b708-662449300be8",
+        "route": true,
+        "semantic_gate": {
+          "passed": true,
+          "reasons": []
+        },
+        "sink_reachable": true,
+        "source_control": "not-external",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 19401,
+          "output_tokens": 336,
+          "reasoning_output_tokens": 173,
+          "total_tokens": 19737
+        },
+        "verdict": "confirmed"
+      }
+    },
+    {
+      "barriers": [],
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 5,
+              "function": "do_vchi_ping_test",
+              "line": 1068,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 31,
+              "line": 1063,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            }
+          ],
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
+          "producer": "cppcheck",
+          "rule_id": "nullPointerOutOfMemory",
+          "trace": [
+            {
+              "location": {
+                "column": 5,
+                "line": 1068,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Null pointer dereference"
+            },
+            {
+              "location": {
+                "column": 31,
+                "line": 1063,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "params is assigned '(struct test_params*)ping_buf' here."
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 1061,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 1061,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assuming allocation function fails"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "c34e48df9ca6c226cf7ce29741aa5b37ad8bfec56130984449c18d111f300f3a",
+      "id": "SAST-C34E48DF9CA6",
+      "kind": "null-dereference",
+      "location": {
+        "column": 5,
+        "function": "do_vchi_ping_test",
+        "line": 1068,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "metadata": {
+        "candidate_explorer": {
+          "analysis": {
+            "barrier_effective": false,
+            "confidence": 0.98,
+            "evidence": [
+              "malloc(size + sizeof(struct test_params)) assigns ping_buf without a null check at line 1061.",
+              "params is directly derived from ping_buf at line 1063.",
+              "*params = g_params at line 1068 dereferences params immediately after allocation.",
+              "No null-check, demand, exit, or other effective barrier appears before the dereference."
+            ],
+            "hypothesis": "If malloc returns NULL, params remains NULL and the immediate dereference at line 1068 can cause a null-pointer dereference.",
+            "path_complete": true,
+            "security_facts": [
+              "The tracked value is a heap allocation result, not externally supplied data.",
+              "The dereference occurs on the allocation-failure path within the supplied function body.",
+              "The function later performs additional params dereferences, but the first dereference at line 1068 is sufficient."
+            ],
+            "sink_reached": true,
+            "source_control": "not-external",
+            "tracked_value": "params",
+            "unresolved_edges": [
+              "Caller context is bounded and has unresolved no_parameter_binding edges; callers and invocation conditions were not supplied.",
+              "The exact runtime behavior of malloc failure handling and platform APIs is not established beyond the shown code."
+            ]
+          },
+          "backend": "codex-cli",
+          "cached": false,
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec76-2572-7552-abf3-f73ef9776003"
+        },
+        "deterministic_graph_evidence": {
+          "analysis_context_id": "e28b74bda4a6531f",
+          "bounded": true,
+          "caller_trace": {
+            "max_depth": 4,
+            "seed_function_id": "fn-b03ec1e474ad70d3",
+            "seed_tracked_value": "params",
+            "traces": [],
+            "unresolved": [
+              {
+                "edge_id": "edge-0b8c10ecabc2cb5b",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-147e0133882735de",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-1af6cb0bd50aaeb3",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-1e858f05f3466dfb",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-334801c4c275cce6",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-3dc2d749c65e3b6d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-4952ef4e95bf7f23",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5a30801323646ec6",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5acd88af5266e6b8",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5cc513c29a4fed2d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-6e2cf6cebb1953f5",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-7164e72468949455",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a76974cd305807ba",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a91f969426e224a5",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-af0089990ba9eb6e",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-c06ba8951aa6922d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ceefee4b9afe7a95",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-d017171042270b9c",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-dc4d5fd83d496595",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e16d9fef5ac11478",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-fa10b3b3c5bb1b74",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              }
+            ],
+            "visited_states": 1
+          },
+          "mapper": "regex-repository-map",
+          "value_facts": [
+            {
+              "capacity_elements": 100,
+              "initializer": null,
+              "kind": "declaration",
+              "line": 1062,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "pong_buf",
+              "type": "char"
+            },
+            {
+              "capacity_elements": null,
+              "initializer": "(struct test_params *)ping_buf",
+              "kind": "declaration",
+              "line": 1063,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "params",
+              "type": "struct test_params *"
+            },
+            {
+              "allocator": "malloc",
+              "expression": "size + sizeof(struct test_params)",
+              "kind": "allocation",
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-allocation",
+              "symbol": "ping_buf"
+            }
+          ]
+        },
+        "independent_origin_count": 1,
+        "judge_reporter": {
+          "backend": "codex-cli",
+          "cached": false,
+          "decision": {
+            "confidence": 0.98,
+            "disposition": "report",
+            "finding_id": "SAST-C34E48DF9CA6",
+            "rationale": "The supplied complete trace shows params aliases a potentially NULL malloc result and is dereferenced immediately without a null check or exit barrier.",
+            "severity": "medium",
+            "summary": "Null dereference of unchecked malloc result."
+          },
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec77-5f32-7550-9f84-65a2716156e0"
+        },
+        "judge_routing": {
+          "ai_available": true,
+          "high_uncertainty_threshold": 0.35,
+          "mode": "always",
+          "reasons": [
+            "always_judge_baseline"
+          ],
+          "route": true
+        },
+        "producer_severity": "warning",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": false
+        },
+        "selected_batch_refs": [
+          "batch-820562ea1ac71695"
+        ]
+      },
+      "origins": [
+        "cppcheck"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 27,
+            "line": 1061,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 27,
+            "line": 1061,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 2
+        },
+        {
+          "location": {
+            "column": 31,
+            "line": 1063,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 3
+        },
+        {
+          "location": {
+            "column": 5,
+            "function": "do_vchi_ping_test",
+            "line": 1068,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 4
+        }
+      ],
+      "required_conditions": [
+        "the pointer remains null on the dereference path"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "medium",
+      "sink": {
+        "location": {
+          "column": 5,
+          "function": "do_vchi_ping_test",
+          "line": 1068,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "reached": true,
+        "symbol": "pointer-dereference"
+      },
+      "source": {
+        "external": false,
+        "kind": "null-state",
+        "location": {
+          "column": 27,
+          "line": 1061,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "symbol": "params"
+      },
+      "status": "confirmed",
+      "title": "Possible null dereference",
+      "uncertainty": 0.02,
+      "validation": {
+        "agent_role": "path_validator",
+        "assumptions": [],
+        "backend": "codex-cli",
+        "barrier_effective": false,
+        "cached": false,
+        "checked_conditions": [
+          {
+            "condition": "the pointer remains null on the dereference path",
+            "evidence": "The supplied trace assumes malloc fails, leaving ping_buf and therefore params NULL through the assignment at line 1063 until the dereference at line 1068.",
+            "state": "satisfied"
+          }
+        ],
+        "high_uncertainty_threshold": 0.65,
+        "mocked": false,
+        "model": "gpt-5.6-luna",
+        "model_verdict": "confirmed",
+        "path_complete": true,
+        "rationale": "malloc may return NULL; params is assigned directly from ping_buf, and *params is dereferenced immediately at line 1068 with no null check, demand, exit, or other effective barrier. Caller context is unnecessary to establish this local allocation-failure path.",
+        "reasons": [
+          "dangerous_sink_reached"
+        ],
+        "response_id": "019fec76-54a9-70f2-a299-52e165d61e28",
+        "route": true,
+        "semantic_gate": {
+          "passed": true,
+          "reasons": []
+        },
+        "sink_reachable": true,
+        "source_control": "not-external",
+        "usage": {
+          "cached_input_tokens": 9984,
+          "input_tokens": 20004,
+          "output_tokens": 307,
+          "reasoning_output_tokens": 141,
+          "total_tokens": 20311
+        },
+        "verdict": "confirmed"
+      }
+    },
+    {
+      "barriers": [],
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 4,
+              "function": "do_vchi_ping_test",
+              "line": 1069,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 31,
+              "line": 1063,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            }
+          ],
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
+          "producer": "cppcheck",
+          "rule_id": "nullPointerOutOfMemory",
+          "trace": [
+            {
+              "location": {
+                "column": 4,
+                "line": 1069,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Null pointer dereference"
+            },
+            {
+              "location": {
+                "column": 31,
+                "line": 1063,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "params is assigned '(struct test_params*)ping_buf' here."
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 1061,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 1061,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assuming allocation function fails"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "c96b00ac92f358f6f1c57b538965063a7c7b6172206da542165bcc8ce28067de",
+      "id": "SAST-C96B00AC92F3",
+      "kind": "null-dereference",
+      "location": {
+        "column": 4,
+        "function": "do_vchi_ping_test",
+        "line": 1069,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "metadata": {
+        "candidate_explorer": {
+          "analysis": {
+            "barrier_effective": false,
+            "confidence": 0.98,
+            "evidence": [
+              "malloc(size + sizeof(struct test_params)) assigns ping_buf without a null check at line 1061.",
+              "params aliases ping_buf at line 1063.",
+              "params is dereferenced at lines 1068-1069, so allocation failure reaches the sink."
+            ],
+            "hypothesis": "If malloc fails, params remains null and is dereferenced before any barrier or null check.",
+            "path_complete": true,
+            "security_facts": [
+              "The tracked value params originates from a malloc result cast to struct test_params *.",
+              "No explicit null check, demand, or exit barrier is present before the dereference.",
+              "The function summary is bounded to the complete local function body; caller behavior is not established."
+            ],
+            "sink_reached": true,
+            "source_control": "not-external",
+            "tracked_value": "params",
+            "unresolved_edges": [
+              "Caller context and parameter bindings are unavailable; external influence on size and allocation failure is not established."
+            ]
+          },
+          "backend": "codex-cli",
+          "cached": false,
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec76-7cb3-79b2-bd39-4e75da5007d5"
+        },
+        "deterministic_graph_evidence": {
+          "analysis_context_id": "e28b74bda4a6531f",
+          "bounded": true,
+          "caller_trace": {
+            "max_depth": 4,
+            "seed_function_id": "fn-b03ec1e474ad70d3",
+            "seed_tracked_value": "params",
+            "traces": [],
+            "unresolved": [
+              {
+                "edge_id": "edge-0b8c10ecabc2cb5b",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-147e0133882735de",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-1af6cb0bd50aaeb3",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-1e858f05f3466dfb",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-334801c4c275cce6",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-3dc2d749c65e3b6d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-4952ef4e95bf7f23",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5a30801323646ec6",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5acd88af5266e6b8",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5cc513c29a4fed2d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-6e2cf6cebb1953f5",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-7164e72468949455",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a76974cd305807ba",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a91f969426e224a5",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-af0089990ba9eb6e",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-c06ba8951aa6922d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ceefee4b9afe7a95",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-d017171042270b9c",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-dc4d5fd83d496595",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e16d9fef5ac11478",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-fa10b3b3c5bb1b74",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              }
+            ],
+            "visited_states": 1
+          },
+          "mapper": "regex-repository-map",
+          "value_facts": [
+            {
+              "capacity_elements": 100,
+              "initializer": null,
+              "kind": "declaration",
+              "line": 1062,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "pong_buf",
+              "type": "char"
+            },
+            {
+              "capacity_elements": null,
+              "initializer": "(struct test_params *)ping_buf",
+              "kind": "declaration",
+              "line": 1063,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "params",
+              "type": "struct test_params *"
+            },
+            {
+              "allocator": "malloc",
+              "expression": "size + sizeof(struct test_params)",
+              "kind": "allocation",
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-allocation",
+              "symbol": "ping_buf"
+            }
+          ]
+        },
+        "independent_origin_count": 1,
+        "judge_reporter": {
+          "backend": "codex-cli",
+          "cached": false,
+          "decision": {
+            "confidence": 0.98,
+            "disposition": "report",
+            "finding_id": "SAST-C96B00AC92F3",
+            "rationale": "The complete trace shows malloc failure leaves params NULL through the reported dereference, with no intervening null check or terminating barrier.",
+            "severity": "medium",
+            "summary": "Null dereference of unchecked malloc result."
+          },
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec77-5f32-7550-9f84-65a2716156e0"
+        },
+        "judge_routing": {
+          "ai_available": true,
+          "high_uncertainty_threshold": 0.35,
+          "mode": "always",
+          "reasons": [
+            "always_judge_baseline"
+          ],
+          "route": true
+        },
+        "producer_severity": "warning",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": false
+        },
+        "selected_batch_refs": [
+          "batch-820562ea1ac71695"
+        ]
+      },
+      "origins": [
+        "cppcheck"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 27,
+            "line": 1061,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 27,
+            "line": 1061,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 2
+        },
+        {
+          "location": {
+            "column": 31,
+            "line": 1063,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 3
+        },
+        {
+          "location": {
+            "column": 4,
+            "function": "do_vchi_ping_test",
+            "line": 1069,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 4
+        }
+      ],
+      "required_conditions": [
+        "the pointer remains null on the dereference path"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "medium",
+      "sink": {
+        "location": {
+          "column": 4,
+          "function": "do_vchi_ping_test",
+          "line": 1069,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "reached": true,
+        "symbol": "pointer-dereference"
+      },
+      "source": {
+        "external": false,
+        "kind": "null-state",
+        "location": {
+          "column": 27,
+          "line": 1061,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "symbol": "params"
+      },
+      "status": "confirmed",
+      "title": "Possible null dereference",
+      "uncertainty": 0.02,
+      "validation": {
+        "agent_role": "path_validator",
+        "assumptions": [
+          "malloc may return null on allocation failure."
+        ],
+        "backend": "codex-cli",
+        "barrier_effective": false,
+        "cached": false,
+        "checked_conditions": [
+          {
+            "condition": "the pointer remains null on the dereference path",
+            "evidence": "If malloc fails at line 1061, ping_buf and the aliased params pointer remain null through the dereferences at lines 1068-1069.",
+            "state": "satisfied"
+          }
+        ],
+        "high_uncertainty_threshold": 0.65,
+        "mocked": false,
+        "model": "gpt-5.6-luna",
+        "model_verdict": "confirmed",
+        "path_complete": true,
+        "rationale": "The bounded function assigns malloc's result to ping_buf, aliases it to params, and dereferences params at lines 1068-1069 before any null check, demand call, or exit barrier. The local path is complete; caller context is unresolved but is not required to establish this allocation-failure path.",
+        "reasons": [
+          "dangerous_sink_reached"
+        ],
+        "response_id": "019fec76-c423-7723-a302-e53e8cdfaedb",
+        "route": true,
+        "semantic_gate": {
+          "passed": true,
+          "reasons": []
+        },
+        "sink_reachable": true,
+        "source_control": "not-external",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 22052,
+          "output_tokens": 326,
+          "reasoning_output_tokens": 142,
+          "total_tokens": 22378
+        },
+        "verdict": "confirmed"
+      }
+    },
+    {
+      "barriers": [],
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 4,
+              "function": "do_vchi_ping_test",
+              "line": 1070,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 31,
+              "line": 1063,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            }
+          ],
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
+          "producer": "cppcheck",
+          "rule_id": "nullPointerOutOfMemory",
+          "trace": [
+            {
+              "location": {
+                "column": 4,
+                "line": 1070,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Null pointer dereference"
+            },
+            {
+              "location": {
+                "column": 31,
+                "line": 1063,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "params is assigned '(struct test_params*)ping_buf' here."
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 1061,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 1061,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assuming allocation function fails"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "f123a43619988c013d2cbbc97244b70ea0cece080372d4c4540bee519d5fb02b",
+      "id": "SAST-F123A4361998",
+      "kind": "null-dereference",
+      "location": {
+        "column": 4,
+        "function": "do_vchi_ping_test",
+        "line": 1070,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "metadata": {
+        "candidate_explorer": {
+          "analysis": {
+            "barrier_effective": false,
+            "confidence": 0.97,
+            "evidence": [
+              "malloc at line 1061 may return NULL.",
+              "params is assigned directly from ping_buf at line 1063.",
+              "params is dereferenced at line 1068, before any null check; line 1070 is another dereference.",
+              "No null-check, demand, exit, or equivalent barrier is shown on the path."
+            ],
+            "hypothesis": "If malloc fails, params remains NULL and the first dereference at line 1068 causes a null-pointer dereference; line 1070 is also reachable on that invalid path.",
+            "path_complete": true,
+            "security_facts": [
+              "The tracked value is a local pointer derived from malloc.",
+              "The reported path is entirely within the supplied function body.",
+              "The function performs multiple later dereferences of params, including field accesses and structure assignment.",
+              "The allocation size depends on size, but no evidence establishes attacker control of size."
+            ],
+            "sink_reached": true,
+            "source_control": "not-external",
+            "tracked_value": "params",
+            "unresolved_edges": [
+              "Caller bindings are unresolved in the bounded graph.",
+              "The null-handling behavior of called VCHI/VCHIQ APIs is not established, though the first local dereference occurs before those calls."
+            ]
+          },
+          "backend": "codex-cli",
+          "cached": false,
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec76-ff7d-7df0-aab0-dd2d54d9fefa"
+        },
+        "deterministic_graph_evidence": {
+          "analysis_context_id": "e28b74bda4a6531f",
+          "bounded": true,
+          "caller_trace": {
+            "max_depth": 4,
+            "seed_function_id": "fn-b03ec1e474ad70d3",
+            "seed_tracked_value": "params",
+            "traces": [],
+            "unresolved": [
+              {
+                "edge_id": "edge-0b8c10ecabc2cb5b",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-147e0133882735de",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-1af6cb0bd50aaeb3",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-1e858f05f3466dfb",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-334801c4c275cce6",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-3dc2d749c65e3b6d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-4952ef4e95bf7f23",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5a30801323646ec6",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5acd88af5266e6b8",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5cc513c29a4fed2d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-6e2cf6cebb1953f5",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-7164e72468949455",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a76974cd305807ba",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a91f969426e224a5",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-af0089990ba9eb6e",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-c06ba8951aa6922d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ceefee4b9afe7a95",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-d017171042270b9c",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-dc4d5fd83d496595",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e16d9fef5ac11478",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-fa10b3b3c5bb1b74",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              }
+            ],
+            "visited_states": 1
+          },
+          "mapper": "regex-repository-map",
+          "value_facts": [
+            {
+              "capacity_elements": 100,
+              "initializer": null,
+              "kind": "declaration",
+              "line": 1062,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "pong_buf",
+              "type": "char"
+            },
+            {
+              "capacity_elements": null,
+              "initializer": "(struct test_params *)ping_buf",
+              "kind": "declaration",
+              "line": 1063,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "params",
+              "type": "struct test_params *"
+            },
+            {
+              "allocator": "malloc",
+              "expression": "size + sizeof(struct test_params)",
+              "kind": "allocation",
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-allocation",
+              "symbol": "ping_buf"
+            }
+          ]
+        },
+        "independent_origin_count": 1,
+        "judge_reporter": {
+          "backend": "codex-cli",
+          "cached": false,
+          "decision": {
+            "confidence": 0.99,
+            "disposition": "report",
+            "finding_id": "SAST-F123A4361998",
+            "rationale": "The complete local path establishes that params directly aliases a failed allocation and is dereferenced without a null check or effective barrier.",
+            "severity": "medium",
+            "summary": "Null dereference of unchecked malloc result."
+          },
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec77-5f32-7550-9f84-65a2716156e0"
+        },
+        "judge_routing": {
+          "ai_available": true,
+          "high_uncertainty_threshold": 0.35,
+          "mode": "always",
+          "reasons": [
+            "always_judge_baseline"
+          ],
+          "route": true
+        },
+        "producer_severity": "warning",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": false
+        },
+        "selected_batch_refs": [
+          "batch-820562ea1ac71695"
+        ]
+      },
+      "origins": [
+        "cppcheck"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 27,
+            "line": 1061,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 27,
+            "line": 1061,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 2
+        },
+        {
+          "location": {
+            "column": 31,
+            "line": 1063,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 3
+        },
+        {
+          "location": {
+            "column": 4,
+            "function": "do_vchi_ping_test",
+            "line": 1070,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 4
+        }
+      ],
+      "required_conditions": [
+        "the pointer remains null on the dereference path"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "medium",
+      "sink": {
+        "location": {
+          "column": 4,
+          "function": "do_vchi_ping_test",
+          "line": 1070,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "reached": true,
+        "symbol": "pointer-dereference"
+      },
+      "source": {
+        "external": false,
+        "kind": "null-state",
+        "location": {
+          "column": 27,
+          "line": 1061,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "symbol": "params"
+      },
+      "status": "confirmed",
+      "title": "Possible null dereference",
+      "uncertainty": 0.01,
+      "validation": {
+        "agent_role": "path_validator",
+        "assumptions": [],
+        "backend": "codex-cli",
+        "barrier_effective": false,
+        "cached": false,
+        "checked_conditions": [
+          {
+            "condition": "the pointer remains null on the dereference path",
+            "evidence": "If malloc fails at line 1061, ping_buf and therefore params remain NULL; no null check or terminating barrier occurs before the dereferences at lines 1068 and 1070.",
+            "state": "satisfied"
+          }
+        ],
+        "high_uncertainty_threshold": 0.65,
+        "mocked": false,
+        "model": "gpt-5.6-luna",
+        "model_verdict": "confirmed",
+        "path_complete": true,
+        "rationale": "malloc may return NULL, params directly aliases its result, and params is dereferenced at lines 1068 and 1070 before any shown null check or terminating barrier. The path is local and complete; attacker control is not established, but that is not required for the null-dereference condition.",
+        "reasons": [
+          "dangerous_sink_reached"
+        ],
+        "response_id": "019fec77-3231-7991-ad1f-80907f8cd19a",
+        "route": true,
+        "semantic_gate": {
+          "passed": true,
+          "reasons": []
+        },
+        "sink_reachable": true,
+        "source_control": "not-external",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 22103,
+          "output_tokens": 375,
+          "reasoning_output_tokens": 195,
+          "total_tokens": 22478
+        },
+        "verdict": "confirmed"
+      }
+    },
+    {
+      "barriers": [],
+      "confidence": 0.98,
+      "evidence": [
+        {
+          "locations": [
+            {
+              "column": 98,
+              "function": "do_vchi_ping_test",
+              "line": 1073,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 33,
+              "line": 1063,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            },
+            {
+              "column": 27,
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c"
+            }
+          ],
+          "message": "If memory allocation fails, then there is a possible null pointer dereference: params",
+          "producer": "cppcheck",
+          "rule_id": "nullPointerOutOfMemory",
+          "trace": [
+            {
+              "location": {
+                "column": 98,
+                "line": 1073,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Null pointer dereference"
+            },
+            {
+              "location": {
+                "column": 33,
+                "line": 1063,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'params=(struct test_params*)ping_buf', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 1061,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assignment 'ping_buf=malloc(size+sizeof(struct test_params))', assigned value is 0"
+            },
+            {
+              "location": {
+                "column": 27,
+                "line": 1061,
+                "path": "interface/vchiq_arm/vchiq_test.c"
+              },
+              "message": "Assuming allocation function fails"
+            }
+          ]
+        }
+      ],
+      "fingerprint": "504d83ec2783f7d4a0f6c552a1e4b254577ed990e63abbabc4e4a972adeab423",
+      "id": "SAST-504D83EC2783",
+      "kind": "null-dereference",
+      "location": {
+        "column": 98,
+        "function": "do_vchi_ping_test",
+        "line": 1073,
+        "path": "interface/vchiq_arm/vchiq_test.c"
+      },
+      "metadata": {
+        "candidate_explorer": {
+          "analysis": {
+            "barrier_effective": false,
+            "confidence": 0.98,
+            "evidence": [
+              "malloc at line 1061 may return NULL; ping_buf is immediately cast to params at line 1063.",
+              "params is dereferenced at lines 1068 and 1073 without a null check.",
+              "The reported sink at line 1073 is reachable on the assumed allocation-failure path."
+            ],
+            "hypothesis": "Possible null-pointer dereference when malloc fails and params remains NULL.",
+            "path_complete": true,
+            "security_facts": [
+              "The tracked value params is derived from the malloc result ping_buf.",
+              "No null-check, vcos_demand, exit, or equivalent barrier appears before the reported dereference.",
+              "The source is an allocation-failure null state, not attacker-controlled input."
+            ],
+            "sink_reached": true,
+            "source_control": "not-external",
+            "tracked_value": "params",
+            "unresolved_edges": [
+              "Caller and parameter-binding edges are unresolved; no caller context establishes invocation conditions.",
+              "The exact null-handling behavior of downstream VCHI/VCHIQ APIs is not established, although the direct field dereference at line 1073 is visible."
+            ]
+          },
+          "backend": "codex-cli",
+          "cached": false,
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec74-6f66-7053-a75a-80632f057f72"
+        },
+        "deterministic_graph_evidence": {
+          "analysis_context_id": "e28b74bda4a6531f",
+          "bounded": true,
+          "caller_trace": {
+            "max_depth": 4,
+            "seed_function_id": "fn-b03ec1e474ad70d3",
+            "seed_tracked_value": "params",
+            "traces": [],
+            "unresolved": [
+              {
+                "edge_id": "edge-0b8c10ecabc2cb5b",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-147e0133882735de",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-1af6cb0bd50aaeb3",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-1e858f05f3466dfb",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-334801c4c275cce6",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-3dc2d749c65e3b6d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-4952ef4e95bf7f23",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5a30801323646ec6",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5acd88af5266e6b8",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-5cc513c29a4fed2d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-6e2cf6cebb1953f5",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-7164e72468949455",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a76974cd305807ba",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-a91f969426e224a5",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-af0089990ba9eb6e",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-c06ba8951aa6922d",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-ceefee4b9afe7a95",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-d017171042270b9c",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-dc4d5fd83d496595",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-e16d9fef5ac11478",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              },
+              {
+                "edge_id": "edge-fa10b3b3c5bb1b74",
+                "function_id": "fn-b03ec1e474ad70d3",
+                "reason": "no_parameter_binding",
+                "tracked_value": "params"
+              }
+            ],
+            "visited_states": 1
+          },
+          "mapper": "regex-repository-map",
+          "value_facts": [
+            {
+              "capacity_elements": 100,
+              "initializer": null,
+              "kind": "declaration",
+              "line": 1062,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "pong_buf",
+              "type": "char"
+            },
+            {
+              "capacity_elements": null,
+              "initializer": "(struct test_params *)ping_buf",
+              "kind": "declaration",
+              "line": 1063,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-declaration",
+              "symbol": "params",
+              "type": "struct test_params *"
+            },
+            {
+              "allocator": "malloc",
+              "expression": "size + sizeof(struct test_params)",
+              "kind": "allocation",
+              "line": 1061,
+              "path": "interface/vchiq_arm/vchiq_test.c",
+              "provenance": "source-allocation",
+              "symbol": "ping_buf"
+            }
+          ]
+        },
+        "independent_origin_count": 1,
+        "judge_reporter": {
+          "backend": "codex-cli",
+          "cached": false,
+          "decision": {
+            "confidence": 0.98,
+            "disposition": "report",
+            "finding_id": "SAST-504D83EC2783",
+            "rationale": "The complete trace shows a NULL malloc result is assigned to params and dereferenced at the reported sink without an effective null check or barrier.",
+            "severity": "medium",
+            "summary": "Null dereference of unchecked malloc result."
+          },
+          "mocked": false,
+          "model": "gpt-5.6-luna",
+          "response_id": "019fec77-5f32-7550-9f84-65a2716156e0"
+        },
+        "judge_routing": {
+          "ai_available": true,
+          "high_uncertainty_threshold": 0.35,
+          "mode": "always",
+          "reasons": [
+            "always_judge_baseline"
+          ],
+          "route": true
+        },
+        "producer_severity": "warning",
+        "repository_specification": {
+          "candidate_generated": false,
+          "focus_kind": true,
+          "matched_sink_evidence": false
+        },
+        "selected_batch_refs": [
+          "batch-820562ea1ac71695"
+        ]
+      },
+      "origins": [
+        "cppcheck"
+      ],
+      "path": [
+        {
+          "location": {
+            "column": 27,
+            "line": 1061,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 1
+        },
+        {
+          "location": {
+            "column": 27,
+            "line": 1061,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 2
+        },
+        {
+          "location": {
+            "column": 33,
+            "line": 1063,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 3
+        },
+        {
+          "location": {
+            "column": 98,
+            "function": "do_vchi_ping_test",
+            "line": 1073,
+            "path": "interface/vchiq_arm/vchiq_test.c"
+          },
+          "step": 4
+        }
+      ],
+      "required_conditions": [
+        "the pointer remains null on the dereference path"
+      ],
+      "schema_version": "1.0.0",
+      "severity": "medium",
+      "sink": {
+        "location": {
+          "column": 98,
+          "function": "do_vchi_ping_test",
+          "line": 1073,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "reached": true,
+        "symbol": "pointer-dereference"
+      },
+      "source": {
+        "external": false,
+        "kind": "null-state",
+        "location": {
+          "column": 27,
+          "line": 1061,
+          "path": "interface/vchiq_arm/vchiq_test.c"
+        },
+        "symbol": "params"
+      },
+      "status": "confirmed",
+      "title": "Possible null dereference",
+      "uncertainty": 0.02,
+      "validation": {
+        "agent_role": "path_validator",
+        "assumptions": [
+          "malloc may return NULL during execution of do_vchi_ping_test."
+        ],
+        "backend": "codex-cli",
+        "barrier_effective": false,
+        "cached": false,
+        "checked_conditions": [
+          {
+            "condition": "the pointer remains null on the dereference path",
+            "evidence": "malloc may return NULL at line 1061, params directly aliases that result at line 1063, and no null check or effective barrier occurs before dereference at line 1073.",
+            "state": "satisfied"
+          }
+        ],
+        "high_uncertainty_threshold": 0.65,
+        "mocked": false,
+        "model": "gpt-5.6-luna",
+        "model_verdict": "confirmed",
+        "path_complete": true,
+        "rationale": "The malloc result is cast to params and dereferenced at lines 1068 and 1073 without a null check or terminating barrier. The supplied evidence establishes a reachable allocation-failure path; caller binding is not required to validate this intra-function path.",
+        "reasons": [
+          "dangerous_sink_reached"
+        ],
+        "response_id": "019fec74-a0a9-78d0-9b5e-cb2be304b7ad",
+        "route": true,
+        "semantic_gate": {
+          "passed": true,
+          "reasons": []
+        },
+        "sink_reachable": true,
+        "source_control": "not-external",
+        "usage": {
+          "cached_input_tokens": 0,
+          "input_tokens": 22087,
+          "output_tokens": 393,
+          "reasoning_output_tokens": 210,
+          "total_tokens": 22480
+        },
+        "verdict": "confirmed"
+      }
+    }
+  ],
   "multi_agent": {
     "backend": "codex-cli",
     "budget_error": null,
     "deterministic_collection": {
-      "attached_evidence": 12,
+      "attached_evidence": 0,
       "backend": "rg",
-      "barrier_matches": 13,
+      "barrier_matches": 11,
       "barrier_patterns": [
         {
-          "property": "unbounded-copy",
-          "symbol": "strcspn"
+          "property": "null-dereference",
+          "symbol": "vcos_demand"
         },
         {
-          "property": "shell-command-injection",
-          "symbol": "root_check"
+          "property": "null-dereference",
+          "symbol": "exit"
         }
       ],
       "candidate_creation_policy": "property-specific-sink-shape-then-semantic-validation",
-      "generated_candidates": 6,
+      "generated_candidates": 0,
       "patterns_run": 7,
       "rejected_nonliteral_patterns": {
         "barriers": [],
@@ -696,37 +3797,36 @@
       "search_scope": {
         "mode": "selected-paths",
         "paths": [
-          "helpers/dtoverlay/dtoverlay.c",
-          "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+          "interface/vchiq_arm/vchiq_test.c"
         ]
       },
-      "sink_matches": 13,
+      "sink_matches": 16,
       "sink_patterns": [
         {
-          "property": "unbounded-copy",
-          "symbol": "strcpy"
+          "property": "null-dereference",
+          "symbol": "vchiq_queue_message"
         },
         {
-          "property": "unbounded-copy",
-          "symbol": "sprintf"
+          "property": "null-dereference",
+          "symbol": "vchiq_bulk_transmit"
         },
         {
-          "property": "shell-command-injection",
-          "symbol": "run_cmd"
+          "property": "null-dereference",
+          "symbol": "vchi_service_open"
         }
       ],
-      "source_matches": 3,
+      "source_matches": 28,
       "source_patterns": [
         {
           "kind": "command-line-argument",
-          "symbol": "main"
+          "symbol": "argv"
         },
         {
-          "kind": "file-content",
-          "symbol": "read_file_as_string"
+          "kind": "command-line-argument",
+          "symbol": "argc"
         }
       ],
-      "unmatched_sink_observations": 4
+      "unmatched_sink_observations": 16
     },
     "enabled": true,
     "judge_reporter": {
@@ -734,12 +3834,11 @@
       "cached": false,
       "mocked": false,
       "model": "gpt-5.6-luna",
-      "response_id": "019feb7d-f30d-7553-9fbf-0f38f7a53fa4",
-      "run_summary": "All three candidates reach strcpy sinks, but none has complete evidence establishing the required overflow condition or attacker-controlled input. Defer all for targeted validation.",
+      "response_id": "019fec77-5f32-7550-9f84-65a2716156e0",
+      "run_summary": "Seven findings have complete evidence and should be reported; two are deferred because caller reachability or path completeness remains unresolved.",
       "unresolved_risks": [
-        "Whether the supplied inputs are attacker-controlled or otherwise exceed destination capacity.",
-        "Exact source length and NUL-termination guarantees at each sink.",
-        "Potential integer overflow or mismatch in size calculations and remaining destination capacity."
+        "Caller invocation reachability and parameter bindings remain unresolved for SAST-90C3BE5C4A36 and SAST-2571AC645029.",
+        "All reported findings depend on malloc returning NULL during execution."
       ]
     },
     "mocked": false,
@@ -747,57 +3846,57 @@
     "repository_specification": {
       "barriers": [
         {
-          "property": "unbounded-copy",
-          "rationale": "Length-related checks or bounded parsing may constrain copied input before memory-unsafe operations.",
-          "symbol_pattern": "strcspn"
+          "property": "null-dereference",
+          "rationale": "Explicit demand/check-style calls may enforce runtime preconditions before later pointer use.",
+          "symbol_pattern": "vcos_demand"
         },
         {
-          "property": "shell-command-injection",
-          "rationale": "Command construction may be constrained by application-specific overlay/state validation before execution.",
-          "symbol_pattern": "root_check"
+          "property": "null-dereference",
+          "rationale": "The test entry path can terminate on invalid usage or conditions, limiting propagation.",
+          "symbol_pattern": "exit"
         }
       ],
       "focus_kinds": [
-        "unbounded-copy",
-        "shell-command-injection"
+        "null-dereference"
       ],
       "model_version": "repository-specification-v1",
       "notes": [
-        "The metadata identifies command-line processing in main and dtoverlay operations, but does not establish attacker control; argv and file/state content are potential external inputs whose trust depends on deployment.",
-        "Selection is limited to symbols evidenced in the supplied call metadata; exact argument flow and validation semantics require later code-aware analysis."
+        "Repository metadata exposes a command-line test harness but does not identify concrete pointer dereference sites or validated null checks.",
+        "Treat argv-derived values as external input; attacker control depends on how the test binary is invoked and is not established by metadata alone.",
+        "VCHIQ/VCHI API calls are candidate pointer-consuming sinks, but their exact null-dereference behavior requires source-level validation."
       ],
       "sinks": [
         {
-          "property": "unbounded-copy",
-          "rationale": "strcpy copies until a terminator without a destination-size argument and appears in overlay and override processing.",
-          "symbol_pattern": "strcpy"
+          "property": "null-dereference",
+          "rationale": "Candidate pointer-consuming messaging and service APIs on the selected test path.",
+          "symbol_pattern": "vchiq_queue_message"
         },
         {
-          "property": "unbounded-copy",
-          "rationale": "sprintf writes formatted output without a destination-size argument and is used in path and command-related construction.",
-          "symbol_pattern": "sprintf"
+          "property": "null-dereference",
+          "rationale": "Candidate pointer-consuming bulk-transfer API on the selected test path.",
+          "symbol_pattern": "vchiq_bulk_transmit"
         },
         {
-          "property": "shell-command-injection",
-          "rationale": "run_cmd is an application-specific command execution boundary reached from overlay management operations.",
-          "symbol_pattern": "run_cmd"
+          "property": "null-dereference",
+          "rationale": "Candidate pointer-consuming service API on the selected test path.",
+          "symbol_pattern": "vchi_service_open"
         }
       ],
       "sources": [
         {
           "kind": "command-line-argument",
-          "rationale": "main receives argc/argv and passes argument-derived values into overlay, parameter, and state-management operations.",
-          "symbol_pattern": "main"
+          "rationale": "main and vchiq_test receive argc/argv; command-line values are external input to the test harness.",
+          "symbol_pattern": "argv"
         },
         {
-          "kind": "file-content",
-          "rationale": "read_file_as_string is used by the command-line application, making file content a potential external input source.",
-          "symbol_pattern": "read_file_as_string"
+          "kind": "command-line-argument",
+          "rationale": "The entry point receives the argument count controlling command-line parsing and validation.",
+          "symbol_pattern": "argc"
         }
       ]
     },
     "reproducibility": {
-      "cache_identity_sha256": "fc4de59dfafacb333880a87f6c9ee900409d9ad9615f73eaf2cea1e3b82ab029",
+      "cache_identity_sha256": "8e6e71358ae58ffdaedf9bd0ab3f43d6aea8643403990f8f0f121cbf126de570",
       "model_reference": "gpt-5.6-luna",
       "model_reference_type": "alias-or-unversioned",
       "persistent_cache_policy": "manual-invalidation-required-after-alias-update",
@@ -807,7 +3906,7 @@
         "ephemeral": true,
         "executable": "/opt/homebrew/Caskroom/codex/0.146.0/bin/codex",
         "ignore_user_config": true,
-        "max_output_token_reservation": 512,
+        "max_output_token_reservation": 2048,
         "max_output_tokens_enforced": false,
         "reasoning_effort": "max",
         "request_contract": "codex-exec-output-schema-jsonl-v1",
@@ -832,8 +3931,10 @@
   "policy": {
     "agent_contract": "role prompt + strict JSON Schema",
     "cache_key": "repository+path+function+body_hash+tracked_value+property",
+    "coalesce_candidate_families": false,
     "judge_routing": "needs_review_or_conflict_or_critical_or_uncertain_high",
-    "progressive_disclosure": "function_only_on_cache_miss",
+    "progressive_disclosure": "full-function",
+    "reuse_function_summaries": false,
     "skill": "token-efficient-sast",
     "validator_routing": "sink_reached_or_conflict_or_high_uncertainty"
   },
@@ -2117,6 +5218,24 @@
         "property": "double-free",
         "provenance": "deterministic-call-match",
         "symbol": "free"
+      },
+      {
+        "confidence": 0.72,
+        "edge_id": null,
+        "function_id": "fn-086ccf1d6fcd28cc",
+        "id": "co-059ed69a2da4c6aa",
+        "property": "null-dereference",
+        "provenance": "normalized-candidate-evidence",
+        "symbol": "pointer-dereference"
+      },
+      {
+        "confidence": 0.72,
+        "edge_id": null,
+        "function_id": "fn-b03ec1e474ad70d3",
+        "id": "co-3f50b461f8107737",
+        "property": "null-dereference",
+        "provenance": "normalized-candidate-evidence",
+        "symbol": "pointer-dereference"
       },
       {
         "confidence": 0.8,
@@ -6071,7 +9190,7 @@
       }
     ],
     "diagnostics": [],
-    "edge_count": 17000,
+    "edge_count": 24395,
     "entry_points": [
       {
         "confidence": 0.6,
@@ -21975,9 +25094,10 @@
     "function_count": 4403,
     "mapper": "regex-repository-map",
     "repository_id": "e28b74bda4a6531f",
-    "resolved_edge_count": 7719,
+    "resolved_edge_count": 9937,
     "schema_version": "1.0.0",
-    "unresolved_edge_count": 9281
+    "unresolved_edge_count": 14458,
+    "value_fact_count": 13349
   },
   "repository_map": {
     "file_count": 654,
@@ -78125,197 +81245,113 @@
   "semantic_batch_plan": {
     "batches": [
       {
-        "base_score": 74.8947,
-        "batch_id": "batch-ddd3637cda8ec0c7",
-        "critical_operation_count": 4,
+        "base_score": 67.5,
+        "batch_id": "batch-820562ea1ac71695",
+        "critical_operation_count": 2,
         "critical_operations": [
           {
-            "confidence": 0.8,
+            "confidence": 0.72,
             "edge_id": null,
-            "function_id": "fn-02628995784ce158",
-            "id": "co-5a1e9c2e986051cf",
-            "property": "unbounded-copy",
-            "provenance": "deterministic-call-match",
-            "symbol": "sprintf"
+            "function_id": "fn-086ccf1d6fcd28cc",
+            "id": "co-059ed69a2da4c6aa",
+            "property": "null-dereference",
+            "provenance": "normalized-candidate-evidence",
+            "symbol": "pointer-dereference"
           },
           {
-            "confidence": 0.8,
+            "confidence": 0.72,
             "edge_id": null,
-            "function_id": "fn-2b33ff2a01a25b1d",
-            "id": "co-0b83cf81c2c8eaae",
-            "property": "unbounded-copy",
-            "provenance": "deterministic-call-match",
-            "symbol": "strcpy"
-          },
-          {
-            "confidence": 0.8,
-            "edge_id": null,
-            "function_id": "fn-6618a114dbfc6d29",
-            "id": "co-ad2a713292bd7ba8",
-            "property": "unbounded-copy",
-            "provenance": "deterministic-call-match",
-            "symbol": "strcpy"
-          },
-          {
-            "confidence": 0.8,
-            "edge_id": null,
-            "function_id": "fn-e49db44e83489b8d",
-            "id": "co-57ff02a4bd6a88fe",
-            "property": "unbounded-copy",
-            "provenance": "deterministic-call-match",
-            "symbol": "strcpy"
+            "function_id": "fn-b03ec1e474ad70d3",
+            "id": "co-3f50b461f8107737",
+            "property": "null-dereference",
+            "provenance": "normalized-candidate-evidence",
+            "symbol": "pointer-dereference"
           }
         ],
         "entry_point": {
           "confidence": 1.0,
           "evidence": "language entry point",
-          "function_id": "fn-97df43b5dc6c8e63",
-          "id": "ep-64dd46d22b0d595a",
+          "function_id": "fn-bb923f267a2dd111",
+          "id": "ep-fbef9f630ccbc2e3",
           "kind": "main",
-          "line": 110,
-          "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
+          "line": 1755,
+          "path": "interface/vchiq_arm/vchiq_test.c",
           "symbol": "main"
         },
-        "estimated_tokens": 8224,
-        "function_count": 11,
+        "estimated_tokens": 4198,
+        "function_count": 5,
         "function_ids": [
-          "fn-97df43b5dc6c8e63",
-          "fn-b1e213b5ef0f31c9",
-          "fn-02628995784ce158",
-          "fn-41896b1a5053f023",
-          "fn-0015ba9aeca67a3a",
-          "fn-85dc45178c5cc8ec",
-          "fn-2b33ff2a01a25b1d",
-          "fn-6618a114dbfc6d29",
-          "fn-70018f43616c33ed",
-          "fn-6cbd34ef96daac8a",
-          "fn-e49db44e83489b8d"
+          "fn-bb923f267a2dd111",
+          "fn-0e1c40c7b65750c4",
+          "fn-7a1fb4654292f6bf",
+          "fn-b03ec1e474ad70d3",
+          "fn-086ccf1d6fcd28cc"
         ],
         "functions": [
           {
-            "body_hash": "d4af1b8faddeffd73220ff7dfc7cbb598f2620467bb55533e452f2035e32d721",
-            "end_line": 353,
-            "estimated_tokens": 1583,
-            "id": "fn-97df43b5dc6c8e63",
-            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
-            "signature": "int main(int argc, const char **argv)",
-            "start_line": 110,
+            "body_hash": "871e228e4969944229449bcd7002642729f73798fadc5f63d323d294430f6c91",
+            "end_line": 1764,
+            "estimated_tokens": 43,
+            "id": "fn-bb923f267a2dd111",
+            "path": "interface/vchiq_arm/vchiq_test.c",
+            "signature": "int main(int argc, char **argv)",
+            "start_line": 1755,
             "symbol": "main"
           },
           {
-            "body_hash": "570d842a5f67850209eb28b2918b6daecb2948464e20cedad17d5da3b526935c",
-            "end_line": 788,
-            "estimated_tokens": 1466,
-            "id": "fn-b1e213b5ef0f31c9",
-            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
-            "signature": "static int dtoverlay_remove(STATE_T *state, const char *overlay, int and_later)",
-            "start_line": 609,
-            "symbol": "dtoverlay_remove"
+            "body_hash": "6a2329d48575786356df87c8f604008b61bc1a0f65618e085db7f408db251cdc",
+            "end_line": 334,
+            "estimated_tokens": 1110,
+            "id": "fn-0e1c40c7b65750c4",
+            "path": "interface/vchiq_arm/vchiq_test.c",
+            "signature": "static int vchiq_test(int argc, char **argv)",
+            "start_line": 158,
+            "symbol": "vchiq_test"
           },
           {
-            "body_hash": "2614da80daab893b40ac12658123674f0183ba00254846c3dae40862c76b2540",
-            "end_line": 2614,
-            "estimated_tokens": 162,
-            "id": "fn-02628995784ce158",
-            "path": "helpers/dtoverlay/dtoverlay.c",
-            "signature": "void dtoverlay_init_map(const char *overlay_dir, const char *compatible, int compatible_len)",
-            "start_line": 2592,
-            "symbol": "dtoverlay_init_map"
+            "body_hash": "788cd8ecc8816d923554d52096806e61ff14fdff485718adc2f51798ee75f404",
+            "end_line": 709,
+            "estimated_tokens": 1218,
+            "id": "fn-7a1fb4654292f6bf",
+            "path": "interface/vchiq_arm/vchiq_test.c",
+            "signature": "static VCHIQ_STATUS_T vchiq_ping_test(void)",
+            "start_line": 600,
+            "symbol": "vchiq_ping_test"
           },
           {
-            "body_hash": "f865ca354d9ccf50d98af474d689dd7d150beb0bdf690f14e32d29a0834526ec",
-            "end_line": 607,
-            "estimated_tokens": 1172,
-            "id": "fn-41896b1a5053f023",
-            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
-            "signature": "static int dtoverlay_add(STATE_T *state, const char *overlay, int argc, const char **argv)",
-            "start_line": 461,
-            "symbol": "dtoverlay_add"
+            "body_hash": "10545645159160cb09c16fd644a5e5791bc384d1561451ab403c53d9015f2d58",
+            "end_line": 1193,
+            "estimated_tokens": 1040,
+            "id": "fn-b03ec1e474ad70d3",
+            "path": "interface/vchiq_arm/vchiq_test.c",
+            "signature": "static void do_vchi_ping_test(VCHI_SERVICE_HANDLE_T service, int size, int async, int oneway, int iters)",
+            "start_line": 1056,
+            "symbol": "do_vchi_ping_test"
           },
           {
-            "body_hash": "d2afdd5e030e96045d023289adb3bec9699c9ad261b11d1e93f8dc6006dc931a",
-            "end_line": 1282,
-            "estimated_tokens": 1250,
-            "id": "fn-0015ba9aeca67a3a",
-            "path": "helpers/dtoverlay/dtoverlay.c",
-            "signature": "int dtoverlay_merge_overlay(DTBLOB_T *base_dtb, DTBLOB_T *overlay_dtb)",
-            "start_line": 1129,
-            "symbol": "dtoverlay_merge_overlay"
-          },
-          {
-            "body_hash": "0235e3eff37b0b3014ce414f2df4fdf369ad6528dba335e715e6a224a386afc9",
-            "end_line": 459,
-            "estimated_tokens": 341,
-            "id": "fn-85dc45178c5cc8ec",
-            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
-            "signature": "static int apply_parameter(DTBLOB_T *overlay_dtb, const char *arg, int is_dtparam, STRING_VEC_T *used_props, char **param_string)",
-            "start_line": 413,
-            "symbol": "apply_parameter"
-          },
-          {
-            "body_hash": "307d189791b100759a40590c30d83c89c0088a94bd4a0337d30b832036dd13cd",
-            "end_line": 1442,
-            "estimated_tokens": 545,
-            "id": "fn-2b33ff2a01a25b1d",
-            "path": "helpers/dtoverlay/dtoverlay.c",
-            "signature": "int dtoverlay_filter_symbols(DTBLOB_T *dtb)",
-            "start_line": 1354,
-            "symbol": "dtoverlay_filter_symbols"
-          },
-          {
-            "body_hash": "86000c15c029b30d5ecadc2fd7dd11ddf7b1573b6a5cdc9ae0e5987277895b3e",
-            "end_line": 1126,
-            "estimated_tokens": 721,
-            "id": "fn-6618a114dbfc6d29",
-            "path": "helpers/dtoverlay/dtoverlay.c",
-            "signature": "static int dtoverlay_apply_overlay_paths(DTBLOB_T *base_dtb, int strings_off, DTBLOB_T *overlay_dtb, int frag_off, const char *type)",
-            "start_line": 1039,
-            "symbol": "dtoverlay_apply_overlay_paths"
-          },
-          {
-            "body_hash": "f686f0fc46c708e8633d3d3f3e70ea3f681c3e3bc6518e1f971c36df4cffbb1f",
-            "end_line": 411,
-            "estimated_tokens": 211,
-            "id": "fn-70018f43616c33ed",
-            "path": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c",
-            "signature": "int dtparam_apply(DTBLOB_T *dtb, const char *override_name, const char *override_data, int data_len, const char *override_value, STRING_VEC_T *used_props)",
-            "start_line": 385,
-            "symbol": "dtparam_apply"
-          },
-          {
-            "body_hash": "379f52c17866e6dbbfe9a6ad528ac5f6f88a47111126d8950bc90b9a189307b8",
-            "end_line": 1914,
-            "estimated_tokens": 130,
-            "id": "fn-6cbd34ef96daac8a",
-            "path": "helpers/dtoverlay/dtoverlay.c",
-            "signature": "int dtoverlay_apply_override(DTBLOB_T *dtb, const char *override_name, const char *override_data, int data_len, const char *override_value)",
-            "start_line": 1905,
-            "symbol": "dtoverlay_apply_override"
-          },
-          {
-            "body_hash": "9055d1c4214f305778f9bb7b23035625fdad360750803a6eefa199d5d8a711c5",
-            "end_line": 1902,
-            "estimated_tokens": 643,
-            "id": "fn-e49db44e83489b8d",
-            "path": "helpers/dtoverlay/dtoverlay.c",
-            "signature": "int dtoverlay_foreach_override_target(DTBLOB_T *dtb, const char *override_name, const char *override_data, int data_len, const char *override_value, override_callback_t callback, void *callback_state)",
-            "start_line": 1821,
-            "symbol": "dtoverlay_foreach_override_target"
+            "body_hash": "79a17588c9e6fe72973386f9a13ffc19bcda854c9fe979ed56bca82443317668",
+            "end_line": 1054,
+            "estimated_tokens": 787,
+            "id": "fn-086ccf1d6fcd28cc",
+            "path": "interface/vchiq_arm/vchiq_test.c",
+            "signature": "static void do_ping_test(VCHIQ_SERVICE_HANDLE_T service, int size, int async, int oneway, int iters)",
+            "start_line": 941,
+            "symbol": "do_ping_test"
           }
         ],
-        "line_count": 1091,
+        "line_count": 549,
         "policy_version": "ep-co-tool-evidence-v2",
-        "property": "unbounded-copy",
-        "resolved_edge_count": 12,
+        "property": "null-dereference",
+        "resolved_edge_count": 4,
         "score_components": {
-          "critical_operations": 12.0,
+          "critical_operations": 8.0,
           "entry_confidence": 6.0,
           "entry_point": 18.0,
           "independent_tool_bonus": 0.0,
-          "property_impact": 17.0,
+          "property_impact": 14.0,
           "size_fit": 12.0,
           "tool_candidate_evidence": 18.0,
-          "trace_resolution": 1.8947,
+          "trace_resolution": 1.5,
           "unresolved_penalty": -10.0
         },
         "selection_components": {
@@ -78323,25 +81359,31 @@
           "overlap_penalty": -0.0,
           "property_diversity_bonus": 10.0
         },
-        "selection_rank": 1,
-        "selection_score": 88.8947,
-        "tool_candidate_count": 3,
+        "selection_rank": 2,
+        "selection_score": 81.5,
+        "tool_candidate_count": 9,
         "tool_finding_ids": [
-          "SAST-2B3FA4140454",
-          "SAST-7F76C9FAEB48",
-          "SAST-A15F70E1362E"
+          "SAST-17BF19E31F1F",
+          "SAST-2571AC645029",
+          "SAST-504D83EC2783",
+          "SAST-73EA5C6011E0",
+          "SAST-90C3BE5C4A36",
+          "SAST-AF34588BCA42",
+          "SAST-C34E48DF9CA6",
+          "SAST-C96B00AC92F3",
+          "SAST-F123A4361998"
         ],
         "tool_origins": [
-          "semgrep-ce"
+          "cppcheck"
         ],
-        "trace_resolution_ratio": 0.1579,
-        "unresolved_edge_count": 64
+        "trace_resolution_ratio": 0.125,
+        "unresolved_edge_count": 28
       }
     ],
     "mode": "selected",
     "policy": "entry-point forward reachability intersected with property-specific critical-operation reverse reachability",
     "selected_batch_ids": [
-      "batch-ddd3637cda8ec0c7"
+      "batch-820562ea1ac71695"
     ],
     "selection_deferred": false,
     "shards": []
@@ -78350,30 +81392,30 @@
   "statistics": {
     "agent_budget": {
       "actual_token_overrun": 0,
-      "consumed_calls": 4,
-      "consumed_tokens": 76817,
+      "consumed_calls": 20,
+      "consumed_tokens": 417739,
       "denied_calls": 0,
       "failed_calls": 0,
-      "max_calls": 10,
-      "max_tokens": 250000,
+      "max_calls": 24,
+      "max_tokens": 800000,
       "reserved_calls": 0,
       "reserved_tokens": 0,
       "unknown_usage_tokens": 0
     },
     "agent_cache": {
-      "entries": 19,
-      "hit_rate": 0.5,
-      "hits": 4,
-      "misses": 4,
-      "saved_input_tokens": 73318,
-      "saved_output_tokens": 1971,
-      "saved_tokens": 75289,
-      "writes": 4
+      "entries": 20,
+      "hit_rate": 0.0,
+      "hits": 0,
+      "misses": 20,
+      "saved_input_tokens": 0,
+      "saved_output_tokens": 0,
+      "saved_tokens": 0,
+      "writes": 20
     },
     "cache": {
-      "entries": 6,
-      "hit_rate": 1.0,
-      "hits": 3,
+      "entries": 0,
+      "hit_rate": 0.0,
+      "hits": 0,
       "misses": 0,
       "writes": 0
     },
@@ -78385,47 +81427,48 @@
         "semgrep-ce": 26
       },
       "coalesced_candidates": 0,
-      "deferred_findings": 3,
+      "deferred_findings": 2,
       "dropped_findings": 0,
-      "duplicates_removed": 11,
+      "duplicates_removed": 8,
       "filtered_non_security": 451,
       "normalized_candidates": 78,
-      "processed_candidates": 3,
+      "processed_candidates": 9,
       "raw_candidates": 529,
-      "reported_findings": 0,
-      "selected_scope_candidates": 3,
-      "unique_candidates": 3,
+      "reported_findings": 7,
+      "selected_candidate_ids": [],
+      "selected_scope_candidates": 9,
+      "unique_candidates": 9,
       "unprocessed_candidates": 0,
-      "validator_calls": 3,
-      "validator_requests": 3,
+      "validator_calls": 9,
+      "validator_requests": 9,
       "validator_skips": 0
     },
     "exploration": {
       "budgets": {
-        "estimated_tokens_consumed": 76817,
-        "max_agent_calls": 10,
-        "max_candidates": 100,
-        "max_estimated_tokens": 250000,
-        "max_functions": 11
+        "estimated_tokens_consumed": 436658,
+        "max_agent_calls": 24,
+        "max_candidates": 12,
+        "max_estimated_tokens": 800000,
+        "max_functions": 64
       },
-      "claimed_fingerprints": 3,
-      "discovered_functions": 3,
-      "discovered_security_facts": 14,
+      "claimed_fingerprints": 9,
+      "discovered_functions": 2,
+      "discovered_security_facts": 42,
       "iterative_graph_queries": false,
-      "pruned_edges": 25,
-      "scope": "bounded-on-demand-callee-traversal",
+      "pruned_edges": 13,
+      "scope": "bounded-on-demand-callee-and-caller-traversal",
       "stop_reason": "bounded_traversal_exhausted_with_unresolved_edges",
-      "unresolved_edges": 12
+      "unresolved_edges": 16
     },
     "judge_routing": {
       "ai_calls": 1,
-      "ai_candidates": 3,
+      "ai_candidates": 9,
       "ai_requests": 1,
       "deterministic_candidates": 0,
       "high_uncertainty_threshold": 0.35,
-      "mode": "conditional",
+      "mode": "always",
       "reasons": {
-        "validator_needs_review": 3
+        "always_judge_baseline": 9
       }
     },
     "roles": {
@@ -78449,27 +81492,28 @@
         "token_sources": []
       },
       "candidate_explorer": {
-        "agent_cache_hits": 3,
-        "agent_calls": 0,
-        "agent_requests": 3,
+        "agent_cache_hits": 0,
+        "agent_calls": 9,
+        "agent_requests": 9,
         "backends": [
           "codex-cli"
         ],
-        "calls": 0,
-        "candidates_in": 3,
-        "candidates_out": 3,
-        "functions_disclosed": 0,
+        "calls": 18,
+        "candidates_in": 18,
+        "candidates_out": 18,
+        "functions_disclosed": 9,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
-        "input_tokens": 0,
+        "input_tokens": 188438,
         "models": [
           "gpt-5.6-luna"
         ],
-        "output_tokens": 0,
-        "reasoning_output_tokens": 0,
-        "requests": 3,
-        "saved_tokens": 56244,
+        "output_tokens": 14446,
+        "reasoning_output_tokens": 1495,
+        "requests": 18,
+        "saved_tokens": 0,
         "token_sources": [
+          "estimated_chars_div_4",
           "exact_codex_cli_session"
         ]
       },
@@ -78500,17 +81544,17 @@
           "codex-cli"
         ],
         "calls": 1,
-        "candidates_in": 3,
-        "candidates_out": 3,
+        "candidates_in": 9,
+        "candidates_out": 9,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
-        "input_tokens": 18726,
+        "input_tokens": 21805,
         "models": [
           "gpt-5.6-luna"
         ],
-        "output_tokens": 799,
-        "reasoning_output_tokens": 431,
+        "output_tokens": 2785,
+        "reasoning_output_tokens": 2070,
         "requests": 1,
         "saved_tokens": 0,
         "token_sources": [
@@ -78523,8 +81567,8 @@
         "agent_requests": 0,
         "backends": [],
         "calls": 1,
-        "candidates_in": 84,
-        "candidates_out": 3,
+        "candidates_in": 78,
+        "candidates_out": 9,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
@@ -78538,24 +81582,24 @@
       },
       "path_validator": {
         "agent_cache_hits": 0,
-        "agent_calls": 3,
-        "agent_requests": 3,
+        "agent_calls": 9,
+        "agent_requests": 9,
         "backends": [
           "codex-cli"
         ],
-        "calls": 3,
-        "candidates_in": 3,
-        "candidates_out": 3,
+        "calls": 9,
+        "candidates_in": 9,
+        "candidates_out": 9,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
-        "input_tokens": 55893,
+        "input_tokens": 187349,
         "models": [
           "gpt-5.6-luna"
         ],
-        "output_tokens": 1399,
-        "reasoning_output_tokens": 810,
-        "requests": 3,
+        "output_tokens": 3645,
+        "reasoning_output_tokens": 2015,
+        "requests": 9,
         "saved_tokens": 0,
         "token_sources": [
           "exact_codex_cli_session"
@@ -78600,47 +81644,47 @@
         "token_sources": []
       },
       "repository_specification": {
-        "agent_cache_hits": 1,
-        "agent_calls": 0,
+        "agent_cache_hits": 0,
+        "agent_calls": 1,
         "agent_requests": 1,
         "backends": [
           "codex-cli"
         ],
-        "calls": 0,
+        "calls": 1,
         "candidates_in": 0,
         "candidates_out": 0,
         "functions_disclosed": 0,
         "graph_functions_disclosed": 0,
         "graph_queries": 0,
-        "input_tokens": 0,
+        "input_tokens": 17591,
         "models": [
           "gpt-5.6-luna"
         ],
-        "output_tokens": 0,
-        "reasoning_output_tokens": 0,
+        "output_tokens": 599,
+        "reasoning_output_tokens": 254,
         "requests": 1,
-        "saved_tokens": 19045,
+        "saved_tokens": 0,
         "token_sources": [
           "exact_codex_cli_session"
         ]
       }
     },
     "specification_collection": {
-      "attached_evidence": 12,
+      "attached_evidence": 0,
       "backend": "rg",
-      "barrier_matches": 13,
+      "barrier_matches": 11,
       "barrier_patterns": [
         {
-          "property": "unbounded-copy",
-          "symbol": "strcspn"
+          "property": "null-dereference",
+          "symbol": "vcos_demand"
         },
         {
-          "property": "shell-command-injection",
-          "symbol": "root_check"
+          "property": "null-dereference",
+          "symbol": "exit"
         }
       ],
       "candidate_creation_policy": "property-specific-sink-shape-then-semantic-validation",
-      "generated_candidates": 6,
+      "generated_candidates": 0,
       "patterns_run": 7,
       "rejected_nonliteral_patterns": {
         "barriers": [],
@@ -78650,37 +81694,36 @@
       "search_scope": {
         "mode": "selected-paths",
         "paths": [
-          "helpers/dtoverlay/dtoverlay.c",
-          "host_applications/linux/apps/dtoverlay/dtoverlay_main.c"
+          "interface/vchiq_arm/vchiq_test.c"
         ]
       },
-      "sink_matches": 13,
+      "sink_matches": 16,
       "sink_patterns": [
         {
-          "property": "unbounded-copy",
-          "symbol": "strcpy"
+          "property": "null-dereference",
+          "symbol": "vchiq_queue_message"
         },
         {
-          "property": "unbounded-copy",
-          "symbol": "sprintf"
+          "property": "null-dereference",
+          "symbol": "vchiq_bulk_transmit"
         },
         {
-          "property": "shell-command-injection",
-          "symbol": "run_cmd"
+          "property": "null-dereference",
+          "symbol": "vchi_service_open"
         }
       ],
-      "source_matches": 3,
+      "source_matches": 28,
       "source_patterns": [
         {
           "kind": "command-line-argument",
-          "symbol": "main"
+          "symbol": "argv"
         },
         {
-          "kind": "file-content",
-          "symbol": "read_file_as_string"
+          "kind": "command-line-argument",
+          "symbol": "argc"
         }
       ],
-      "unmatched_sink_observations": 4
+      "unmatched_sink_observations": 16
     },
     "token_counting_method": "per-role exact provider/session usage, replay fixture, or estimated chars/4",
     "tools": {
@@ -78701,23 +81744,23 @@
       }
     },
     "totals": {
-      "agent_cache_hits": 4,
-      "agent_calls": 4,
-      "agent_requests": 8,
-      "calls": 8,
-      "input_tokens": 74619,
-      "output_tokens": 2198,
-      "reasoning_output_tokens": 1241,
-      "requests": 12,
-      "saved_tokens": 75289,
-      "tokens": 76817
+      "agent_cache_hits": 0,
+      "agent_calls": 20,
+      "agent_requests": 20,
+      "calls": 33,
+      "input_tokens": 415183,
+      "output_tokens": 21475,
+      "reasoning_output_tokens": 5834,
+      "requests": 33,
+      "saved_tokens": 0,
+      "tokens": 436658
     },
     "validator": {
       "backend": "codex-cli",
       "mocked": false,
       "model": "gpt-5.6-luna",
       "routing_reasons": {
-        "dangerous_sink_reached": 3
+        "dangerous_sink_reached": 9
       }
     }
   },

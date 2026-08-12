@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -18,7 +19,7 @@ from .clang_mapper import ClangASTMapper
 from .exploration import expand_callee_summaries
 from .graph import GraphQuerySession, RepositoryGraph, SemanticBatchBuilder, shard_batch
 from .judge_routing import JudgeRoutingPolicy, deterministic_judge_decision
-from .normalizers import load_candidates
+from .normalizers import load_candidates, semgrep_successful_paths
 from .queueing import RiskQueue, SQLiteLeaseQueue
 from .repository import RepositoryMap
 from .routing import RoutingPolicy
@@ -108,11 +109,40 @@ def run_pipeline(
         output_value=map_metadata,
         count_tokens=False,
     )
+    raw_findings, collection_stats = load_candidates(
+        config.raw_results,
+        config.semgrep_results,
+        config.ai_candidates,
+        config.analysis_root,
+        include_initial_clang=not config.clang_analyzer.enabled,
+    )
+    static_tool_covered_paths = {
+        "semgrep-ce": semgrep_successful_paths(
+            config.semgrep_results, config.analysis_root
+        )
+    }
+    specification_seed_findings = raw_findings
+    if batch_scope is not None:
+        scoped_properties = {str(batch["property"]) for batch in batch_scope.batches}
+        specification_seed_findings = [
+            finding
+            for finding in raw_findings
+            if finding.get("location", {}).get("path") in batch_scope.allowed_paths
+            and finding.get("kind") in scoped_properties
+            and batch_scope.contains_location(finding.get("location", {}))
+        ]
     coordinator = MultiAgentCoordinator(agent_runtime, stats) if agent_runtime is not None else None
     agent_budget_error: BudgetExceeded | None = None
     if coordinator is not None:
         try:
-            specification = coordinator.create_specification(scoped_map_metadata)
+            specification = coordinator.create_specification(
+                scoped_map_metadata,
+                specification_seed_findings,
+                static_tool_covered_paths=static_tool_covered_paths,
+                allowed_paths=(
+                    batch_scope.allowed_paths if batch_scope is not None else None
+                ),
+            )
         except BudgetExceeded as error:
             agent_budget_error = error
             specification = {
@@ -121,6 +151,8 @@ def run_pipeline(
                 "sources": [],
                 "sinks": [],
                 "barriers": [],
+                "wrapper_sinks": [],
+                "variant_queries": [],
                 "notes": ["Repository specification AI call was denied before dispatch."],
             }
     else:
@@ -130,6 +162,8 @@ def run_pipeline(
             "sources": [],
             "sinks": [],
             "barriers": [],
+            "wrapper_sinks": [],
+            "variant_queries": [],
             "notes": ["No AI repository specification call was enabled."],
         }
 
@@ -157,22 +191,19 @@ def run_pipeline(
         count_tokens=False,
     )
 
-    raw_findings, collection_stats = load_candidates(
-        config.raw_results,
-        config.semgrep_results,
-        config.ai_candidates,
-        config.analysis_root,
-        include_initial_clang=not config.clang_analyzer.enabled,
-    )
     specification_findings, specification_collection = collect_specification_evidence(
         config.analysis_root,
         raw_findings,
         specification,
         repository_map,
         allowed_paths=batch_scope.allowed_paths if batch_scope is not None else None,
+        static_tool_covered_paths=static_tool_covered_paths,
     )
     attached = repository_map.attach_functions(specification_findings)
     unique_findings, duplicates_removed = merge_findings(attached)
+    origins_after_specification = Counter(
+        origin for finding in unique_findings for origin in finding.get("origins", [])
+    )
     candidates_before_scope = len(unique_findings)
     if batch_scope is not None:
         scoped_findings: list[dict[str, Any]] = []
@@ -743,6 +774,9 @@ def run_pipeline(
             "candidates": {
                 **{key: value for key, value in collection_stats.items() if key not in {"tools"}},
                 "duplicates_removed": duplicates_removed,
+                "by_origin_after_specification": dict(
+                    sorted(origins_after_specification.items())
+                ),
                 "unique_candidates": len(unique_findings),
                 "selected_scope_candidates": candidates_after_scope,
                 "selected_candidate_ids": list(config.selected_candidate_ids),
