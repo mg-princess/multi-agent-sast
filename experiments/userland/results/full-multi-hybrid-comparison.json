@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "fresh-full-multi-vs-security-model-first-hybrid",
+  "scope": {
+    "batch_ids": [
+      "batch-ddd3637cda8ec0c7",
+      "batch-820562ea1ac71695",
+      "batch-27ab9421ac1029c8"
+    ],
+    "candidate_ids": [
+      "SAST-2B3FA4140454",
+      "SAST-5979548BB63E",
+      "SAST-7F76C9FAEB48",
+      "SAST-90C3BE5C4A36",
+      "SAST-A15F70E1362E",
+      "SAST-C34E48DF9CA6"
+    ],
+    "fresh_runs_per_profile": 1
+  },
+  "profiles": {
+    "full_multi": {
+      "role_calls": {
+        "repository_specification": 1,
+        "candidate_explorer": 6,
+        "path_validator": 6,
+        "judge_reporter": 1,
+        "total": 14
+      },
+      "tokens": {
+        "input": 268025,
+        "output": 13813,
+        "session": 281838
+      },
+      "elapsed_seconds": 206.059
+    },
+    "hybrid": {
+      "role_calls": {
+        "security_model": 1,
+        "candidate_explorer": 4,
+        "path_validator": 4,
+        "judge_reporter": 1,
+        "total": 10
+      },
+      "routing": {
+        "deterministically_closed": 2,
+        "multi_agent_escalated": 4
+      },
+      "tokens": {
+        "input": 196546,
+        "output": 9140,
+        "session": 205686,
+        "security_model_session": 28423
+      },
+      "elapsed_seconds": 152.5318
+    }
+  },
+  "reductions": {
+    "agent_calls": {
+      "absolute": 4,
+      "percent": 28.57
+    },
+    "input_tokens": {
+      "absolute": 71479,
+      "percent": 26.67
+    },
+    "output_tokens": {
+      "absolute": 4673,
+      "percent": 33.83
+    },
+    "session_tokens": {
+      "absolute": 76152,
+      "percent": 27.02
+    },
+    "elapsed_seconds": {
+      "absolute": 53.5272,
+      "percent": 25.98
+    }
+  },
+  "agreement": {
+    "full_multi_vs_hybrid_disposition": {
+      "matched": 6,
+      "total": 6,
+      "percent": 100.0
+    },
+    "full_multi_vs_hybrid_detailed_status": {
+      "matched": 4,
+      "total": 6,
+      "percent": 66.67
+    },
+    "hybrid_vs_stored_canonical_disposition": {
+      "matched": 4,
+      "total": 6,
+      "percent": 66.67
+    }
+  },
+  "candidates": [
+    {
+      "id": "SAST-2B3FA4140454",
+      "property": "unbounded-copy",
+      "stored_canonical": {"status": "needs-review", "disposition": "report"},
+      "full_multi": {"status": "needs-review", "disposition": "defer"},
+      "hybrid": {"status": "needs-review", "disposition": "defer", "route": "multi-agent"},
+      "canonical_disposition_match": false
+    },
+    {
+      "id": "SAST-5979548BB63E",
+      "property": "uncontrolled-format-string",
+      "stored_canonical": {"status": "rejected", "disposition": "drop"},
+      "full_multi": {"status": "rejected", "disposition": "drop"},
+      "hybrid": {"status": "rejected", "disposition": "drop", "route": "deterministic"},
+      "canonical_disposition_match": true
+    },
+    {
+      "id": "SAST-7F76C9FAEB48",
+      "property": "unbounded-copy",
+      "stored_canonical": {"status": "rejected", "disposition": "drop"},
+      "full_multi": {"status": "rejected", "disposition": "drop"},
+      "hybrid": {"status": "rejected", "disposition": "drop", "route": "deterministic"},
+      "canonical_disposition_match": true
+    },
+    {
+      "id": "SAST-90C3BE5C4A36",
+      "property": "null-dereference",
+      "stored_canonical": {"status": "confirmed", "disposition": "report"},
+      "full_multi": {"status": "needs-review", "disposition": "report"},
+      "hybrid": {"status": "confirmed", "disposition": "report", "route": "multi-agent"},
+      "canonical_disposition_match": true
+    },
+    {
+      "id": "SAST-A15F70E1362E",
+      "property": "unbounded-copy",
+      "stored_canonical": {"status": "needs-review", "disposition": "drop"},
+      "full_multi": {"status": "needs-review", "disposition": "defer"},
+      "hybrid": {"status": "needs-review", "disposition": "defer", "route": "multi-agent"},
+      "canonical_disposition_match": false
+    },
+    {
+      "id": "SAST-C34E48DF9CA6",
+      "property": "null-dereference",
+      "stored_canonical": {"status": "confirmed", "disposition": "report"},
+      "full_multi": {"status": "needs-review", "disposition": "report"},
+      "hybrid": {"status": "confirmed", "disposition": "report", "route": "multi-agent"},
+      "canonical_disposition_match": true
+    }
+  ],
+  "security_model_delta": {
+    "added_candidates": 4,
+    "reportable": 0,
+    "suppressed": 4,
+    "deferred": 0,
+    "included_in_fixed_six_candidate_comparison": false
+  },
+  "interpretation_limits": [
+    "This is one fresh run per profile over three selected MVP batches and six fixed candidates.",
+    "The stored canonical result is not repository-wide ground truth.",
+    "Disposition agreement does not imply identical detailed status or rationale.",
+    "Security Model delta candidates are evaluated as a separate coverage experiment.",
+    "Run order was not randomized or repeated; filesystem cache and service load can affect elapsed time.",
+    "A mutable model alias and model nondeterminism prevent bit-identical reruns."
+  ]
+}

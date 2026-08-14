@@ -30,5 +30,6 @@ experiments/**/*.sqlite-wal
 experiments/userland/results/runs/
 experiments/**/semgrep-state/
 analysis-results/
+presentation/
 
-# Archive is intentionally versioned except transient caches covered above.
+# Generated analysis and presentation artifacts stay local.

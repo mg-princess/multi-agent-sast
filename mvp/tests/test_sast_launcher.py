@@ -10,15 +10,19 @@ from sast_launcher import (
     _safe_slug,
     _attach_enhanced_summary,
     _write_baseline_summary,
+    build_compare_command,
     build_enhance_command,
+    build_hybrid_command,
     build_prepare_command,
 )
 
 
 class SastLauncherTests(unittest.TestCase):
-    def test_public_menu_has_only_test_and_baseline_scan(self) -> None:
-        self.assertEqual(set(ACTION_LABELS), {"test", "scan"})
+    def test_public_menu_includes_full_multi_hybrid_comparison(self) -> None:
+        self.assertEqual(set(ACTION_LABELS), {"test", "scan", "hybrid", "compare"})
         self.assertIn("기본 정적 분석", ACTION_LABELS["scan"])
+        self.assertIn("동적", ACTION_LABELS["hybrid"])
+        self.assertIn("Full Multi", ACTION_LABELS["compare"])
 
     def test_prepare_command_has_no_agent_backend(self) -> None:
         command = build_prepare_command(Path("/tmp/target"), Path("/tmp/output"))
@@ -49,6 +53,36 @@ class SastLauncherTests(unittest.TestCase):
             command[command.index("--security-model") + 1],
             "/tmp/security-model.json",
         )
+
+    def test_compare_command_exposes_fresh_and_resumable_paired_run(self) -> None:
+        command = build_compare_command(
+            Path("/tmp/userland-master"),
+            Path("/tmp/comparison"),
+            model="model-test",
+            resume=True,
+        )
+        self.assertIn("mvp/run_userland_full_multi_hybrid.py", command)
+        self.assertEqual(
+            command[command.index("--analysis-root") + 1], "/tmp/userland-master"
+        )
+        self.assertEqual(command[command.index("--output-dir") + 1], "/tmp/comparison")
+        self.assertEqual(command[command.index("--model") + 1], "model-test")
+        self.assertIn("--resume", command)
+
+    def test_hybrid_command_is_dynamic_and_configurable(self) -> None:
+        command = build_hybrid_command(
+            Path("/tmp/repository"),
+            Path("/tmp/hybrid"),
+            model="model-test",
+            max_batches=5,
+            security_model=Path("/tmp/security-model.json"),
+            plan_only=True,
+        )
+        self.assertIn("mvp/run_dynamic_hybrid.py", command)
+        self.assertEqual(command[command.index("--max-batches") + 1], "5")
+        self.assertIn("--plan-only", command)
+        self.assertNotIn("--selected-batch-id", command)
+        self.assertNotIn("--candidate-id", command)
 
     def test_baseline_summary_records_zero_agent_usage(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

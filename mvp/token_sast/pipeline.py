@@ -64,6 +64,7 @@ class PipelineConfig:
     coalesce_candidate_families: bool = True
     code_disclosure_mode: str = "progressive-summary"
     reuse_function_summaries: bool = True
+    precomputed_repository_specification: dict[str, Any] | None = None
 
 
 def _tracked_value(finding: dict[str, Any]) -> str | None:
@@ -133,7 +134,17 @@ def run_pipeline(
         ]
     coordinator = MultiAgentCoordinator(agent_runtime, stats) if agent_runtime is not None else None
     agent_budget_error: BudgetExceeded | None = None
-    if coordinator is not None:
+    specification_source = "deterministic-default"
+    if config.precomputed_repository_specification is not None:
+        specification = deepcopy(config.precomputed_repository_specification)
+        specification_source = "precomputed-security-model-adapter"
+        stats.record(
+            "repository_specification",
+            input_value={"source": specification_source},
+            output_value=specification,
+            count_tokens=False,
+        )
+    elif coordinator is not None:
         try:
             specification = coordinator.create_specification(
                 scoped_map_metadata,
@@ -143,6 +154,7 @@ def run_pipeline(
                     batch_scope.allowed_paths if batch_scope is not None else None
                 ),
             )
+            specification_source = "agent"
         except BudgetExceeded as error:
             agent_budget_error = error
             specification = {
@@ -155,6 +167,7 @@ def run_pipeline(
                 "variant_queries": [],
                 "notes": ["Repository specification AI call was denied before dispatch."],
             }
+            specification_source = "agent-budget-exhausted"
     else:
         specification = {
             "model_version": "deterministic-mvp",
@@ -869,6 +882,7 @@ def run_pipeline(
                 "judge_reporter",
             ],
             "repository_specification": specification,
+            "repository_specification_source": specification_source,
             "deterministic_collection": specification_collection,
             "judge_reporter": judge_summary,
             "budget_error": (

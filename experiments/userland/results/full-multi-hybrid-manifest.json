@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "experiment": "fresh-full-multi-vs-security-model-first-hybrid",
+  "started_at": "2026-08-14T04:54:16.513863+00:00",
+  "completed_at": "2026-08-14T05:00:15.546889+00:00",
+  "runtime": {
+    "model": "gpt-5.6-luna",
+    "codex_cli": "codex-cli 0.146.0"
+  },
+  "source": {
+    "sast_git_commit": "59fb77ec843a4eabef29b8589fa7913533f72aef",
+    "repository_directory": "userland-master",
+    "repository_id": "e28b74bda4a6531f",
+    "file_count": 654,
+    "function_count": 4403,
+    "target_archive": {
+      "path": "userland-master.zip",
+      "embedded_commit": "a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976",
+      "sha256": "bfaa6ce43bf443219fae10046f3db501919e323f97ba364014e9216d4aa3da5c"
+    }
+  },
+  "freshness": {
+    "full_multi_agent_cache": "new",
+    "hybrid_multi_agent_cache": "new",
+    "hybrid_security_model_cache": "new",
+    "full_multi_cache_hits": 0,
+    "hybrid_multi_cache_hits": 0
+  },
+  "input_sha256": {
+    "experiments/userland/results/batch-selection.json": "24468bb98a87822f650c12c5a02b9f6781f1327f3642c3419d51121c3358c539",
+    "experiments/userland/results/final-findings.json": "85050b4a5dd6876c18e413e04cc8aa993c3bfac784892d63596df9f483ad7885",
+    "experiments/userland/results/raw-results.json": "27a1a2f09036e73c7cfcf4a37265d6fb593c9719f6ff009cac8fc6c3a83625d5",
+    "experiments/userland/results/semgrep-results.json": "16c0173edbe5483f6ebb2dd4bf463fca32a7d018b109b602ece9ca8ccd8f31d4"
+  },
+  "integrity": {
+    "same_candidate_ids": true,
+    "full_multi_candidate_count": 6,
+    "hybrid_candidate_count": 6
+  },
+  "privacy": "Compact reproducibility metadata only; absolute paths, raw prompts, raw responses, and caches are excluded."
+}
