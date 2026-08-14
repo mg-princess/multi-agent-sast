@@ -112,6 +112,40 @@ int main(void) {
         self.assertIn("unsupported-security-model-property", reasons)
         self.assertIn("unresolved-high-risk-candidate", reasons)
 
+    def test_suppressed_delta_receipt_closes_before_multi(self) -> None:
+        with tempfile.TemporaryDirectory() as directory_name:
+            root = Path(directory_name)
+            (root / "sample.c").write_text(
+                'int main(void) { return run_cmd("fixed"); }\n',
+                encoding="utf-8",
+            )
+            candidate = finding(
+                "SAST-DELTA",
+                "shell-command-injection",
+                "sample.c",
+                1,
+                sink="run_cmd",
+                first='"fixed"',
+                tracked='"fixed"',
+            )
+            result = route_candidates(
+                [candidate],
+                root,
+                delta_validation={
+                    "receipts": [
+                        {
+                            "candidate_id": "SAST-DELTA",
+                            "disposition": "suppressed",
+                            "confidence": 0.9,
+                            "counterevidence_or_proof_gap": "No external source reaches the argument.",
+                        }
+                    ]
+                },
+            )
+        self.assertEqual(result["deterministically_closed"], 1)
+        self.assertEqual(result["multi_agent_escalations"], 0)
+        self.assertEqual(result["decisions"][0]["reason"], "delta-validation-suppressed")
+
     def test_security_model_adapter_preserves_verified_contracts(self) -> None:
         model = {
             "model_version": "v2",

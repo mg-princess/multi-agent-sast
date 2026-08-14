@@ -37,7 +37,7 @@ def security_model_to_repository_specification(
         sinks[(symbol, property_name)] = {
             "symbol_pattern": re.escape(symbol),
             "property": property_name,
-            "rationale": "Deterministic standard-sink contract from the frozen candidate set.",
+            "rationale": "Deterministic standard-sink contract from the current routed candidate set.",
         }
 
     wrappers = []
@@ -84,7 +84,7 @@ def security_model_to_repository_specification(
         "wrapper_sinks": wrappers,
         "variant_queries": [],
         "notes": [
-            "Security Model Agent replaced the legacy Repository Specification Agent.",
+            "Hybrid reuses verified Security Model IR as the repository specification contract; Full Multi retains the legacy specification role.",
             "Unsupported or unresolved candidates remain eligible for Multi-Agent escalation.",
         ],
     }
@@ -95,16 +95,36 @@ def route_candidates(
     analysis_root: Path,
     *,
     supported_properties: set[str] | None = None,
+    delta_validation: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Return source-backed deterministic decisions and Multi-Agent escalations."""
 
     supported = supported_properties or SUPPORTED_SECURITY_MODEL_PROPERTIES
+    delta_receipts = {
+        str(item.get("candidate_id")): item
+        for item in (delta_validation or {}).get("receipts", [])
+        if isinstance(item, dict) and item.get("candidate_id")
+    }
     repository_map = RepositoryMap.build(analysis_root)
     decisions: list[dict[str, Any]] = []
     escalated_ids: list[str] = []
     for finding in sorted(candidates, key=lambda item: item["id"]):
         property_name = str(finding["kind"])
-        if property_name not in supported:
+        delta_receipt = delta_receipts.get(finding["id"])
+        if delta_receipt is not None and delta_receipt.get("disposition") == "suppressed":
+            decision = _closed_drop(
+                finding,
+                "delta-validation-suppressed",
+                str(
+                    delta_receipt.get("counterevidence_or_proof_gap")
+                    or "Deterministic delta validation found no source-to-sink path."
+                ),
+            )
+            decision["delta_validation"] = {
+                "disposition": "suppressed",
+                "confidence": delta_receipt.get("confidence"),
+            }
+        elif property_name not in supported:
             decision = _escalate(
                 finding,
                 "unsupported-security-model-property",
@@ -199,7 +219,11 @@ def _dominant_size_barrier(
         return None
     buffer_name = buffer_match.group(1)
     for index, line in enumerate(window):
-        if "if" not in line or ">=" not in line or f"sizeof({buffer_name})" not in line.replace(" ", ""):
+        if (
+            "if" not in line
+            or ">=" not in line
+            or f"sizeof({buffer_name})" not in line.replace(" ", "")
+        ):
             continue
         guarded_block = "\n".join(window[index : index + 8])
         if not re.search(r"\b(?:break|return|goto)\b", guarded_block):

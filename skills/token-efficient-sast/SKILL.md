@@ -40,9 +40,9 @@ When an actual model backend is enabled, invoke Repository Specification, Candid
 ## Choose Full Multi or Security-Model-first Hybrid
 
 - Use **Full Multi** as the strong cross-check profile: run Repository Specification once, then route every fixed candidate through Candidate Explorer and Path Validator, with Judge/Reporter invoked by policy.
-- Use **Security-Model-first Hybrid** as the cost-controlled profile: validate and compile the Security Model, close candidates only when deterministic evidence is sufficient, and escalate unresolved high-risk candidates to Candidate Explorer, Path Validator, and conditional Judge/Reporter.
+- Use **Security-Model-first Hybrid** as the cost-controlled general profile: build the current baseline and Security Model delta, reselect semantic batches from the combined candidates, close candidates only when deterministic evidence is sufficient, and escalate unresolved high-risk candidates to Candidate Explorer, Path Validator, and conditional Judge/Reporter.
 - Do not call the single-agent `--enhance` path Multi-Agent. It stops after Security Model compilation, augmented static scanning, and deterministic delta validation.
-- Compare profiles on the same frozen batch and candidate IDs. Report detailed `status` agreement separately from final `report/drop/defer` disposition agreement.
+- Keep general execution and comparison separate. General Hybrid derives batch and candidate IDs from the current run; a Full Multi versus Hybrid experiment freezes the same batch and candidate IDs for both profiles. Report detailed `status` agreement separately from final `report/drop/defer` disposition agreement.
 - Never let Agent agreement override deterministic contradictions. Unresolved evidence remains `needs-review` or `defer` rather than being closed as safe.
 
 ## Enforce token accounting

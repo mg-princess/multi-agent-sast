@@ -8,7 +8,7 @@
 | 고정 커밋 | `a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976` |
 | GitHub | [mg-princess/multi-agent-sast](https://github.com/mg-princess/multi-agent-sast) |
 
-> 현재 실행 구조는 네 경로로 구분한다. 기본 `./sast scan`은 baseline 정적 분석과 의미 배치 생성까지만 수행하므로 AI를 호출하지 않는다. `scan --enhance`는 Security Model Agent를 최대 1회 호출한 뒤 결정적 증강 정적 분석을 수행하는 단일 Agent 경로다. `./sast compare`의 Full Multi는 Repository Specification → Explorer → Path Validator → Judge/Reporter 역할을 고정 후보 전체에 적용한다. 같은 명령의 Hybrid는 Security Model과 결정적 검증을 먼저 수행하고, 판정을 확정하지 못한 후보만 Multi-Agent로 승격한다. `--enhance` 결과는 Multi-Agent 결과로 분류하지 않는다. 제안 기본 구조는 Security-Model-first Hybrid이며, Full Multi는 비교 기준이자 강한 교차 검증 모드다.
+> 현재 실행 구조는 다섯 경로로 구분한다. 기본 `./sast scan`은 baseline 정적 분석과 의미 배치 생성까지만 수행하므로 AI를 호출하지 않는다. `scan --enhance`는 Security Model Agent를 최대 1회 호출한 뒤 결정적 증강 정적 분석을 수행하는 단일 Agent 경로다. `./sast hybrid`는 현재 저장소의 baseline+delta 후보로 의미 배치와 candidate family를 다시 만들고, 판정을 확정하지 못한 후보만 Explorer → Path Validator → 조건부 Judge/Reporter로 승격하는 범용 실행 경로다. `./sast compare`의 Full Multi와 Hybrid는 기존 세 배치·후보 6개를 동일하게 고정해 비용과 판정을 비교하는 별도 실험 profile이다. `--enhance` 결과는 Multi-Agent 결과로 분류하지 않는다.
 
 ## 1. 과제 개요
 
@@ -55,17 +55,22 @@ Cppcheck와 Semgrep은 빠르고 재현 가능한 후보 근거를 제공한다.
 
 ```text
 C/C++ 저장소
-  ↓
-Cppcheck / Semgrep baseline + Repository Map + EP→CO 의미 배치
-  ↓
-Security Model Agent → 결정적 IR 검증·규칙 컴파일·증강 재스캔
-  ↓
-후보별 결정적 검증·라우팅
+  ├─ Cppcheck / Semgrep baseline ─────────────────────┐
+  └─ Repository Map → Security Model Agent             │
+                         ↓                              │
+              결정적 IR 검증·규칙 컴파일·증강 재스캔   │
+                         └──────────────┬───────────────┘
+                                        ↓
+                         baseline + delta 후보 병합
+                                        ↓
+                              EP→CO 의미 배치 동적 선정
+                                        ↓
+                              후보별 결정적 검증·라우팅
   ├─ 근거 충분 → 결정적으로 종료
   └─ 고위험·불확실 → Candidate Explorer → Path Validator → 조건부 Judge/Reporter
 ```
 
-기본 `scan`은 첫 단계까지만, `--enhance`는 증강 재스캔과 신규 후보의 결정적 Validation까지만 수행한다. `compare`의 Full Multi는 Repository Specification 뒤 고정 후보 6개 전체를 Explorer와 Validator에 전달한다. Hybrid는 위 라우팅으로 2개를 결정적으로 종료하고 4개만 Multi-Agent로 승격한다.
+기본 `scan`은 baseline 배치 생성까지, `--enhance`는 증강 재스캔과 신규 후보의 결정적 Validation까지만 수행한다. 범용 `hybrid`는 결합 후보로 최종 배치를 다시 선정하고 동적 candidate ID를 Router와 Multi-Agent에 전달한다. `compare`의 Full Multi는 Repository Specification 뒤 고정 후보 6개 전체를 Explorer와 Validator에 전달하며, 비교 Hybrid는 같은 6개 중 2개를 결정적으로 종료하고 4개만 Multi-Agent로 승격한다.
 
 | 역할 | 책임 |
 |---|---|
@@ -118,7 +123,7 @@ Userland 지도에서 654개 파일과 4,403개 함수를 찾았다. 도구 후�
 
 Agent 응답 캐시는 backend, model, 역할, prompt·schema·payload hash와 출력 설정을 key에 포함한다. warm 실행은 저장된 판단을 재사용하며 신규 모델 호출과 재사용 token을 따로 기록한다. hard cap은 runaway 방지 장치다. 실제 비용 절감은 공개 코드 범위 축소, 중복 제거, 조건부 라우팅과 캐시에서 나온다.
 
-Hybrid에서는 이 정책을 한 단계 앞에 적용한다. 결정적 반증이나 확증으로 닫을 수 있는 후보는 Agent에 보내지 않고, source·sink 연결이나 필수 조건이 열려 있는 고위험 후보만 Explorer와 Validator로 보낸다. Full Multi와 비교할 때는 같은 batch ID와 candidate ID를 고정하고, 세부 `status` 일치와 최종 `report/drop/defer` 처분 일치를 분리해 계산한다.
+범용 Hybrid에서는 이 정책을 동적으로 선정된 후보에 적용한다. 완전한 반증이 있는 후보는 결정적으로 `drop`하고, source·sink 연결이나 필수 조건이 열려 있는 고위험 후보는 안전으로 단정하지 않고 Explorer와 Validator로 보낸다. 현재 Router는 정적 근거만으로 취약점을 확정해 `report`하지 않는다. Full Multi와의 비교 실험에서는 입력 통제를 위해 같은 batch ID와 candidate ID를 고정하고, 세부 `status` 일치와 최종 `report/drop/defer` 처분 일치를 분리해 계산한다.
 
 판정 상태와 보고 결정은 분리했다.
 
@@ -135,7 +140,7 @@ Hybrid에서는 이 정책을 한 단계 앞에 적용한다. 결정적 반증�
 
 필수 수집기는 `rg`, Cppcheck 2.21.0, Semgrep CE 1.172.0이다. 선택 검증에는 Apple Clang 21.0.0을 사용했다. 공통 finding에는 종류, 심각도, 신뢰도, 위치, source, sink, path, barrier, required condition, evidence와 원본 도구를 기록한다.
 
-합성 fixture에서는 기대 finding 6건과 안전 대조군 0건을 재현했다. 전체 오프라인 테스트 138개가 통과했다. 새 증강 경로에서는 Security Model IR의 invented symbol 거부, 로컬 parameter·variadic·return 전달 추론, 모델 인자 제안 교정, Semgrep call-shape·taint compiler, origin 분리, delta 후보 전수 receipt와 CLI opt-in을 회귀 테스트로 고정했다. Hybrid 라우팅과 status·disposition 비교 지표 분리, 최초 결과와 후속 검증을 finding ID로 합치는 최종화도 테스트한다.
+합성 fixture에서는 기대 finding 6건과 안전 대조군 0건을 재현했다. 전체 오프라인 테스트 144개가 통과했다. 새 증강 경로에서는 Security Model IR의 invented symbol 거부, 로컬 parameter·variadic·return 전달 추론, 모델 인자 제안 교정, Semgrep call-shape·taint compiler, origin 분리, delta 후보 전수 receipt와 CLI opt-in을 회귀 테스트로 고정했다. 범용 Hybrid는 동적 inventory, delta suppressed 종료, 승격 ID만 Multi 전달, 결정적·Multi 결과 병합과 재개 설정 일치를 별도로 검사한다.
 
 ### 6.1 Userland 세 배치
 
@@ -317,10 +322,11 @@ and may correct or reject them.
 ./sast test
 ./sast scan --target /path/to/c-or-cpp-repository
 ./sast scan --target /path/to/c-or-cpp-repository --enhance
+./sast hybrid --target /path/to/c-or-cpp-repository --max-batches 3
 ./sast compare --target userland-master
 ```
 
-저장된 모델을 `--security-model <model.json>`으로 넘기면 AI 호출 없이 동일한 규칙 검증과 재스캔을 수행한다.
+저장된 모델을 `--security-model <model.json>`으로 넘기면 live Security Model 호출 없이 동일한 규칙 검증과 재스캔을 수행한다. `hybrid --plan-only`를 함께 사용하면 동적 배치·후보·라우팅까지만 확인하고 Multi-Agent 호출을 생략한다.
 
 인자 없이 `./sast`를 실행하면 같은 기능을 메뉴에서 고를 수 있다. 오프라인 전체 재현은 다음 명령으로 실행한다.
 
@@ -328,13 +334,13 @@ and may correct or reject them.
 ./scripts/reproduce_offline.sh
 ```
 
-현재 기본 실행과 세 배치 재생성 명령은 [`docs/userland-sast-runbook.md`](docs/userland-sast-runbook.md)에 정리했다. `compare`는 고정 세 배치의 Full Multi와 Hybrid를 모두 fresh 실행하므로 token 비용이 큰 선택 경로다. 제출본에는 원본 응답과 cache 대신 축약 비교 JSON과 manifest만 포함했다. 최종 판정에 사용한 AST 재검증 근거도 축약된 구조화 결과로 제공한다.
+현재 기본 실행, 범용 Hybrid와 세 배치 재생성 명령은 [`docs/userland-sast-runbook.md`](docs/userland-sast-runbook.md)에 정리했다. `compare`는 고정 세 배치의 Full Multi와 Hybrid를 모두 fresh 실행하므로 token 비용이 큰 선택 경로다. 제출본에는 원본 응답과 cache 대신 축약 비교 JSON, manifest와 동적 plan summary만 포함했다. 최종 판정에 사용한 AST 재검증 근거도 축약된 구조화 결과로 제공한다.
 
 저장된 결과만 사용해 최종 통합 보고서를 재생성하는 명령도 실행 가이드에 포함했다. 이 단계는 새 모델 세션을 호출하지 않는다.
 
 ## 9. 현재 수준과 한계
 
-현재 결과물은 선택한 세 의미 배치에서 전체 흐름을 검증한 연구용 MVP다. 이 배치는 Userland 전체를 완전하게 분석했다는 의미가 아니라, 과제 범위를 재현 가능한 분석 단위 세 개로 제한한다. 실행 가능한 역할 분리, 토큰 절약 정책, 실제 모델 연결, 배치 결과와 재현 자료는 갖췄지만 저장소 전체 취약점 탐지율과 ground truth는 측정하지 않았다.
+현재 결과물은 연구용 MVP다. 범용 `hybrid`는 임의 C/C++ 저장소에서 동적 배치·후보·조건부 Multi 실행을 연결하지만, Userland의 새 동적 범위에서는 plan-only로 3개 배치·12개 candidate family·결정적 종료 5개·Multi 승격 7개까지 확인했다. 이 7개에 대한 fresh live 최종 판정과 범용 경로의 token·시간은 새로 측정하지 않았다. 저장소 전체 취약점 탐지율과 ground truth도 측정하지 않았다.
 
 Clang AST 보강은 선택한 translation unit에 적용했다. 함수 포인터는 명시적으로 전달된 유일 symbol을 중심으로 해석하며, 복잡한 alias, vtable, 런타임 등록 테이블과 전처리기 분기는 unresolved가 될 수 있다. SQLite lease는 같은 호스트나 공유 파일시스템의 중복 작업을 줄이는 수준이며 범용 분산 큐는 구현 범위 밖이다.
 
@@ -348,7 +354,7 @@ Full Multi와 Hybrid 비교도 profile별 fresh 1회에 한정된다. 동일 처
 
 이 MVP는 의미 배치, 결정적 후보 수집, 역할별 AI 검증을 하나의 실행 흐름으로 연결했다. null-dereference cold 비교에서는 두 root cause를 유지하면서 역할 호출을 20회에서 6회로, 세션 token을 417,739에서 118,367로 줄였다. 같은 입력의 warm 실행에서는 새 모델을 호출하지 않았다.
 
-단일 Security Model 경로만 남기지 않고 Full Multi를 복구한 뒤 Security-Model-first Hybrid와 같은 입력으로 비교했다. Hybrid는 이번 fresh 실행에서 Full Multi와 최종 처분 6/6을 유지하면서 Agent 호출 28.57%, session token 27.02%, 실행 시간 25.98%를 줄였다. 다만 세부 상태 일치는 4/6이므로 정확도 향상으로 해석하지 않는다. 이번 결과를 기준으로 결정적 근거가 부족한 고위험 후보만 Multi-Agent로 승격하는 Hybrid를 기본안으로 제안한다. Full Multi는 비교 기준과 강한 교차 검증 모드로 유지한다.
+단일 Security Model 경로만 남기지 않고 Full Multi를 복구한 뒤 Security-Model-first Hybrid와 같은 입력으로 비교했다. 비교 Hybrid는 이번 fresh 실행에서 Full Multi와 최종 처분 6/6을 유지하면서 Agent 호출 28.57%, session token 27.02%, 실행 시간 25.98%를 줄였다. 다만 세부 상태 일치는 4/6이므로 정확도 향상으로 해석하지 않는다. 이후 이 제안 구조를 `./sast hybrid` 범용 실행으로 연결해, 현재 저장소의 결합 후보로 배치를 다시 선정하고 승격 ID만 기존 역할 파이프라인에 전달하도록 구현했다. Full Multi는 비교 기준과 강한 교차 검증 모드로 유지한다.
 
 추가 AST 검증에서는 처음 제시된 `strcpy` 후보 세 건 중 한 건을 기각하고 한 건을 다른 문제로 분리했다. 남은 한 건은 확인할 조건을 명시한 `needs-review/report`로 유지했다. 필요한 코드와 질문을 정확히 고르는 오케스트레이션이 AI 역할을 늘리는 것보다 비용과 검토 품질에 직접 영향을 미쳤다.
 

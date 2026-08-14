@@ -101,6 +101,8 @@ def prepare_batches(
     reuse_tool_results: bool = False,
     selected_count: int = 3,
 ) -> dict[str, Any]:
+    if selected_count < 1:
+        raise ValueError("selected_count must be at least 1")
     root = analysis_root.resolve()
     output = output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -252,6 +254,12 @@ def main() -> int:
     )
     parser.add_argument("--zip", type=Path, default=PROJECT_ROOT / "userland-master.zip")
     parser.add_argument("--reuse-tool-results", action="store_true")
+    parser.add_argument(
+        "--selected-count",
+        type=int,
+        default=3,
+        help="Maximum number of semantic batches to select.",
+    )
     args = parser.parse_args()
     result = prepare_batches(
         args.analysis_root,
@@ -259,6 +267,7 @@ def main() -> int:
         args.rules,
         zip_path=args.zip,
         reuse_tool_results=args.reuse_tool_results,
+        selected_count=args.selected_count,
     )
     print(
         json.dumps(

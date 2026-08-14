@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "dynamic-security-model-first-hybrid-plan",
+  "analysis_target": {
+    "repository": "raspberrypi/userland",
+    "commit": "a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976"
+  },
+  "security_model": "stored-model-replay",
+  "max_batches": 3,
+  "candidate_sources": {
+    "baseline": 70,
+    "delta": 4,
+    "combined": 74
+  },
+  "selected_batches": [
+    {
+      "batch_id": "batch-00c5f31c6852b519",
+      "entry_point": "host_applications/linux/apps/dtoverlay/dtoverlay_main.c:110:main",
+      "property": "shell-command-injection",
+      "function_count": 4,
+      "tool_candidate_count": 5
+    },
+    {
+      "batch_id": "batch-820562ea1ac71695",
+      "entry_point": "interface/vchiq_arm/vchiq_test.c:1755:main",
+      "property": "null-dereference",
+      "function_count": 5,
+      "tool_candidate_count": 9
+    },
+    {
+      "batch_id": "batch-bf97d0f54c5d7f89",
+      "entry_point": "host_applications/linux/apps/dtmerge/dtmerge.c:47:main",
+      "property": "unbounded-copy",
+      "function_count": 7,
+      "tool_candidate_count": 5
+    }
+  ],
+  "candidate_family_count": 12,
+  "routing": {
+    "deterministically_closed": 5,
+    "delta_suppressed_closed": 4,
+    "multi_agent_escalations": 7
+  },
+  "agent_calls": 0,
+  "execution_scope": "plan-only; Multi-Agent roles were not dispatched",
+  "claim_boundary": "This verifies dynamic batch, candidate-family, and routing integration. It is not a fresh performance or final-verdict experiment."
+}

@@ -4,6 +4,8 @@
 
 기존 Full Multi-Agent를 Security Model Agent 1회 중심으로 단순화한 뒤 Multi-Agent 과제의 핵심 구조가 약해진 문제를 확인했다. 이에 기존 역할별 파이프라인을 복구하고, 모든 후보를 Multi-Agent로 처리하는 방식과 확정 가능한 후보를 먼저 닫은 뒤 불확실 후보만 Multi-Agent로 승격하는 Hybrid를 같은 입력으로 비교했다.
 
+이 문서의 Hybrid는 동일 입력 비교를 위한 고정 profile이다. 현재 저장소에서 batch와 candidate를 새로 만드는 범용 `./sast hybrid` 실행과 구분한다. 범용 구현과 검증 범위는 [`dynamic-hybrid-implementation.md`](dynamic-hybrid-implementation.md)에 기록했다.
+
 이 실험의 질문은 다음 두 가지다.
 
 1. Hybrid가 현재 Full Multi의 후보별 최종 처분을 얼마나 보존하는가?
@@ -67,6 +69,8 @@ Security Model Agent는 검증된 wrapper 1개와 정적 규칙 2개를 만들�
 이번 한 쌍의 fresh 실행에서는 Hybrid가 Full Multi와 동일한 `report/drop/defer` 처분을 유지하면서 Agent 호출 28.57%, session token 27.02%, 실행 시간 25.98%를 줄였다. 이 결과를 기준으로 다음 구조를 제안한다.
 
 > 기본 경로는 Security-Model-first Hybrid로 두고, 결정적 근거로 닫을 수 없는 고위험·불확실 후보만 Multi-Agent로 승격한다. Full Multi는 비교 기준과 강한 교차 검증 모드로 유지한다.
+
+이 제안은 이후 범용 `./sast hybrid` 명령으로 연결됐다. 다만 이 문서의 감소율과 6/6 처분 일치는 계속해서 고정 세 배치·후보 6개 비교에만 적용한다.
 
 다만 표본은 세 배치·6개 후보와 profile별 fresh 1회뿐이다. 실행 순서를 무작위화하거나 반복하지 않아 파일시스템 cache와 서비스 부하가 시간에 영향을 줄 수 있다. 모델 alias의 변동성과 저장 최종 판정과의 2건 차이도 확인됐으므로 반복 실행 분산, ground truth 기반 precision·recall, 저장소 전체 성능은 입증하지 않았다.
 

@@ -8,7 +8,7 @@
 | 대상 커밋 | `a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976` |
 | 프로젝트 저장소 | [mg-princess/multi-agent-sast](https://github.com/mg-princess/multi-agent-sast) |
 
-이 프로젝트는 대규모 C/C++ 저장소를 의미 배치로 나누고, 정적 분석과 역할별 Agent를 결합해 보안 후보를 찾고 검증하는 SAST MVP다. 개발 과정에서 비용을 줄이려고 Full Multi-Agent를 Security Model Agent 1회 중심 구조로 지나치게 단순화했고, 그 결과 공개 설명에 두 구조가 뒤섞였다. 현재는 기본 정적 분석, 단일 Security Model 증강, Full Multi-Agent 검증, Security-Model-first Hybrid 비교 경로를 명확히 구분한다.
+이 프로젝트는 대규모 C/C++ 저장소를 의미 배치로 나누고, 정적 분석과 역할별 Agent를 결합해 보안 후보를 찾고 검증하는 SAST MVP다. 개발 과정에서 비용을 줄이려고 Full Multi-Agent를 Security Model Agent 1회 중심 구조로 지나치게 단순화했고, 그 결과 공개 설명에 두 구조가 뒤섞였다. 현재는 기본 정적 분석, 단일 Security Model 증강, 범용 Security-Model-first Hybrid, 고정 입력 비교 실험을 별도 실행 경로로 구분한다.
 
 ## 구조 이력과 현재 실행 경로
 
@@ -16,10 +16,11 @@
 |---|---|---|---|
 | 기본 정적 분석 | 없음 | baseline과 의미 배치 최대 3개 생성 | `./sast scan --target userland-master` |
 | Security Model 증강 | Security Model Agent 최대 1회 | 모델 IR을 규칙으로 컴파일해 baseline 밖 후보 확장 | `./sast scan --target userland-master --enhance` |
-| Full Multi | Repository Specification, Candidate Explorer, Path Validator, 조건부 Judge/Reporter | 기존 6개 후보 전체의 역할별 교차 검증 | `./sast compare` 내부 Full profile |
-| Hybrid | Security Model Agent + 불확실 후보의 Explorer·Validator·Judge | 확정 가능한 후보는 결정적으로 닫고 나머지만 Multi로 승격 | `./sast compare` 내부 Hybrid profile |
+| 범용 Hybrid | Security Model Agent + 불확실 후보의 Explorer·Validator·Judge | 현재 저장소의 baseline+delta 후보로 배치를 다시 선정하고 조건부 Multi 실행 | `./sast hybrid --target <repository>` |
+| 비교 Full Multi | Repository Specification, Candidate Explorer, Path Validator, 조건부 Judge/Reporter | 기존 6개 후보 전체의 역할별 교차 검증 | `./sast compare` 내부 Full profile |
+| 비교 Hybrid | Security Model Agent + 불확실 후보의 Explorer·Validator·Judge | 동일 입력 통제를 위해 고정 후보 중 필요한 후보만 Multi로 승격 | `./sast compare` 내부 Hybrid profile |
 
-`--enhance`만 실행한 결과는 Multi-Agent 결과로 분류하지 않는다. 기존 Full Multi 구현은 비교 실행 경로에 다시 연결했으며, 현재 제안 구조는 **기본 정적 분석 → Security Model → 결정적 검증 → 불확실 후보만 Multi-Agent 승격**이다.
+`--enhance`만 실행한 결과는 Multi-Agent 결과로 분류하지 않는다. 범용 `hybrid`는 특정 Userland batch ID나 기존 `final-findings.json`을 읽지 않고 실행 때마다 후보와 의미 배치를 새로 구성한다. `compare`는 비용·판정 비교를 위해 기존 세 배치와 후보 6개를 고정하는 별도 실험 하네스다.
 
 | 최종 해석 | 결과 |
 |---|---|
@@ -38,30 +39,30 @@
 | 정적 도구 경고를 그대로 나열 | 공통 finding 스키마로 정규화하고 같은 원인의 반복 위치를 한 family로 묶음 |
 | AI가 경고 문장만 후처리 | AI가 프로젝트 보안 모델을 제안하고 정적 엔진이 후보를 생성하도록 설계 |
 | AI가 임의의 finding을 직접 추가 | symbol·인자·전달 관계를 검증한 모델만 규칙으로 컴파일 |
-| 모든 정적 후보에 AI 비용 사용 | baseline에 없던 증강 후보만 후속 검증하도록 설계 |
+| 모든 정적 후보에 AI 비용 사용 | 결정적 근거로 닫힌 후보는 종료하고, 불확실한 기존·증강 후보만 역할별 Agent로 승격 |
 
 최종 목표와 구성요소별 책임은 [최종 구조](docs/architecture.md)에 정리했다.
 
-## 현재 제안 구조
+## 현재 범용 Hybrid 실행 구조
 
 ```mermaid
 flowchart LR
     R["C/C++ 저장소"] --> T["Baseline 정적 분석"]
     R --> M["Repository Map"]
-    T --> B["후보 정규화"]
-    M --> P["의미 배치 최대 3개"]
-    B --> P
-    P --> S["AI Security Model IR"]
+    M --> S["Security Model Agent ×1"]
     S --> C["결정적 규칙 Compiler"]
     C --> E["증강 정적 분석"]
-    E --> V["결정적 검증·라우팅"]
-    V -->|"확정"| D["종료"]
+    T --> B["baseline + delta 후보 정규화·중복 제거"]
+    E --> B
+    B --> P["의미 배치 동적 선정"]
+    P --> V["결정적 검증·라우팅"]
+    V -->|"반증 충분"| D["drop"]
     V -->|"고위험·불확실"| X["Explorer Agent"]
     X --> Y["Path Validator Agent"]
     Y --> J["조건부 Judge/Reporter"]
 ```
 
-기본 `scan`은 배치 생성에서 끝난다. `--enhance`는 Security Model IR부터 증강 재스캔과 delta-only Validation까지만 실행하는 단일 AI Agent 경로다. `compare`는 고정된 세 배치에서 Full Multi와 위 조건부 Hybrid를 각각 실행한다. AI가 직접 후보를 삽입하지 않고 검증된 정적 규칙이 후보를 만들며, 해석되지 않는 경로는 안전으로 단정하지 않고 `deferred`로 남긴다.
+기본 `scan`은 baseline 배치 생성에서 끝난다. `--enhance`는 Security Model IR부터 증강 재스캔과 delta-only Validation까지만 실행하는 단일 AI Agent 경로다. `hybrid`는 baseline과 delta를 합쳐 최종 의미 배치를 다시 선정하고, 결정적으로 닫히지 않는 후보만 역할별 Agent에 전달한다. AI가 직접 후보를 삽입하지 않고 검증된 정적 규칙이 후보를 만들며, 해석되지 않는 경로는 안전으로 단정하지 않고 `deferred`로 남긴다.
 
 ## 빠른 실행
 
@@ -88,12 +89,13 @@ brew install ripgrep cppcheck semgrep llvm
 ./sast
 ```
 
-메뉴는 네 항목으로 구성된다.
+메뉴는 다섯 항목으로 구성된다.
 
 1. 실행 전 점검
 2. 기본 정적 분석과 의미 배치 생성
-3. 고정 세 배치 Full Multi와 Hybrid 비교
-4. 종료
+3. 동적 Security-Model-first Hybrid 실행
+4. 고정 세 배치 Full Multi와 Hybrid 비교
+5. 종료
 
 두 번째 메뉴는 정적 도구 실행과 의미 배치 최대 3개 선정을 수행한다. AI 검증은 실행하지 않으며 결과는 `analysis-results/<폴더명>-<실행시간>/`에 저장된다.
 
@@ -103,14 +105,30 @@ brew install ripgrep cppcheck semgrep llvm
 ./sast test
 ./sast scan --target /path/to/c-or-cpp-repository
 ./sast scan --target /path/to/c-or-cpp-repository --enhance
+./sast hybrid --target /path/to/c-or-cpp-repository --max-batches 3
 ./sast compare --target userland-master
 ```
 
-live 모델 호출 없이 저장된 모델을 재생하려면 `--enhance --security-model <model.json>`을 사용한다.
+live Security Model 호출 없이 저장된 모델을 재생하려면 `--enhance --security-model <model.json>` 또는 `hybrid --security-model <model.json>`을 사용한다. `hybrid --plan-only`는 동적 배치 선정과 Router 결과까지만 만들고 Multi-Agent 호출은 생략한다.
 
 `compare`는 여러 Codex 세션과 많은 token을 사용하는 의도적인 실험 명령이다. 새 결과 폴더를 지정하려면 `--output-dir <directory>`, 중단된 동일 폴더를 이어가려면 `--resume`을 함께 사용한다.
 
 상세 재현 명령과 결과 파일 설명은 [Userland 실행 가이드](docs/userland-sast-runbook.md)에서 확인할 수 있다.
+
+## 범용 Hybrid 연결 검증
+
+저장된 Security Model을 사용한 `hybrid --plan-only`로 실제 Userland에서 동적 후보·배치·라우팅 연결을 확인했다. 이 검증은 AI 응답 재사용이 아니라 Security Model IR 재생이며 신규 Agent 호출은 0회다.
+
+| 항목 | 동적 계획 결과 |
+|---|---:|
+| baseline 고유 후보 | 70 |
+| Security Model delta 후보 | 4 |
+| 최종 선정 배치 | 3 |
+| 선정 배치 내부 candidate family | 12 |
+| 결정적 종료 | 5 |
+| Multi-Agent 승격 예정 | 7 |
+
+선정 배치는 `shell-command-injection`, `null-dereference`, `unbounded-copy`였고, 기존 비교 실험의 세 batch ID와 동일하지 않았다. 따라서 범용 경로가 `DEFAULT_BATCH_IDS`나 기존 후보 6개를 사용하지 않고 현재 실행 결과로 범위를 다시 만든다는 점을 확인했다. 이 실행은 `plan-only`이므로 7개 승격 후보의 최종 판정이나 새로운 비용 측정 결과는 아니다. 상세 근거는 [범용 Hybrid 구현·검증 보고서](docs/dynamic-hybrid-implementation.md)에 정리했다.
 
 ## Userland 분석 결과
 
@@ -179,11 +197,13 @@ null-dereference 배치에서 fresh cache를 각각 사용해 site 단위 기준
 | 최종 MVP 구조 | [`docs/architecture.md`](docs/architecture.md) |
 | 실행 가이드 | [`docs/userland-sast-runbook.md`](docs/userland-sast-runbook.md) |
 | Full Multi vs Hybrid fresh 비교 | [`docs/full-multi-hybrid-comparison.md`](docs/full-multi-hybrid-comparison.md) |
+| 범용 Hybrid 구현·검증 | [`docs/dynamic-hybrid-implementation.md`](docs/dynamic-hybrid-implementation.md) |
+| 범용 Hybrid 동적 계획 요약 | [`experiments/userland/results/dynamic-hybrid-plan-summary.json`](experiments/userland/results/dynamic-hybrid-plan-summary.json) |
 | Full Multi vs Hybrid 축약 결과 JSON | [`experiments/userland/results/full-multi-hybrid-comparison.json`](experiments/userland/results/full-multi-hybrid-comparison.json) |
 | Fresh 비교 재현 manifest | [`experiments/userland/results/full-multi-hybrid-manifest.json`](experiments/userland/results/full-multi-hybrid-manifest.json) |
 
 ## 검증 범위
 
-오프라인 회귀 테스트 138개는 Security Model IR v2 검증, 로컬 parameter·variadic·return 전달 추론, taint 규칙 컴파일, Hybrid 라우팅과 비교 지표 분리, origin 분리, delta instance 전수 closure와 CLI opt-in 동작을 포함한다. 기존 wrapper·variant 경계도 함께 검사한다. Userland 분석은 과제 조건에 맞춰 세 의미 배치와 일부 translation unit으로 범위를 제한한 MVP 결과다.
+오프라인 회귀 테스트 144개는 Security Model IR v2 검증, 로컬 parameter·variadic·return 전달 추론, taint 규칙 컴파일, 동적 Hybrid 오케스트레이션, delta 억제 결과의 Router 재사용, 재개 설정 일치, 비교 지표 분리, origin 분리와 CLI opt-in 동작을 포함한다. 기존 wrapper·variant 경계도 함께 검사한다. Userland 분석은 과제 조건에 맞춰 세 의미 배치와 일부 translation unit으로 범위를 제한한 MVP 결과다.
 
 저장 모델 기반 증강 재스캔과 Validation은 새 모델 호출 없이 후보 4건을 모두 suppressed로 판정했다. 저장 모델 재생 비용이 0이라는 뜻이며 live IR v2 prompt 비용까지 0이라는 의미는 아니다. 저장소 전체 precision·recall, false negative·false positive 변화와 반복 실행 분산은 입증하지 않았다. Semgrep CE의 per-file taint 한계와 parse error 1건도 결과에 기록했다.

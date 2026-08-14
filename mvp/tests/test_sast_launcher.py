@@ -12,14 +12,16 @@ from sast_launcher import (
     _write_baseline_summary,
     build_compare_command,
     build_enhance_command,
+    build_hybrid_command,
     build_prepare_command,
 )
 
 
 class SastLauncherTests(unittest.TestCase):
     def test_public_menu_includes_full_multi_hybrid_comparison(self) -> None:
-        self.assertEqual(set(ACTION_LABELS), {"test", "scan", "compare"})
+        self.assertEqual(set(ACTION_LABELS), {"test", "scan", "hybrid", "compare"})
         self.assertIn("기본 정적 분석", ACTION_LABELS["scan"])
+        self.assertIn("동적", ACTION_LABELS["hybrid"])
         self.assertIn("Full Multi", ACTION_LABELS["compare"])
 
     def test_prepare_command_has_no_agent_backend(self) -> None:
@@ -66,6 +68,21 @@ class SastLauncherTests(unittest.TestCase):
         self.assertEqual(command[command.index("--output-dir") + 1], "/tmp/comparison")
         self.assertEqual(command[command.index("--model") + 1], "model-test")
         self.assertIn("--resume", command)
+
+    def test_hybrid_command_is_dynamic_and_configurable(self) -> None:
+        command = build_hybrid_command(
+            Path("/tmp/repository"),
+            Path("/tmp/hybrid"),
+            model="model-test",
+            max_batches=5,
+            security_model=Path("/tmp/security-model.json"),
+            plan_only=True,
+        )
+        self.assertIn("mvp/run_dynamic_hybrid.py", command)
+        self.assertEqual(command[command.index("--max-batches") + 1], "5")
+        self.assertIn("--plan-only", command)
+        self.assertNotIn("--selected-batch-id", command)
+        self.assertNotIn("--candidate-id", command)
 
     def test_baseline_summary_records_zero_agent_usage(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

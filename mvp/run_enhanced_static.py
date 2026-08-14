@@ -59,6 +59,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--timeout", type=float, default=180.0)
     parser.add_argument("--max-model-tokens", type=int, default=30000)
     parser.add_argument("--agent-max-output-tokens", type=int, default=1024)
+    parser.add_argument(
+        "--max-batches",
+        type=int,
+        default=3,
+        help="Maximum number of semantic batches selected from baseline plus delta candidates.",
+    )
     return parser.parse_args()
 
 
@@ -70,7 +76,10 @@ def run_enhanced_static(
     output_dir: Path,
     proposed_model: dict[str, Any] | None = None,
     runtime: CachedAgentRuntime | None = None,
+    max_batches: int = 3,
 ) -> dict[str, Any]:
+    if max_batches < 1:
+        raise ValueError("max_batches must be at least 1")
     root = analysis_root.resolve()
     output = output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -195,7 +204,7 @@ def run_enhanced_static(
     catalog = SemanticBatchBuilder(graph).build_catalog()
     scored = score_batches(graph, catalog, combined)
     selected = expand_selected_functions(
-        graph, select_diverse_batches(scored, count=3)
+        graph, select_diverse_batches(scored, count=max_batches)
     )
     selection = {
         "schema_version": "1.0.0",
@@ -410,6 +419,7 @@ def main() -> int:
         output_dir=args.output_dir,
         proposed_model=proposed,
         runtime=runtime,
+        max_batches=args.max_batches,
     )
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 0 if summary["status"] == "completed" else 1
