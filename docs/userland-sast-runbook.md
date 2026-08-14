@@ -35,6 +35,29 @@ Baseline 이후 Security Model Agent를 최대 한 번 호출한다. AI는 프�
 
 실제 AI 요청문은 [`security_model_generation.md`](../mvp/token_sast/prompts/security_model_generation.md), strict 출력 계약은 [`security_model_generation.json`](../mvp/token_sast/agent_schemas/security_model_generation.json)에 고정돼 있다. Validation은 별도 AI prompt를 호출하지 않고 결정적 코드로 수행한다. 보관된 `path_validator.md`는 과거 Multi-Agent 실험용이며 현재 증강 경로의 비용에 포함되지 않는다.
 
+## Full Multi와 조건부 Hybrid 비교
+
+```bash
+./sast compare --target userland-master \
+  --output-dir analysis-results/full-multi-hybrid-fresh
+```
+
+이 명령은 기존 선정 3개 배치와 고정 후보 6개 전용 비교 실험이다. 임의 저장소 전체를 평가하는 일반 scan 명령이 아니다.
+
+- Full Multi: Repository Specification → 후보별 Explorer → 후보별 Path Validator → 조건부 Judge/Reporter
+- Hybrid: Security Model → 결정적 검증·라우팅 → 불확실 후보만 Explorer·Path Validator·Judge/Reporter
+
+두 profile은 새 Agent cache를 각각 사용한다. 실행 중 중단됐다면 같은 `--output-dir`에 `--resume`을 추가해 완료된 단계를 재사용한다. 이미 완료된 원본에서 보고서만 다시 만들 때는 다음 명령을 사용한다.
+
+```bash
+python3 mvp/run_userland_full_multi_hybrid.py \
+  --analysis-root userland-master \
+  --output-dir analysis-results/full-multi-hybrid-fresh \
+  --summarize-existing --resume
+```
+
+결과 폴더에는 `comparison.json`, `comparison.md`, `simple-summary.md`, `manifest.json`과 profile별 원본 result·agent cache·라우팅 근거를 저장한다. fresh 1회 측정 결과와 해석 제한은 [비교 보고서](full-multi-hybrid-comparison.md)에 정리했다.
+
 ## 실행 전 점검
 
 ```bash
@@ -64,4 +87,4 @@ python3 mvp/run_enhanced_static.py \
 
 ## 실행 범위
 
-기본 CLI에서는 과거 고비용 검증 경로를 실행하지 않는다. Security Model IR, 결정적 compiler, 증강 재스캔과 delta-only Validation은 명시적인 `--enhance`에서만 baseline 뒤에 연결된다.
+기본 `scan`은 고비용 Agent 경로를 실행하지 않는다. Security Model IR, 결정적 compiler, 증강 재스캔과 delta-only Validation은 명시적인 `--enhance`에서만 baseline 뒤에 연결된다. Full Multi와 조건부 Hybrid는 `compare`에서만 실행되므로 기본 사용자 경로와 비용이 섞이지 않는다.

@@ -51,6 +51,14 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--agent-cache", type=Path)
     parser.add_argument("--agent-replay", type=Path)
+    parser.add_argument(
+        "--repository-specification",
+        type=Path,
+        help=(
+            "Use a precomputed repository specification and skip the Repository "
+            "Specification Agent. Hybrid runs use a verified Security Model adapter here."
+        ),
+    )
     parser.add_argument("--model")
     parser.add_argument("--api-timeout", type=float, default=120.0)
     parser.add_argument("--agent-max-output-tokens", type=int, default=2_048)
@@ -241,6 +249,11 @@ def main() -> int:
         coalesce_candidate_families=args.candidate_family_mode == "coalesce",
         code_disclosure_mode=args.code_disclosure,
         reuse_function_summaries=not args.disable_function_summary_reuse,
+        precomputed_repository_specification=(
+            json.loads(args.repository_specification.read_text(encoding="utf-8"))
+            if args.repository_specification is not None
+            else None
+        ),
     )
     agent_runtime = None
     if args.agent_backend == "replay":

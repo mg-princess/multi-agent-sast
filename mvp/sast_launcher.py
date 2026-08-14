@@ -20,6 +20,7 @@ ANALYSIS_RESULTS_ROOT = PROJECT_ROOT / "analysis-results"
 ACTION_LABELS = {
     "test": "실행 전 점검",
     "scan": "기본 정적 분석과 의미 배치 생성",
+    "compare": "고정 세 배치 Full Multi와 Hybrid 비교",
 }
 
 
@@ -98,6 +99,28 @@ def build_enhance_command(
     ]
     if security_model is not None:
         command.extend(["--security-model", str(security_model)])
+    return command
+
+
+def build_compare_command(
+    target: Path,
+    output_dir: Path,
+    *,
+    model: str,
+    security_model: Path | None = None,
+    resume: bool = False,
+) -> list[str]:
+    command = [
+        sys.executable,
+        "mvp/run_userland_full_multi_hybrid.py",
+        "--analysis-root", str(target),
+        "--output-dir", str(output_dir),
+        "--model", model,
+    ]
+    if security_model is not None:
+        command.extend(["--security-model", str(security_model)])
+    if resume:
+        command.append("--resume")
     return command
 
 
@@ -256,6 +279,8 @@ def run_action(
     enhance: bool = False,
     model: str = "gpt-5.6-luna",
     security_model: Path | None = None,
+    output_dir: Path | None = None,
+    resume: bool = False,
 ) -> int:
     if action == "test":
         if check_environment() != 0:
@@ -273,6 +298,40 @@ def run_action(
             model=model,
             security_model=security_model,
         )
+    if action == "compare":
+        if target is None:
+            bundled = PROJECT_ROOT / "userland-master"
+            target = (
+                bundled
+                if bundled.is_dir()
+                else PROJECT_ROOT.parent / "userland-master"
+            )
+        target = target.expanduser().resolve()
+        if not target.is_dir():
+            raise RuntimeError(f"비교할 Userland 폴더가 없습니다: {target}")
+        if check_environment() != 0:
+            raise RuntimeError("필수 도구를 설치한 뒤 다시 실행하세요.")
+        destination = (
+            output_dir.expanduser().resolve()
+            if output_dir is not None
+            else _new_run_root(target).with_name(
+                "full-multi-hybrid-"
+                + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+            )
+        )
+        print(
+            "\n같은 3개 배치·6개 후보를 Full Multi와 Hybrid로 각각 실행합니다. "
+            "fresh 실행은 여러 Codex 세션과 상당한 토큰을 사용합니다."
+        )
+        return _run(
+            build_compare_command(
+                target,
+                destination,
+                model=model,
+                security_model=security_model,
+                resume=resume,
+            )
+        )
     raise RuntimeError(f"알 수 없는 작업: {action}")
 
 
@@ -282,15 +341,17 @@ def _interactive_menu() -> int:
         print("=" * 30)
         print(f"  1. {ACTION_LABELS['test']}")
         print(f"  2. {ACTION_LABELS['scan']}")
-        print("  3. 종료")
+        print(f"  3. {ACTION_LABELS['compare']}")
+        print("  4. 종료")
         answer = input("선택: ").strip()
-        if answer == "3":
+        if answer == "4":
             return 0
-        if answer not in {"1", "2"}:
-            print("1, 2, 3 중 하나를 입력하세요.")
+        if answer not in {"1", "2", "3"}:
+            print("1, 2, 3, 4 중 하나를 입력하세요.")
             continue
         try:
-            code = run_action("test" if answer == "1" else "scan")
+            action = {"1": "test", "2": "scan", "3": "compare"}[answer]
+            code = run_action(action)
             print("\n작업이 완료됐습니다." if code == 0 else "\n작업이 완료되지 않았습니다.")
         except (RuntimeError, OSError, json.JSONDecodeError) as error:
             print(f"\n실행할 수 없습니다: {error}")
@@ -300,7 +361,10 @@ def _interactive_menu() -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="환경 점검 또는 기본 SAST 준비를 실행합니다.")
     parser.add_argument("action", nargs="?", choices=tuple(ACTION_LABELS))
-    parser.add_argument("--target", type=Path, help="scan이 분석할 C/C++ 저장소 폴더")
+    parser.add_argument(
+        "--target", type=Path, help="scan 또는 compare가 분석할 C/C++ 저장소 폴더"
+    )
+    parser.add_argument("--output-dir", type=Path, help="compare 결과를 저장할 새 폴더")
     parser.add_argument(
         "--enhance",
         action="store_true",
@@ -311,6 +375,11 @@ def main() -> int:
         "--security-model",
         type=Path,
         help="저장된 Security Model IR을 사용해 AI 호출 없이 증강 재생",
+    )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="중단된 compare 결과 폴더에서 완료된 단계를 재사용",
     )
     parser.add_argument("--list", action="store_true", help="가능한 작업 목록 출력")
     args = parser.parse_args()
@@ -326,6 +395,8 @@ def main() -> int:
                 enhance=args.enhance,
                 model=args.model,
                 security_model=args.security_model,
+                output_dir=args.output_dir,
+                resume=args.resume,
             )
         except (RuntimeError, OSError, json.JSONDecodeError) as error:
             print(f"실행할 수 없습니다: {error}", file=sys.stderr)
