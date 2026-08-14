@@ -36,7 +36,7 @@ USERLAND_REPORT_KO: dict[str, dict[str, Any]] = {
     "SAST-2B3FA4140454": {
         "rationale": "`override_value`가 256바이트 `target_value`의 `strcpy`에 직접 도달하며 목적지 크기 검사는 보이지 않는다. 그러나 caller 인자 결합과 256바이트 초과 가능성, 신뢰 경계 밖 입력 여부가 해결되지 않아 needs-review/report로 유지한다.",
         "conditions": ["`override_value`가 256바이트를 초과해 도달할 수 있는지 확인"],
-        "assumptions": ["명령행 인자의 공격자 통제 여부는 호출 환경에 따라 달라지며 현재 증거로 확정하지 않는다.", "`argv` 유래 값에 암묵적인 최대 길이가 있다고 가정하지 않는다."],
+        "assumptions": ["명령행 인자의 공격자 통제 여부는 호출 환경에 따라 달라지며 현재 증거로 확정하지 않는다. `argv` 유래 값에 암묵적인 최대 길이가 있다고 가정하지 않는다."],
     },
 }
 

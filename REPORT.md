@@ -8,7 +8,7 @@
 | 고정 커밋 | `a54a0dbb2b8dcf9bafdddfc9a9374fb51d97e976` |
 | GitHub | [mg-princess/multi-agent-sast](https://github.com/mg-princess/multi-agent-sast) |
 
-> 현재 실행 구조는 네 경로로 구분한다. 기본 `./sast scan`은 baseline 정적 분석과 의미 배치 생성까지만 수행해 AI 호출이 없다. `scan --enhance`는 Security Model Agent 최대 1회와 결정적 증강 정적 분석을 연결한 단일 Agent 경로다. `./sast compare`의 Full Multi는 Repository Specification → Explorer → Path Validator → Judge/Reporter 역할을 고정 후보 전체에 적용한다. 같은 명령의 Hybrid는 Security Model과 결정적 검증을 먼저 수행하고 닫히지 않은 후보만 Multi-Agent로 승격한다. 따라서 `--enhance` 결과를 Multi-Agent 결과라고 부르지 않으며, 제안 기본 구조는 Security-Model-first Hybrid, Full Multi는 비교 기준이자 강한 교차 검증 모드다.
+> 현재 실행 구조는 네 경로로 구분한다. 기본 `./sast scan`은 baseline 정적 분석과 의미 배치 생성까지만 수행하므로 AI를 호출하지 않는다. `scan --enhance`는 Security Model Agent를 최대 1회 호출한 뒤 결정적 증강 정적 분석을 수행하는 단일 Agent 경로다. `./sast compare`의 Full Multi는 Repository Specification → Explorer → Path Validator → Judge/Reporter 역할을 고정 후보 전체에 적용한다. 같은 명령의 Hybrid는 Security Model과 결정적 검증을 먼저 수행하고, 판정을 확정하지 못한 후보만 Multi-Agent로 승격한다. `--enhance` 결과는 Multi-Agent 결과로 분류하지 않는다. 제안 기본 구조는 Security-Model-first Hybrid이며, Full Multi는 비교 기준이자 강한 교차 검증 모드다.
 
 ## 1. 과제 개요
 
@@ -34,7 +34,7 @@ Cppcheck와 Semgrep은 빠르고 재현 가능한 후보 근거를 제공한다.
 
 한 번의 LLM 세션으로 끝내는 분석과도 실행 방식이 다르다. 한 세션이 후보 생성부터 최종 판정까지 맡으면 입력이 커지고 판단 근거가 섞이기 쉽다. 이 프로젝트는 프로젝트 규격 제안, 경로 탐색, 필수 조건 검증, 보고 결정을 별도 계약으로 나눴다. 모델이 `confirmed`를 반환해도 결정적 semantic gate가 sink 도달, 경로 완전성, barrier와 필수 조건을 다시 검사한다.
 
-초기 구현에서는 Specification Agent가 source·sink·barrier와 wrapper 규격을 제안하고, 별도 `rg` 수집기가 call site 후보를 직접 삽입했다. Seed 기반 variant 검색도 같은 표준 sink를 반복하는 비용이 컸다. 이를 보완한 Security Model 경로는 AI가 제안한 프로젝트 wrapper 모델을 결정적으로 검증·컴파일한 Semgrep 규칙으로 정적 분석기를 다시 실행한다. AI는 finding이나 자유 형식 정규식을 직접 만들지 않으며, 존재하는 wrapper symbol, 하위 표준 sink와 로컬 parameter 전달이 확인된 모델만 규칙이 된다. 다만 이 단일 Agent 경로만으로는 과제의 역할 분리 의도가 약해지므로, 최종 제안은 결정적으로 닫히지 않은 후보를 Explorer·Validator·Judge로 승격하는 Hybrid다. Full Multi 구현도 비교 기준으로 유지한다. Userland에서 후보 coverage 확대는 재현했지만 추가 취약점이나 precision·recall 향상은 주장하지 않는다.
+초기 구현에서는 Specification Agent가 source·sink·barrier와 wrapper 규격을 제안하고, 별도 `rg` 수집기가 call site 후보를 직접 삽입했다. Seed 기반 variant 검색도 같은 표준 sink를 반복하는 비용이 컸다. 이를 보완한 Security Model 경로는 AI가 제안한 프로젝트 wrapper 모델을 결정적으로 검증하고 Semgrep 규칙으로 컴파일한 뒤 정적 분석기를 다시 실행한다. AI는 finding이나 자유 형식 정규식을 직접 만들지 않으며, 존재하는 wrapper symbol, 하위 표준 sink와 로컬 parameter 전달이 확인된 모델만 규칙이 된다. 다만 이 단일 Agent 경로만으로는 과제의 역할 분리 의도가 약해진다. 최종안인 Hybrid는 결정적 근거로 판정을 확정하지 못한 후보를 Explorer·Validator·Judge로 승격하고, Full Multi 구현은 비교 기준으로 유지한다. Userland에서 후보 coverage 확대는 재현했지만 추가 취약점이나 precision·recall 향상은 주장하지 않는다.
 
 ### 2.2 설계에 참고한 연구
 
@@ -65,7 +65,7 @@ Security Model Agent → 결정적 IR 검증·규칙 컴파일·증강 재스캔
   └─ 고위험·불확실 → Candidate Explorer → Path Validator → 조건부 Judge/Reporter
 ```
 
-기본 `scan`은 첫 단계까지만, `--enhance`는 증강 재스캔과 신규 후보의 결정적 Validation까지만 수행한다. `compare`의 Full Multi는 Repository Specification 뒤 고정 후보 6개 전체를 Explorer와 Validator에 전달하고, Hybrid는 위 라우팅으로 2개를 결정적으로 닫은 뒤 4개만 Multi-Agent로 승격한다.
+기본 `scan`은 첫 단계까지만, `--enhance`는 증강 재스캔과 신규 후보의 결정적 Validation까지만 수행한다. `compare`의 Full Multi는 Repository Specification 뒤 고정 후보 6개 전체를 Explorer와 Validator에 전달한다. Hybrid는 위 라우팅으로 2개를 결정적으로 종료하고 4개만 Multi-Agent로 승격한다.
 
 | 역할 | 책임 |
 |---|---|
@@ -103,7 +103,7 @@ Userland 지도에서 654개 파일과 4,403개 함수를 찾았다. 도구 후�
 
 선정 정책은 `ep-co-tool-evidence-v2`이며, 세부 점수와 함수 목록은 [`batch-selection.json`](experiments/userland/results/batch-selection.json)에 남겼다.
 
-세 배치는 과제의 MVP 범위를 줄이면서 속성과 코드 형태가 겹치지 않도록 골랐다. `unbounded-copy`는 base 74.8947, selection 88.8947로 도구 근거와 진입점 연결 점수가 가장 높았고 11개 함수·후보 3건을 포함한다. `null-dereference`는 base 67.5, selection 81.5로 다른 보안 속성을 추가하면서 5개 함수 안의 9개 site를 2개 root-cause family로 병합하는 효과를 검증할 수 있었다. `uncontrolled-format-string`은 base 57.4, selection 67.4로 전체 base 순위는 39위였지만, 증거가 있는 미선정 속성 중 다양성을 보완하고 4개 함수·후보 1건으로 작은 대조군을 제공했다. 따라서 이 세 배치는 대표 표본이나 저장소 전체 상위 3개가 아니라, 배치 생성·중복 제거·서로 다른 속성의 역할별 검증을 보여 주기 위한 과제용 표본이다. 이후 `shell-command-injection` 배치는 제출 세 배치를 바꾸지 않고 wrapper 증강 가능성만 확인하는 별도 실험으로 선택했다.
+세 배치는 과제의 MVP 범위를 줄이면서 속성과 코드 형태가 겹치지 않도록 골랐다. `unbounded-copy`는 base 74.8947, selection 88.8947로 도구 근거와 진입점 연결 점수가 가장 높았으며 함수 11개와 후보 3건을 포함한다. `null-dereference`는 base 67.5, selection 81.5로 다른 보안 속성을 추가하면서 함수 5개 안의 site 9개를 root-cause family 2개로 병합하는 효과를 검증할 수 있었다. `uncontrolled-format-string`은 base 57.4, selection 67.4로 전체 base 순위는 39위였지만, 증거가 있는 미선정 속성 중 다양성을 보완하고 함수 4개와 후보 1건으로 작은 대조군을 제공했다. 이 세 배치는 대표 표본이나 저장소 전체 상위 3개가 아니라, 배치 생성·중복 제거·서로 다른 속성의 역할별 검증을 보여 주는 과제용 표본이다. 이후 `shell-command-injection` 배치는 제출 세 배치를 바꾸지 않고 wrapper 증강 가능성만 확인하는 별도 실험으로 선택했다.
 
 ## 5. 토큰 절약 Skill 작성 시 주안점과 오케스트레이션
 
@@ -189,7 +189,7 @@ AI sink 명세는 3개, seed 기반 variant는 15개의 중간 후보를 만들�
 
 이 배치에서 AI 후보 확장은 탐지 범위를 넓히지 못했고 20,038 token의 추가 비용만 들었다. 한 배치에서 한 번 실행한 결과라 일반적인 탐지 성능으로 확대해 해석할 수는 없다. 다만 정적 도구가 같은 sink를 이미 열거했다면 seed별 variant 검색을 생략해야 한다는 설계 근거는 된다. 응답이 source가 두 번째 인자인 `strcpy`에 `argument_index=0`을 제안한 사례도 있어, 표준 sink의 인자 의미는 모델 출력이 아니라 결정적 규격으로 검증해야 한다.
 
-이 문제를 반영한 정책 재생에서는 실제 모델을 다시 호출하지 않고 저장된 Specification 응답을 사용했다. 배치 함수 밖의 seed 3개를 먼저 제거하고, 남은 동일 `strcpy/unbounded-copy/index 1` 요청 3개를 하나로 병합했다. `argument_index=0` 제안은 표준 sink 규격에 따라 1로 교정했다. Semgrep이 정상 처리한 `helpers/dtoverlay/dtoverlay.c`는 검색에서 제외했지만, partial parsing 오류가 있던 `dtoverlay_main.c`까지 covered로 단정하지 않고 그 파일만 검색했다. 추가 match와 후보는 모두 0건이었다. 검증되지 않은 coverage를 가정하지 않으면서 반복 검색을 6회에서 미처리 경로 1회로 줄인 결과다.
+이 문제를 반영한 정책을 재생할 때는 실제 모델을 다시 호출하지 않고 저장된 Specification 응답을 사용했다. 배치 함수 밖의 seed 3개를 먼저 제거하고, 남은 동일 `strcpy/unbounded-copy/index 1` 요청 3개를 하나로 병합했다. `argument_index=0` 제안은 표준 sink 규격에 따라 1로 교정했다. Semgrep이 정상 처리한 `helpers/dtoverlay/dtoverlay.c`는 검색에서 제외했지만, partial parsing 오류가 있던 `dtoverlay_main.c`까지 covered로 단정하지 않고 그 파일만 검색했다. 추가 match와 후보는 모두 0건이었다. 검증되지 않은 coverage를 가정하지 않으면서 반복 검색을 6회에서 미처리 경로 1회로 줄였다.
 
 Specification prompt와 payload도 wrapper 우선으로 바꿨다. 모델에는 표준 sink 인자 규격과 `complete/partial/none` coverage가 제공되며, complete sink variant는 제안하지 않고 partial이면 uncovered path만 다루게 한다. 다만 이 후속 확인은 저장 응답의 결정적 재생이므로 새로운 prompt가 실제 Specification token을 얼마나 줄이는지는 측정하지 않았다. 원래 cold canary의 20,038 token 비용은 그대로 유효하며, 향후 fresh run 전까지 prompt 수준 절감은 기대 효과로만 남긴다.
 
@@ -208,7 +208,7 @@ Specification prompt와 payload도 wrapper 우선으로 바꿨다. 모델에는 
 | 신규 고유 후보 | 3건 |
 | 최종 고유 후보 | 4건 |
 
-신규 ID는 `dtoverlay_main.c:273`, `:303`, `:338`의 `run_cmd()` 호출부다. 이 위치들은 직접 `system()`만 찾는 기존 Semgrep finding과 다르다. 프로젝트 wrapper 우선 정책이 이 배치에서 정적 규칙 밖의 후보 coverage를 넓힌 사실은 확인됐다. 반면 `max-candidates=0`으로 Explorer와 Validator를 실행하지 않았으므로 새 취약점이나 탐지 정확도 향상을 확인한 결과는 아니다.
+신규 ID는 `dtoverlay_main.c:273`, `:303`, `:338`의 `run_cmd()` 호출부다. 이 위치들은 직접 `system()`만 찾는 기존 Semgrep finding과 다르다. 프로젝트 wrapper 우선 정책이 이 배치에서 정적 규칙 밖의 후보 coverage를 넓힌 사실은 확인됐다. 반면 `max-candidates=0`으로 Explorer와 Validator를 실행하지 않았으므로 신규 후보가 취약점인지, 탐지 정확도가 향상됐는지는 확인하지 않았다.
 
 실행 과정에서 두 한계도 드러났다. 현재 결정적 검증은 wrapper 정의가 하위 sink를 호출한다는 사실까지만 확인하며, `run_cmd(fmt, ...) → vsprintf_dup(fmt, ap) → system(cmd)`의 variadic 값 전달 관계는 증명하지 않는다. 또한 한 줄 단위 호출 인자 파서가 여러 줄에 걸친 `dtoverlay_main.c:482`의 `run_cmd()`를 후보로 만들지 못했다. 두 문제를 해결하기 전에는 신규 후보를 곧바로 취약점 성능 향상으로 해석할 수 없다.
 
@@ -249,9 +249,9 @@ IR v2는 `main`의 `argv`를 source, `sprintf_dup`을 return propagator로 검�
 | exact session token | 281,838 | 205,686 | 27.02% |
 | 실행 시간 | 206.06초 | 152.53초 | 25.98% |
 
-최종 `report/drop/defer` 처분은 6/6이 같았지만, `confirmed/needs-review/rejected` 세부 상태까지 같은 후보는 4/6이었다. 두 null-dereference 후보는 두 profile 모두 `report`였으나 Full Multi는 `needs-review`, Hybrid는 `confirmed`였다. 따라서 “이번 실행에서 최종 처분을 보존했다”는 해석은 가능하지만 판정 전체가 동일하거나 Hybrid의 정확도가 더 높다고 볼 수는 없다. Hybrid와 기존 저장 최종 판정의 처분 일치도 4/6이었다.
+최종 `report/drop/defer` 처분은 6/6이 같았지만, `confirmed/needs-review/rejected` 세부 상태까지 일치한 후보는 4/6이었다. 두 null-dereference 후보는 두 profile 모두 `report`였으나 Full Multi는 `needs-review`, Hybrid는 `confirmed`였다. 이번 실행에서 최종 처분을 보존했다고는 해석할 수 있지만, 판정 전체가 동일하거나 Hybrid의 정확도가 더 높다고 볼 근거는 없다. Hybrid와 기존 저장 최종 판정의 처분 일치도 4/6이었다.
 
-Hybrid 205,686 session token에는 fresh Security Model Agent 1회의 28,423 token이 포함된다. 즉 절감은 Security Model 호출이 저렴해서가 아니라, 모델 규격 재사용과 후보 2개의 결정적 종료가 이후 역할 호출을 줄인 시스템 효과다. 세 배치·6개 후보·profile별 1회이며 실행 순서를 무작위화하거나 반복하지 않았다. 비교 해석은 [`fresh 비교 보고서`](docs/full-multi-hybrid-comparison.md), 후보별 축약 결과는 [`full-multi-hybrid-comparison.json`](experiments/userland/results/full-multi-hybrid-comparison.json), 실행 조건과 입력 해시는 [`full-multi-hybrid-manifest.json`](experiments/userland/results/full-multi-hybrid-manifest.json)에 남겼다.
+Hybrid의 205,686 session token에는 fresh Security Model Agent 1회의 28,423 token이 포함된다. Security Model 호출 자체가 저렴했던 것이 아니라, 모델 규격을 재사용하고 후보 2개를 결정적으로 종료해 이후 역할 호출을 줄인 결과다. 이 수치는 세 배치·후보 6개·profile별 1회 실행에서 측정했으며 실행 순서를 무작위화하거나 반복하지 않았다. 비교 해석은 [`fresh 비교 보고서`](docs/full-multi-hybrid-comparison.md), 후보별 축약 결과는 [`full-multi-hybrid-comparison.json`](experiments/userland/results/full-multi-hybrid-comparison.json), 실행 조건과 입력 해시는 [`full-multi-hybrid-manifest.json`](experiments/userland/results/full-multi-hybrid-manifest.json)에 남겼다.
 
 ## 7. 작성 과정의 주요 요청문
 
@@ -334,21 +334,21 @@ and may correct or reject them.
 
 ## 9. 현재 수준과 한계
 
-현재 결과물은 선택한 세 의미 배치에서 전체 흐름을 검증한 연구용 MVP다. 배치는 대규모 Userland 전체를 완전하게 분석했다는 의미가 아니라 과제 범위를 세 개의 재현 가능한 분석 단위로 제한하기 위한 것이다. 실행 가능한 역할 분리, 토큰 절약 정책, 실제 모델 연결, 배치 결과와 재현 자료는 갖췄지만 저장소 전체 취약점 탐지율과 ground truth는 측정하지 않았다.
+현재 결과물은 선택한 세 의미 배치에서 전체 흐름을 검증한 연구용 MVP다. 이 배치는 Userland 전체를 완전하게 분석했다는 의미가 아니라, 과제 범위를 재현 가능한 분석 단위 세 개로 제한한다. 실행 가능한 역할 분리, 토큰 절약 정책, 실제 모델 연결, 배치 결과와 재현 자료는 갖췄지만 저장소 전체 취약점 탐지율과 ground truth는 측정하지 않았다.
 
 Clang AST 보강은 선택한 translation unit에 적용했다. 함수 포인터는 명시적으로 전달된 유일 symbol을 중심으로 해석하며, 복잡한 alias, vtable, 런타임 등록 테이블과 전처리기 분기는 unresolved가 될 수 있다. SQLite lease는 같은 호스트나 공유 파일시스템의 중복 작업을 줄이는 수준이며 범용 분산 큐는 구현 범위 밖이다.
 
-실제 모델은 Codex CLI 0.146.0과 `gpt-5.6-luna` 별칭을 사용했다. 별칭은 시점에 따라 바뀔 수 있어 결과에 backend identity와 사용량을 기록했다. 역할별 독립 세션과 반복 cold 실행은 token 비용이 크므로, 실험 예산 안에서 세 배치 실행, 한 null-dereference 배치의 프로필별 1회 cold 비교, 두 배치의 1-call 후보 발굴 canary를 우선했다. 이는 비용 제약 아래 확인한 실행·효율 범위이며, 통계적 반복과 precision·recall을 대신하지 않는다. 엄밀한 후속 비교에는 모델 snapshot 고정, 여러 번의 반복 실행, 다배치 ablation과 수동 ground truth가 필요하다.
+실제 모델은 Codex CLI 0.146.0과 `gpt-5.6-luna` 별칭을 사용했다. 별칭은 시점에 따라 바뀔 수 있어 결과에 backend identity와 사용량을 기록했다. 역할별 독립 세션과 반복 cold 실행은 token 비용이 크므로, 실험 예산 안에서 세 배치 실행, 한 null-dereference 배치의 프로필별 1회 cold 비교, 두 배치의 1-call 후보 발굴 canary를 우선했다. 이 결과는 비용 제약 아래 확인한 실행·효율 범위이며 통계적 반복과 precision·recall을 대신하지 않는다. 엄밀한 후속 비교에는 모델 snapshot 고정, 여러 차례의 반복 실행, 여러 배치의 ablation과 수동 ground truth가 필요하다.
 
 AI 기반 후보 확장 경로는 Security Model IR v2와 정적 규칙 compiler다. Userland 저장 모델 재생에서는 `run_cmd → system`, `argv` source와 `sprintf_dup` propagator를 확인하고 call-shape·taint 규칙을 생성했다. Sanitizer는 스키마가 지원하지만 property-specific 결정적 근거가 없어 0개다. Delta Validation은 신규 4개 instance에만 적용했으며 모두 source 부재로 suppressed됐다. 저장 응답 재생 비용은 0이었고, 이후 fresh Hybrid 비교에서 live Security Model 1회는 28,423 session token을 사용했다. 다만 같은 prompt를 반복 실행하지 않아 비용 분산은 측정하지 못했다. 후속 평가는 `static-tool`, `ai-generated-static-rule`, `ai-generated-taint-rule` origin을 같은 ground truth에서 비교해야 한다.
 
-Full Multi와 Hybrid 비교도 profile별 fresh 1회에 한정된다. 동일 처분 6/6은 같은 여섯 후보에서 두 실행의 `report/drop/defer`가 같았다는 뜻이지, ground truth 대비 정답 6/6이라는 뜻이 아니다. 세부 상태는 4/6만 같았고 저장 최종 판정과 Hybrid 처분도 4/6만 같았다. mutable model alias, 비무작위 실행 순서, filesystem cache와 서비스 부하 때문에 token·시간 결과를 일반화할 수 없다.
+Full Multi와 Hybrid 비교도 profile별 fresh 1회에 한정된다. 동일 처분 6/6은 같은 여섯 후보에서 두 실행의 `report/drop/defer`가 같았다는 뜻이지, ground truth 대비 정답 6/6이라는 뜻이 아니다. 세부 상태는 4/6만 일치했고 저장 최종 판정과 Hybrid 처분도 4/6만 같았다. mutable model alias, 무작위화하지 않은 실행 순서, filesystem cache와 서비스 부하 때문에 token·시간 결과를 일반화할 수 없다.
 
 ## 10. 결론
 
 이 MVP는 의미 배치, 결정적 후보 수집, 역할별 AI 검증을 하나의 실행 흐름으로 연결했다. null-dereference cold 비교에서는 두 root cause를 유지하면서 역할 호출을 20회에서 6회로, 세션 token을 417,739에서 118,367로 줄였다. 같은 입력의 warm 실행에서는 새 모델을 호출하지 않았다.
 
-최종적으로 단일 Security Model 경로만 남기지 않고 Full Multi를 복구한 뒤 Security-Model-first Hybrid와 같은 입력으로 비교했다. Hybrid는 이번 fresh 실행에서 Full Multi와 최종 처분 6/6을 유지하면서 Agent 호출 28.57%, session token 27.02%, 실행 시간 25.98%를 줄였다. 다만 세부 상태 일치는 4/6이므로 정확도 향상으로 해석하지 않는다. 현재 자료가 지지하는 기본안은 결정적으로 닫히지 않는 고위험 후보만 Multi-Agent로 승격하는 Hybrid이며, Full Multi는 비교 기준과 강한 교차 검증 모드로 유지하는 것이다.
+단일 Security Model 경로만 남기지 않고 Full Multi를 복구한 뒤 Security-Model-first Hybrid와 같은 입력으로 비교했다. Hybrid는 이번 fresh 실행에서 Full Multi와 최종 처분 6/6을 유지하면서 Agent 호출 28.57%, session token 27.02%, 실행 시간 25.98%를 줄였다. 다만 세부 상태 일치는 4/6이므로 정확도 향상으로 해석하지 않는다. 이번 결과를 기준으로 결정적 근거가 부족한 고위험 후보만 Multi-Agent로 승격하는 Hybrid를 기본안으로 제안한다. Full Multi는 비교 기준과 강한 교차 검증 모드로 유지한다.
 
 추가 AST 검증에서는 처음 제시된 `strcpy` 후보 세 건 중 한 건을 기각하고 한 건을 다른 문제로 분리했다. 남은 한 건은 확인할 조건을 명시한 `needs-review/report`로 유지했다. 필요한 코드와 질문을 정확히 고르는 오케스트레이션이 AI 역할을 늘리는 것보다 비용과 검토 품질에 직접 영향을 미쳤다.
 

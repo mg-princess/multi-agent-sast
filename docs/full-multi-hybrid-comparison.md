@@ -23,7 +23,7 @@
 
 Full Multi는 Repository Specification Agent 1회, Candidate Explorer 6회, Path Validator 6회, 조건부 Judge/Reporter 1회를 실행했다. Hybrid는 Security Model Agent 1회, Candidate Explorer 4회, Path Validator 4회, 조건부 Judge/Reporter 1회를 실행했다. 나머지 2개 후보는 소스 근거에 따라 결정적으로 종료했다.
 
-두 profile은 같은 source·모델 alias와 후보 역할 설정을 사용했지만, 비교 대상 자체가 다르므로 앞단 specification 생성 방식은 Full Multi의 Repository Specification Agent와 Hybrid의 검증된 Security Model adapter로 다르다.
+두 profile은 같은 source·모델 alias와 후보 역할 설정을 사용했지만 앞단 specification 생성 방식은 다르다. Full Multi는 Repository Specification Agent를, Hybrid는 검증된 Security Model adapter를 사용한다.
 
 ## 3. 핵심 결과
 
@@ -36,7 +36,7 @@ Full Multi는 Repository Specification Agent 1회, Candidate Explorer 6회, Path
 | 실행 시간 | 206.06초 | 152.53초 | 25.98% 절감 |
 | Multi-Agent 처리 후보 | 6 | 4 | 2개 결정적 종료 |
 
-Hybrid의 205,686 session token에는 Security Model Agent 1회의 28,423 token이 포함된다. 따라서 절감은 단일 Security Model Agent만의 효과가 아니라, Security-Model-first 사양 재사용과 2개 후보의 결정적 종료를 결합한 시스템 효과다.
+Hybrid의 205,686 session token에는 Security Model Agent 1회의 28,423 token이 포함된다. 절감 효과는 단일 Security Model Agent에서만 나온 것이 아니라, Security-Model-first 사양 재사용과 후보 2개의 결정적 종료가 함께 만든 결과다.
 
 ## 4. 후보별 판정
 
@@ -56,7 +56,7 @@ Hybrid의 205,686 session token에는 Security Model Agent 1회의 28,423 token�
 - 상태와 처분이 모두 일치: 4/6, 66.67%
 - Hybrid와 저장된 최종 통합 판정의 처분 일치: 4/6, 66.67%
 
-따라서 “Hybrid가 Full Multi의 최종 처분을 이번 실행에서 보존했다”는 말은 가능하지만, “세부 판정까지 완전히 동일했다”거나 “정확도가 더 높다”는 주장은 할 수 없다.
+이번 실행에서 Hybrid가 Full Multi의 최종 처분을 보존했다고는 말할 수 있다. 다만 세부 판정까지 완전히 동일했다거나 정확도가 더 높다고 주장할 근거는 없다.
 
 ## 5. Security Model 증강 결과
 
@@ -64,7 +64,7 @@ Security Model Agent는 검증된 wrapper 1개와 정적 규칙 2개를 만들�
 
 ## 6. 결론
 
-이번 한 쌍의 fresh 실행에서는 Hybrid가 Full Multi와 동일한 `report/drop/defer` 처분을 유지하면서 Agent 호출 28.57%, session token 27.02%, 실행 시간 25.98%를 줄였다. 그러므로 현재 자료가 지지하는 구조는 다음과 같다.
+이번 한 쌍의 fresh 실행에서는 Hybrid가 Full Multi와 동일한 `report/drop/defer` 처분을 유지하면서 Agent 호출 28.57%, session token 27.02%, 실행 시간 25.98%를 줄였다. 이 결과를 기준으로 다음 구조를 제안한다.
 
 > 기본 경로는 Security-Model-first Hybrid로 두고, 결정적 근거로 닫을 수 없는 고위험·불확실 후보만 Multi-Agent로 승격한다. Full Multi는 비교 기준과 강한 교차 검증 모드로 유지한다.
 

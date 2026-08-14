@@ -56,7 +56,7 @@ python3 mvp/run_userland_full_multi_hybrid.py \
   --summarize-existing --resume
 ```
 
-결과 폴더에는 `comparison.json`, `comparison.md`, `simple-summary.md`, `manifest.json`과 profile별 원본 result·agent cache·라우팅 근거를 저장한다. fresh 1회 측정 결과와 해석 제한은 [비교 보고서](full-multi-hybrid-comparison.md)에 정리했으며, 제출용 축약 근거는 [비교 JSON](../experiments/userland/results/full-multi-hybrid-comparison.json)과 [manifest](../experiments/userland/results/full-multi-hybrid-manifest.json)로 제공한다.
+결과 폴더에는 `comparison.json`, `comparison.md`, `simple-summary.md`, `manifest.json`과 profile별 원본 result·agent cache·라우팅 근거가 저장된다. fresh 1회 측정 결과와 해석 범위는 [비교 보고서](full-multi-hybrid-comparison.md)에 정리했다. 제출용 축약 근거는 [비교 JSON](../experiments/userland/results/full-multi-hybrid-comparison.json)과 [manifest](../experiments/userland/results/full-multi-hybrid-manifest.json)로 제공한다.
 
 ## 실행 전 점검
 
