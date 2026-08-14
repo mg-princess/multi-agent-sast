@@ -33,7 +33,7 @@ Baseline 이후 Security Model Agent를 최대 한 번 호출한다. AI는 프�
 
 현재 IR v2는 `main`의 `argv/envp` source와 로컬 반환 propagator를 지원한다. Property-specific sanitizer는 결정적 계약이 있을 때만 허용하며 Userland 재생에서는 검증된 sanitizer가 0개다. 신규 4건의 Validation 결과는 reportable 0, suppressed 4, deferred 0이다. 해당 네 command-injection instance의 tracked argument에 외부 source가 닿지 않았다는 정적 판정이며, 다른 취약점 유형이나 PATH hardening 문제까지 안전하다고 판정한 것은 아니다.
 
-실제 AI 요청문은 [`security_model_generation.md`](../mvp/token_sast/prompts/security_model_generation.md), strict 출력 계약은 [`security_model_generation.json`](../mvp/token_sast/agent_schemas/security_model_generation.json)에 고정돼 있다. Validation은 별도 AI prompt를 호출하지 않고 결정적 코드로 수행한다. 보관된 `path_validator.md`는 과거 Multi-Agent 실험용이며 현재 증강 경로의 비용에 포함되지 않는다.
+실제 AI 요청문은 [`security_model_generation.md`](../mvp/token_sast/prompts/security_model_generation.md), strict 출력 계약은 [`security_model_generation.json`](../mvp/token_sast/agent_schemas/security_model_generation.json)에 고정돼 있다. Validation은 별도 AI prompt를 호출하지 않고 결정적 코드로 수행한다. `path_validator.md`는 현재 Full Multi와 Hybrid의 승격 후보에서 사용하지만 단일 `--enhance` 경로의 비용에는 포함되지 않는다.
 
 ## Full Multi와 조건부 Hybrid 비교
 
@@ -56,7 +56,7 @@ python3 mvp/run_userland_full_multi_hybrid.py \
   --summarize-existing --resume
 ```
 
-결과 폴더에는 `comparison.json`, `comparison.md`, `simple-summary.md`, `manifest.json`과 profile별 원본 result·agent cache·라우팅 근거를 저장한다. fresh 1회 측정 결과와 해석 제한은 [비교 보고서](full-multi-hybrid-comparison.md)에 정리했다.
+결과 폴더에는 `comparison.json`, `comparison.md`, `simple-summary.md`, `manifest.json`과 profile별 원본 result·agent cache·라우팅 근거를 저장한다. fresh 1회 측정 결과와 해석 제한은 [비교 보고서](full-multi-hybrid-comparison.md)에 정리했으며, 제출용 축약 근거는 [비교 JSON](../experiments/userland/results/full-multi-hybrid-comparison.json)과 [manifest](../experiments/userland/results/full-multi-hybrid-manifest.json)로 제공한다.
 
 ## 실행 전 점검
 

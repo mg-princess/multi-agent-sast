@@ -72,7 +72,7 @@ Security Model Agent는 검증된 wrapper 1개와 정적 규칙 2개를 만들�
 
 ## 7. 원본과 재현
 
-로컬 원본은 `analysis-results/full-multi-hybrid-20260814-fresh-v1/`에 저장했다.
+제출 저장소에는 개인정보·절대 경로·원본 응답·cache를 제외한 [`축약 비교 결과`](../experiments/userland/results/full-multi-hybrid-comparison.json)와 [`재현 manifest`](../experiments/userland/results/full-multi-hybrid-manifest.json)를 포함했다. 전체 원본은 로컬 `analysis-results/full-multi-hybrid-20260814-fresh-v1/`에만 저장하며 버전 관리하지 않는다.
 
 - `comparison.json`: 비교 수치와 후보별 구조화 결과
 - `comparison.md`: 자동 생성 전체 보고서

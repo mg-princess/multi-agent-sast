@@ -179,6 +179,8 @@ null-dereference 배치에서 fresh cache를 각각 사용해 site 단위 기준
 | 최종 MVP 구조 | [`docs/architecture.md`](docs/architecture.md) |
 | 실행 가이드 | [`docs/userland-sast-runbook.md`](docs/userland-sast-runbook.md) |
 | Full Multi vs Hybrid fresh 비교 | [`docs/full-multi-hybrid-comparison.md`](docs/full-multi-hybrid-comparison.md) |
+| Full Multi vs Hybrid 축약 결과 JSON | [`experiments/userland/results/full-multi-hybrid-comparison.json`](experiments/userland/results/full-multi-hybrid-comparison.json) |
+| Fresh 비교 재현 manifest | [`experiments/userland/results/full-multi-hybrid-manifest.json`](experiments/userland/results/full-multi-hybrid-manifest.json) |
 
 ## 검증 범위
 

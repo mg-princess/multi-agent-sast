@@ -27,6 +27,8 @@ Read [references/contracts.md](references/contracts.md) when implementing or cha
 
 - **Orchestrator:** own budgets, fingerprints, queue leases, cache access, routing, and stop decisions.
 - **Repository Mapper:** return repository structure and bounded symbol metadata, not security verdicts.
+- **Repository Specification:** propose bounded source, sink, barrier, and wrapper semantics for the Full Multi profile.
+- **Security Model:** select project-specific wrapper, source, propagator, and sanitizer opportunities for deterministic validation and static-rule compilation.
 - **Candidate/Explorer:** form and extend hypotheses using summaries and requested snippets.
 - **Path Validator:** test reachability, attacker control, barriers, required conditions, and contradictions for routed candidates only.
 - **Judge/Reporter:** consolidate evidence, confidence, assumptions, status, and reproducibility metadata.
@@ -34,6 +36,14 @@ Read [references/contracts.md](references/contracts.md) when implementing or cha
 Run roles in one process for a small MVP when practical. Split them into agents only for independent, bounded work. Make every agent use the same contracts, fingerprinting, cache, and queue ownership so parallelism does not duplicate code analysis.
 
 When an actual model backend is enabled, invoke Repository Specification, Candidate/Explorer, Path Validator, and Judge/Reporter with separate role prompts and strict JSON schemas. Keep Repository Mapper and orchestration deterministic. Skip both Explorer and Validator model calls for candidates that fail the routing policy.
+
+## Choose Full Multi or Security-Model-first Hybrid
+
+- Use **Full Multi** as the strong cross-check profile: run Repository Specification once, then route every fixed candidate through Candidate Explorer and Path Validator, with Judge/Reporter invoked by policy.
+- Use **Security-Model-first Hybrid** as the cost-controlled profile: validate and compile the Security Model, close candidates only when deterministic evidence is sufficient, and escalate unresolved high-risk candidates to Candidate Explorer, Path Validator, and conditional Judge/Reporter.
+- Do not call the single-agent `--enhance` path Multi-Agent. It stops after Security Model compilation, augmented static scanning, and deterministic delta validation.
+- Compare profiles on the same frozen batch and candidate IDs. Report detailed `status` agreement separately from final `report/drop/defer` disposition agreement.
+- Never let Agent agreement override deterministic contradictions. Unresolved evidence remains `needs-review` or `defer` rather than being closed as safe.
 
 ## Enforce token accounting
 
